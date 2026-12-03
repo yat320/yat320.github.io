@@ -1,0 +1,1 @@
+globalThis.DRAGONARIA_ONLINE={"endpoint":"https://dragonaria-islas-elementales.juan5.chatgpt.site/api/online","invitePage":"https://yat590.itch.io/dragonaria","storageKey":"dragonaria-itch-session-v1"};
