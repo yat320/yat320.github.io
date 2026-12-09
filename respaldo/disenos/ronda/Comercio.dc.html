@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Café: pedidos de la ronda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F5C46}a:hover{color:#163F31}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F4F4F2; color: #16181A; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding: 20px">
+  <header style="display: flex; flex-direction: column; gap: 2px">
+    <span style="font-size: 13px; font-weight: 600; color: #5A5F66">[Café 1] · Panel del comercio</span>
+    <h1 style="margin: 0; font-size: 24px; font-weight: 800">Ronda de las 10:00</h1>
+  </header>
+
+  <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; color: #5A5F66">Cierra en</span>
+      <span style="font-size: 22px; font-weight: 800">18 min</span>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-size: 12px; color: #5A5F66">El cadete retira</span>
+      <span style="font-size: 22px; font-weight: 800">9:50</span>
+    </div>
+  </section>
+
+  <section style="background: #FFFFFF; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 13px; font-weight: 700; color: #5A5F66">Para preparar (total de la ronda)</span>
+    <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Café con leche</span><span style="font-weight: 800">9</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Cortado</span><span style="font-weight: 800">6</span></div>
+    <div style="display: flex; justify-content: space-between; font-size: 15px"><span>Medialunas x2</span><span style="font-weight: 800">4</span></div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 10px; flex-grow: 1">
+    <span style="font-size: 13px; font-weight: 700; color: #5A5F66">Por edificio</span>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700">Edificio [Nombre]</span>
+        <span style="font-size: 13px; color: #5A5F66">8 pedidos · bolsa A</span>
+      </div>
+      <span style="font-size: 12px; font-weight: 700; color: #8A5300; background: #FCEFD9; padding: 6px 10px; border-radius: 999px">Preparando</span>
+    </div>
+    <div style="background: #FFFFFF; border-radius: 14px; padding: 14px; display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <span style="font-size: 15px; font-weight: 700">Torre [Nombre]</span>
+        <span style="font-size: 13px; color: #5A5F66">5 pedidos · bolsa B</span>
+      </div>
+      <span style="font-size: 12px; font-weight: 700; color: #1F5C46; background: #EAF2EE; padding: 6px 10px; border-radius: 999px">Listo</span>
+    </div>
+  </section>
+
+  <button style="height: 56px; border-radius: 14px; border: none; background: #1F5C46; color: #FFFFFF; font-family: inherit; font-size: 16px; font-weight: 700; cursor: pointer">Marcar ronda lista para retirar</button>
+  <span style="font-size: 12px; color: #5A5F66; text-align: center">Sin envío propio: el cadete pasa a buscar todo junto</span>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

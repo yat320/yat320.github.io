@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Catálogo del almacén</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1E6B47}a:hover{color:#14513A}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #F6F5F1; font-family: 'DM Sans', system-ui, sans-serif; color: #1C1F1D; display: flex; flex-direction: column; position: relative">
+<header style="padding: 24px 16px 12px; display: flex; flex-direction: column; gap: 12px; background: #FFFFFF; border-bottom: 1px solid #E4E2DC">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 13px; color: #5B615D">Pedí online · retiro o envío</div>
+<h1 style="margin: 0; font-size: 24px; font-weight: 700">[Nombre del almacén]</h1>
+</div>
+<label style="display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 1px solid #D6D3CC; border-radius: 10px; background: #F6F5F1">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B615D" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input type="search" placeholder="Buscar producto" aria-label="Buscar producto" style="border: 0; background: transparent; font: inherit; font-size: 15px; flex: 1; outline: none; color: #1C1F1D">
+</label>
+<div style="display: flex; gap: 8px; overflow: hidden">
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 0; background: #1E6B47; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 500">Todo</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D6D3CC; background: #FFFFFF; color: #1C1F1D; font: inherit; font-size: 14px">Almacén</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D6D3CC; background: #FFFFFF; color: #1C1F1D; font: inherit; font-size: 14px">Lácteos</button>
+<button style="height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid #D6D3CC; background: #FFFFFF; color: #1C1F1D; font: inherit; font-size: 14px">Limpieza</button>
+</div>
+</header>
+<main style="flex: 1; overflow: hidden; padding: 12px 16px 100px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{items}}" as="item" hint-placeholder-count="7">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #FFFFFF; border-radius: 12px; border: 1px solid #ECEAE4">
+<div style="width: 48px; height: 48px; border-radius: 8px; background: #EEECE6; flex-shrink: 0"></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 2px">
+<div style="font-size: 15px; font-weight: 500">{{item.name}}</div>
+<div style="font-size: 14px; color: #5B615D">{{item.price}}</div>
+</div>
+<sc-if value="{{item.stock}}" hint-placeholder-val="{{ true }}">
+<button aria-label="Agregar" style="width: 44px; height: 44px; border-radius: 22px; border: 0; background: #1E6B47; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+</button>
+</sc-if>
+<sc-if value="{{item.noStock}}" hint-placeholder-val="{{ false }}">
+<span style="font-size: 13px; color: #6B706C; padding: 6px 10px; border-radius: 8px; background: #EEECE6">Sin stock</span>
+</sc-if>
+</div>
+</sc-for>
+</main>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 20px">
+<a href="Pedido.dc.html" style="display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 20px; border-radius: 14px; background: #1C1F1D; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 500">
+<span>Ver pedido · 3 productos</span>
+<span>$ [total]</span>
+</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const raw = [
+['Leche entera 1 L', true], ['Yerba mate 1 kg', true], ['Pan lactal', true],
+['Fideos secos 500 g', true], ['Aceite de girasol 1,5 L', false], ['Huevos x 12', true], ['Lavandina 1 L', true]
+];
+return { items: raw.map(([name, s]) => ({ name, price: '$ [precio]', stock: s, noStock: !s })) };
+}
+}
+</script>
+</body>
+</html>

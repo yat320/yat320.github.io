@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Pedir en la ronda</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#1F5C46}a:hover{color:#163F31}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #FFFFFF; color: #16181A; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="padding: 20px 20px 12px; display: flex; flex-direction: column; gap: 4px">
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <span style="font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: {{accent}}">ronda</span>
+      <span style="font-size: 13px; color: #5A5F66">Hola, [Nombre]</span>
+    </div>
+    <span style="font-size: 13px; color: #5A5F66">Entrega en: Edificio [Nombre] · Piso 4 · Recepción</span>
+  </header>
+
+  <section style="padding: 8px 20px 16px; display: flex; flex-direction: column; gap: 10px">
+    <h1 style="margin: 0; font-size: 20px; font-weight: 700">¿En qué ronda lo querés?</h1>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{rondas}}" as="r" hint-placeholder-count="2">
+        <button onClick="{{r.pick}}" style="{{r.style}}">
+          <span style="font-size: 22px; font-weight: 800">{{r.hora}}</span>
+          <span style="font-size: 12px">{{r.cierre}}</span>
+          <span style="font-size: 12px; font-weight: 600">{{r.pedidos}}</span>
+        </button>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="flex-grow: 1; padding: 0 20px; display: flex; flex-direction: column; gap: 12px; overflow-y: auto">
+    <h2 style="margin: 0; font-size: 15px; font-weight: 700; color: #5A5F66">Cafés de la ronda</h2>
+
+    <div style="border: 1px solid #E3E3DF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 16px; font-weight: 700">[Café 1]</span>
+        <span style="font-size: 12px; color: #5A5F66">a 2 cuadras</span>
+      </div>
+      <sc-for list="{{menu1}}" as="item" hint-placeholder-count="3">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px">
+          <div style="display: flex; flex-direction: column">
+            <span style="font-size: 14px; font-weight: 600">{{item.nombre}}</span>
+            <span style="font-size: 12px; color: #5A5F66">$ [precio]</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px">
+            <button onClick="{{item.menos}}" aria-label="Quitar uno" style="width: 44px; height: 44px; border-radius: 22px; border: 1px solid #D5D5D0; background: #FFFFFF; font-size: 20px; color: #16181A; cursor: pointer">−</button>
+            <span style="min-width: 14px; text-align: center; font-weight: 700">{{item.cant}}</span>
+            <button onClick="{{item.mas}}" aria-label="Agregar uno" style="width: 44px; height: 44px; border-radius: 22px; border: none; background: {{accent}}; font-size: 20px; color: #FFFFFF; cursor: pointer">+</button>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+
+    <div style="border: 1px solid #E3E3DF; border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 16px; font-weight: 700">[Café 2]</span>
+        <span style="font-size: 12px; color: #5A5F66">a 4 cuadras</span>
+      </div>
+      <span style="font-size: 13px; color: #5A5F66">Café, medialunas, tostados</span>
+    </div>
+  </section>
+
+  <footer style="padding: 14px 20px 22px; border-top: 1px solid #E3E3DF; display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; color: #5A5F66; text-align: center">Envío compartido con tu edificio: más barato que un envío suelto</span>
+    <a href="Seguimiento.dc.html" style="display: flex; justify-content: space-between; align-items: center; height: 56px; padding: 0 20px; border-radius: 14px; background: {{accent}}; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 16px">
+      <span>Pedir para las {{horaSel}} · {{totalItems}} ítems</span>
+      <span>$ [total]</span>
+    </a>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#1F5C46","options":["#1F5C46","#1D4ED8","#9A3412"]},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { ronda: '10:00', cant: { c: 2, l: 1, m: 0 } };
+  }
+  renderVals() {
+    const accent = this.props.accent ?? '#1F5C46';
+    const defs = [
+      { hora: '10:00', cierre: 'Cierra 9:40', pedidos: '12 pedidos en tu edificio' },
+      { hora: '16:00', cierre: 'Cierra 15:40', pedidos: '5 pedidos en tu edificio' }
+    ];
+    const rondas = defs.map((d) => {
+      const sel = this.state.ronda === d.hora;
+      return {
+        ...d,
+        pick: () => this.setState({ ronda: d.hora }),
+        style: 'display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px; border-radius: 14px; cursor: pointer; text-align: left; font-family: inherit; ' +
+          (sel ? 'border: 2px solid ' + accent + '; background: #EAF2EE; color: #16181A;' : 'border: 2px solid #E3E3DF; background: #FFFFFF; color: #16181A;')
+      };
+    });
+    const nombres = { c: 'Café con leche', l: 'Cortado', m: 'Medialunas x2' };
+    const menu1 = ['c', 'l', 'm'].map((k) => ({
+      nombre: nombres[k],
+      cant: this.state.cant[k],
+      mas: () => this.setState({ cant: { ...this.state.cant, [k]: this.state.cant[k] + 1 } }),
+      menos: () => this.setState({ cant: { ...this.state.cant, [k]: Math.max(0, this.state.cant[k] - 1) } })
+    }));
+    const totalItems = Object.values(this.state.cant).reduce((a, b) => a + b, 0);
+    return { accent, rondas, menu1, totalItems, horaSel: this.state.ronda };
+  }
+}
+</script>
+</body>
+</html>
