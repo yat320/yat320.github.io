@@ -1,0 +1,473 @@
+<!doctype html><html><head><meta charset=utf8>
+<meta name="robots" content="noindex">
+<!-- Copia del artifact https://claude.ai/artifact/92tnP8obmiDrEF46bgxtks (09/12/2026). Para actualizarla, ver el CLAUDE.md de la raíz. --><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Casa de gente</title>
+<style>
+:root{--bg:#1f2538;--casa:#2b3352;--borde:#46507a;--ink:#f5efe2;--muted:#aab1c8;--acc:#ffb703;--bad:#ef476f;--ok:#06d6a0;--panel:#2d3550}
+html,body{margin:0;height:100%;color-scheme:dark;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+svg#mundo{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;pointer-events:none}
+#hud>*{pointer-events:auto}
+.chip{background:rgba(0,0,0,.35);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+button{font:inherit;border:0;border-radius:999px;padding:8px 14px;background:var(--panel);color:var(--ink);font-weight:700;cursor:pointer;font-size:15px}
+button.prim{background:var(--acc);color:#222;font-size:18px;padding:12px 22px}
+button:disabled{opacity:.4}
+#capa{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(15,18,30,.72);padding:16px}
+#capa[hidden]{display:none}
+.caja{background:var(--panel);border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.caja h1{margin:0 0 6px;font-size:30px}
+.caja h2{margin:0 0 6px;font-size:24px}
+.caja p{color:var(--muted);line-height:1.45;margin:8px 0 16px}
+.caja ul{text-align:left;line-height:1.5;padding-left:20px;margin:0 0 16px}
+.caja .fila{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.estrellas{font-size:34px;color:var(--acc);letter-spacing:4px}
+#aviso{position:fixed;left:0;right:0;bottom:22px;text-align:center;pointer-events:none;font-weight:800;font-size:19px;text-shadow:0 2px 6px #000;transition:opacity .4s;padding:0 16px}
+.hueco{fill:none;stroke:var(--borde);stroke-width:1.5;stroke-dasharray:4 3}
+.hueco.cerca{stroke:var(--acc);stroke-width:2.5;stroke-dasharray:none}
+.hueco.mal{stroke:var(--bad);stroke-width:3;stroke-dasharray:none}
+.p{cursor:grab}
+</style>
+</head>
+<body>
+<svg id="mundo" xmlns="http://www.w3.org/2000/svg">
+  <g id="casa"></g><g id="gente"></g><g id="efectos"></g>
+</svg>
+<div id="hud">
+  <span class="chip" id="nivel">Casa 1</span>
+  <span class="chip" id="reloj">0:00</span>
+  <span><button id="mirar">Mirar +5s</button> <button id="probar" aria-label="Qué probar">?</button></span>
+</div>
+<div id="aviso"></div>
+<div id="capa"><div class="caja" id="caja"></div></div>
+<script>
+'use strict';
+const VERSION = 1;
+const $ = id => document.getElementById(id);
+const svg = $('mundo'), gCasa = $('casa'), gGente = $('gente'), gEf = $('efectos');
+const params = new URLSearchParams(location.search);
+const PRUEBA = params.has('prueba');
+
+// Azar con semilla: cada casa es una multitud nueva; con ?semilla=N se repite (pruebas)
+let semilla = (+params.get('semilla')) || ((Math.random() * 1e9) | 0);
+function azar() { semilla = (Math.imul(semilla, 1664525) + 1013904223) >>> 0; return semilla / 4294967296; }
+const elegir = a => a[(azar() * a.length) | 0];
+
+// ---------- Personajes (las mismas piezas que la hoja de 1000) ----------
+const PIEL = ['#f1c27d', '#e0ac69', '#c68642', '#8d5524', '#ffdbac', '#a3d977', '#7ec8e3', '#c9a0dc', '#ff9aa2', '#b5b5b5'];
+const ROPA = ['#e63946', '#457b9d', '#2a9d8f', '#f4a261', '#6a4c93', '#1d3557', '#ffb703', '#06d6a0', '#ef476f', '#118ab2', '#3a5a40', '#d62828'];
+const PELO = ['#2b2b2b', '#5a3825', '#d4a017', '#b22222', '#eeeeee', '#7b3fa0', '#1f75fe'];
+const CUERPO = ['rect', 'tri', 'round'], CABEZA = ['circle', 'square', 'oval'];
+const ARRIBA = ['none', 'pelo', 'gorra', 'galera', 'corona', 'antena', 'rulos'];
+const OJOS = ['punto', 'grande', 'feliz', 'lentes', 'uno'], BOCA = ['sonrisa', 'o', 'linea', 'dientes', 'bigote'];
+const RASGOS = ['piel', 'ropa', 'cuerpo', 'cabeza', 'arriba', 'ojos', 'boca'];
+
+function nuevoSig() {
+  return { piel: elegir(PIEL), ropa: elegir(ROPA), pelo: elegir(PELO), gorra: elegir(ROPA), cuerpo: elegir(CUERPO),
+    cabeza: elegir(CABEZA), arriba: elegir(ARRIBA), ojos: elegir(OJOS), boca: elegir(BOCA), brazo: azar() < .3 };
+}
+// Dos vecinos tienen que diferir en al menos 3 rasgos: si no, confundirlos sería injusto
+function multitud(n) {
+  const out = [];
+  for (let intento = 0; out.length < n && intento < 5000; intento++) {
+    const s = nuevoSig();
+    if (out.every(o => RASGOS.filter(r => o[r] !== s[r]).length >= 3)) out.push(s);
+  }
+  return out;
+}
+
+function cuerpoSvg(s, relleno, borde) {
+  const b = borde ? ' stroke="#333" stroke-width=".8"' : '';
+  if (s.cuerpo === 'rect') return `<rect x="-10" y="28" width="20" height="16" rx="3" fill="${relleno}"${b}/>`;
+  if (s.cuerpo === 'tri') return `<polygon points="0,26 -13,45 13,45" fill="${relleno}"${b}/>`;
+  return `<ellipse cx="0" cy="38" rx="12" ry="9" fill="${relleno}"${b}/>`;
+}
+function cabezaSvg(s, relleno, extra) {
+  const hy = 18;
+  if (s.cabeza === 'circle') return `<circle cx="0" cy="${hy}" r="10" fill="${relleno}" ${extra}/>`;
+  if (s.cabeza === 'square') return `<rect x="-10" y="${hy - 10}" width="20" height="20" rx="4" fill="${relleno}" ${extra}/>`;
+  return `<ellipse cx="0" cy="${hy}" rx="8" ry="11" fill="${relleno}" ${extra}/>`;
+}
+function dibujo(s) {
+  const hy = 18, my = hy + 5, g = [];
+  // zona para agarrarlo con el dedo, más grande que el dibujo
+  g.push('<rect x="-17" y="-6" width="34" height="56" fill="#000" fill-opacity="0"/>');
+  g.push(cuerpoSvg(s, s.ropa, true));
+  g.push(cabezaSvg(s, s.piel, 'stroke="#333" stroke-width=".8"'));
+  const a = s.arriba, hr = s.pelo;
+  if (a === 'pelo') g.push(`<path d="M-10,${hy - 2} Q0,${hy - 16} 10,${hy - 2} Q0,${hy - 8} -10,${hy - 2}Z" fill="${hr}"/>`);
+  else if (a === 'gorra') g.push(`<path d="M-10,${hy - 4} Q0,${hy - 15} 10,${hy - 4}Z" fill="${s.gorra}"/><rect x="2" y="${hy - 5}" width="12" height="2.5" rx="1" fill="#333"/>`);
+  else if (a === 'galera') g.push(`<rect x="-11" y="${hy - 9}" width="22" height="2.5" fill="#222"/><rect x="-7" y="${hy - 20}" width="14" height="12" fill="#222"/>`);
+  else if (a === 'corona') g.push(`<polygon points="-8,${hy - 7} -8,${hy - 15} -4,${hy - 11} 0,${hy - 17} 4,${hy - 11} 8,${hy - 15} 8,${hy - 7}" fill="#ffd700" stroke="#b8860b" stroke-width=".6"/>`);
+  else if (a === 'antena') g.push(`<line x1="0" y1="${hy - 10}" x2="0" y2="${hy - 18}" stroke="#ddd"/><circle cx="0" cy="${hy - 19}" r="2" fill="#e63946"/>`);
+  else if (a === 'rulos') for (const dx of [-7, -2.5, 2.5, 7]) g.push(`<circle cx="${dx}" cy="${hy - 9}" r="3.5" fill="${hr}"/>`);
+  const o = s.ojos;
+  if (o === 'punto') g.push(`<circle cx="-3.5" cy="${hy - 1}" r="1.3" fill="#222"/><circle cx="3.5" cy="${hy - 1}" r="1.3" fill="#222"/>`);
+  else if (o === 'grande') g.push(`<circle cx="-3.5" cy="${hy - 1}" r="2.8" fill="#fff" stroke="#222" stroke-width=".5"/><circle cx="3.5" cy="${hy - 1}" r="2.8" fill="#fff" stroke="#222" stroke-width=".5"/><circle cx="-3" cy="${hy - .5}" r="1.2" fill="#222"/><circle cx="4" cy="${hy - .5}" r="1.2" fill="#222"/>`);
+  else if (o === 'feliz') g.push(`<path d="M-5.5,${hy} Q-3.5,${hy - 3} -1.5,${hy} M1.5,${hy} Q3.5,${hy - 3} 5.5,${hy}" stroke="#222" fill="none" stroke-width="1"/>`);
+  else if (o === 'lentes') g.push(`<circle cx="-4" cy="${hy - 1}" r="3" fill="none" stroke="#222" stroke-width="1"/><circle cx="4" cy="${hy - 1}" r="3" fill="none" stroke="#222" stroke-width="1"/><line x1="-1" y1="${hy - 1}" x2="1" y2="${hy - 1}" stroke="#222"/><circle cx="-4" cy="${hy - 1}" r="1" fill="#222"/><circle cx="4" cy="${hy - 1}" r="1" fill="#222"/>`);
+  else g.push(`<circle cx="0" cy="${hy - 1}" r="3.2" fill="#fff" stroke="#222" stroke-width=".5"/><circle cx="0" cy="${hy - 1}" r="1.5" fill="#222"/>`);
+  const m = s.boca;
+  if (m === 'sonrisa') g.push(`<path d="M-3.5,${my - 1} Q0,${my + 2.5} 3.5,${my - 1}" stroke="#222" fill="none" stroke-width="1"/>`);
+  else if (m === 'o') g.push(`<circle cx="0" cy="${my}" r="1.6" fill="#7a1f1f"/>`);
+  else if (m === 'linea') g.push(`<line x1="-3" y1="${my}" x2="3" y2="${my}" stroke="#222"/>`);
+  else if (m === 'dientes') g.push(`<rect x="-3.5" y="${my - 1.5}" width="7" height="3" fill="#fff" stroke="#222" stroke-width=".6"/>`);
+  else g.push(`<path d="M-5,${my - 1} Q-2.5,${my - 3} 0,${my - 1} Q2.5,${my - 3} 5,${my - 1}" stroke="${hr}" fill="none" stroke-width="1.8"/>`);
+  if (s.brazo) g.push(`<line x1="10" y1="32" x2="17" y2="22" stroke="${s.piel}" stroke-width="2.5" stroke-linecap="round"/>`);
+  return g.join('');
+}
+// Pista en el hueco: 2 = ropa y cabeza (sin cara); 1 = solo la ropa; 0 = nada
+function pistaSvg(s, nivelPista) {
+  if (nivelPista <= 0) return '';
+  let g = `<g opacity=".45">${cuerpoSvg(s, s.ropa, false)}`;
+  if (nivelPista >= 2) g += cabezaSvg(s, s.piel, '');
+  return g + '</g>';
+}
+
+// ---------- Niveles ----------
+const NIVELES = [
+  { filas: [1, 2, 3], pista: 2, cada: 0 },
+  { filas: [1, 2, 3, 3], pista: 2, cada: 10 },
+  { filas: [1, 2, 3, 4, 4], pista: 1, cada: 8 },
+  { filas: [2, 3, 4, 5, 5], pista: 1, cada: 7 },
+  { filas: [1, 2, 3, 4, 5, 5, 5], pista: 1, cada: 7 },
+];
+function datosNivel(n) {
+  if (n <= NIVELES.length) return NIVELES[n - 1];
+  return { filas: [1, 2, 3, 4, 5, 5, 5], pista: 0, cada: Math.max(4, 7 - (n - 5) * .5) };
+}
+
+// ---------- Guardado (si el navegador no deja, se juega igual) ----------
+const CLAVE = 'casa-de-gente';
+let guardado = { max: 1, estrellas: {} };
+try { const g = JSON.parse(localStorage.getItem(CLAVE)); if (g && g.max) guardado = g; } catch (e) {}
+if (params.has('borrar')) guardado = { max: 1, estrellas: {} };
+function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(guardado)); } catch (e) {} }
+
+// ---------- Sonido ----------
+let ac = null;
+function son(f, dur = .09, tipo = 'sine', vol = .12, cuando = 0) {
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime + cuando, o = ac.createOscillator(), g = ac.createGain();
+    o.type = tipo; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .02);
+  } catch (e) {}
+}
+const sonBien = () => { son(660); son(990, .12, 'sine', .12, .07); };
+const sonMal = () => son(140, .22, 'square', .07);
+const sonTiembla = () => son(320, .05, 'triangle', .06);
+const sonSalvado = () => { son(520, .08); son(780, .1, 'sine', .1, .06); };
+const sonDesarme = () => { for (let i = 0; i < 6; i++) son(700 - i * 80, .12, 'triangle', .07, i * .05); };
+const sonGano = () => [523, 659, 784, 1047].forEach((f, i) => son(f, .2, 'sine', .12, i * .1));
+
+// ---------- Estado ----------
+const CW = 40, CH = 62, ESC = 1.3;   // celda de la casa y escala del dibujo
+let W = 360, H = 640;
+let nivel = 1, fase = 'inicio', personas = [], huecos = [], casaRect = null;
+let t0 = 0, extra = 0, errores = 0, finMemoria = 0, proxDesarme = 0, mirandoHasta = 0, arrastre = null;
+let ultimo = performance.now(), ahora = ultimo;
+const efectos = [];
+
+function medir() {
+  const a = innerWidth / Math.max(1, innerHeight);
+  if (a >= 360 / 640) { H = 640; W = Math.round(640 * a); } else { W = 360; H = Math.round(360 / a); }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+}
+function ubicarCasa() {
+  const filas = datosNivel(nivel).filas, top = 64;
+  let k = 0;
+  const contorno = [];
+  filas.forEach((n, i) => {
+    for (let j = 0; j < n; j++, k++) {
+      const h = huecos[k];
+      h.x = W / 2 + (j - (n - 1) / 2) * CW; h.y = top + i * CH + CH / 2;
+      h.el.setAttribute('transform', `translate(${h.x},${h.y})`);
+    }
+    contorno.push([W / 2 - n * CW / 2 - 6, top + i * CH, W / 2 + n * CW / 2 + 6, top + (i + 1) * CH]);
+  });
+  // la silueta de la casa: escalones que siguen a las filas
+  const izq = [], der = [];
+  contorno.forEach(([x0, y0, x1, y1]) => { izq.push(`${x0},${y0 - 4}`, `${x0},${y1}`); der.unshift(`${x1},${y1}`, `${x1},${y0 - 4}`); });
+  $('silueta').setAttribute('points', izq.concat(der).join(' '));
+  const ancho = Math.max(...filas) * CW;
+  casaRect = { x0: W / 2 - ancho / 2 - 14, x1: W / 2 + ancho / 2 + 14, y0: top - 30, y1: top + filas.length * CH + 6 };
+}
+
+function empezar(n) {
+  nivel = n; const d = datosNivel(n);
+  const total = d.filas.reduce((a, b) => a + b, 0);
+  gCasa.innerHTML = '<polygon id="silueta" fill="#2b3352" stroke="#46507a" stroke-width="2" stroke-linejoin="round"/>';
+  gGente.innerHTML = ''; gEf.innerHTML = ''; efectos.length = 0;
+  const sigs = multitud(total);
+  huecos = sigs.map((s, i) => {
+    const el = document.createElementNS(svg.namespaceURI, 'g');
+    el.innerHTML = `<rect class="hueco" x="-18" y="-29" width="36" height="58" rx="7"/>`
+      + `<g transform="scale(${ESC}) translate(0,-22)">${pistaSvg(s, d.pista)}<g class="fantasma" opacity=".55" style="display:none">${dibujo(s)}</g></g>`;
+    gCasa.appendChild(el);
+    return { id: i, el, x: 0, y: 0, ocupado: null };
+  });
+  medir(); ubicarCasa();
+  personas = sigs.map((s, i) => {
+    const el = document.createElementNS(svg.namespaceURI, 'g');
+    el.setAttribute('class', 'p'); el.dataset.id = i;
+    el.innerHTML = `<g transform="scale(${ESC}) translate(0,-22)">${dibujo(s)}</g>`;
+    gGente.appendChild(el);
+    const h = huecos[i]; h.ocupado = null;
+    return { id: i, sig: s, el, x: h.x, y: h.y, vx: 0, vy: 0, ang: 0, va: 0, estado: 'puesta', tiembla: 0 };
+  });
+  personas.forEach(p => huecos[p.id].ocupado = p);
+  errores = 0; extra = 0; mirandoHasta = 0; arrastre = null;
+  fase = 'memoria'; finMemoria = ahora + (2.5 + .3 * total) * 1000;
+  $('nivel').textContent = `Casa ${n}`;
+  $('mirar').disabled = true;
+  ocultarCapa();
+  aviso('Memorizá dónde vive cada uno · tocá para empezar ya', 0);
+}
+
+function desarmar() {
+  fase = 'juego'; t0 = ahora; $('mirar').disabled = false;
+  const cx = W / 2, cy = (casaRect.y0 + casaRect.y1) / 2;
+  for (const p of personas) {
+    huecos[p.id].ocupado = null;
+    const dx = p.x - cx + (Math.random() - .5) * 40, dy = p.y - cy + (Math.random() - .5) * 40, d = Math.hypot(dx, dy) || 1;
+    const v = 140 + Math.random() * 120;
+    p.vx = dx / d * v; p.vy = dy / d * v + 60; p.va = (Math.random() - .5) * 200; p.estado = 'flota';
+  }
+  const cada = datosNivel(nivel).cada;
+  proxDesarme = cada ? ahora + cada * 1000 : Infinity;
+  sonDesarme();
+  aviso('¡Se desarma! Devolvé a cada uno a su lugar', 2500);
+}
+
+function aviso(txt, ms) {
+  const a = $('aviso'); a.textContent = txt; a.style.opacity = 1;
+  clearTimeout(aviso.t); if (ms) aviso.t = setTimeout(() => a.style.opacity = 0, ms);
+}
+
+// ---------- Arrastrar ----------
+function aMundo(e) {
+  const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+function huecoCerca(x, y) {
+  let mejor = null, dmin = CW * .8;
+  for (const h of huecos) {
+    if (h.ocupado) continue;
+    const d = Math.hypot(h.x - x, h.y - y);
+    if (d < dmin) { dmin = d; mejor = h; }
+  }
+  return mejor;
+}
+svg.addEventListener('pointerdown', e => {
+  if (fase === 'memoria') { desarmar(); return; }
+  if (fase !== 'juego' || arrastre) return;
+  const el = e.target.closest('.p'); if (!el) return;
+  const p = personas[+el.dataset.id], m = aMundo(e);
+  if (p.estado === 'tiembla') { salvar(p); return; }
+  if (p.estado !== 'flota') return;
+  p.estado = 'arrastre'; p.ang = 0;
+  // con el dedo, el personaje va un poco arriba para que se vea dónde cae
+  const sube = e.pointerType === 'touch' ? 22 : 0;
+  arrastre = { p, dx: p.x - m.x, dy: p.y - m.y - sube, id: e.pointerId, hueco: null };
+  gGente.appendChild(p.el);
+  try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+  son(440, .05, 'sine', .05);
+});
+svg.addEventListener('pointermove', e => {
+  if (!arrastre || e.pointerId !== arrastre.id) return;
+  const m = aMundo(e), p = arrastre.p;
+  p.x = m.x + arrastre.dx; p.y = m.y + arrastre.dy;
+  const h = huecoCerca(p.x, p.y);
+  if (h !== arrastre.hueco) {
+    if (arrastre.hueco) arrastre.hueco.el.firstChild.classList.remove('cerca');
+    if (h) h.el.firstChild.classList.add('cerca');
+    arrastre.hueco = h;
+  }
+});
+function soltar(e) {
+  if (!arrastre || e.pointerId !== arrastre.id) return;
+  const p = arrastre.p, h = huecoCerca(p.x, p.y);
+  if (arrastre.hueco) arrastre.hueco.el.firstChild.classList.remove('cerca');
+  arrastre = null;
+  if (fase !== 'juego') { p.estado = 'flota'; return; }
+  if (h && h.id === p.id) colocar(p, h);
+  else if (h) {
+    errores++; sonMal();
+    const r = h.el.firstChild; r.classList.add('mal'); setTimeout(() => r.classList.remove('mal'), 500);
+    const dx = p.x - h.x, dy = p.y - h.y + 30, d = Math.hypot(dx, dy) || 1;
+    p.vx = dx / d * 200; p.vy = dy / d * 200; p.va = 300; p.estado = 'flota';
+    aviso('No vive ahí', 900);
+  } else { p.vx = 0; p.vy = 0; p.estado = 'flota'; }
+}
+svg.addEventListener('pointerup', soltar);
+svg.addEventListener('pointercancel', soltar);
+
+function colocar(p, h) {
+  h.ocupado = p; p.estado = 'puesta'; p.ang = 0; sonBien();
+  chispas(h.x, h.y, p.sig.ropa);
+  if (huecos.every(x => x.ocupado)) ganar();
+}
+function salvar(p) { p.estado = 'puesta'; p.tiembla = 0; sonSalvado(); chispas(p.x, p.y, '#ffffff'); aviso('¡Se quedó!', 700); }
+function soltarDeLaCasa(p) {
+  huecos[p.id].ocupado = null; p.estado = 'flota';
+  const lado = p.x < W / 2 ? -1 : 1;
+  p.vx = lado * (120 + Math.random() * 80); p.vy = 80 + Math.random() * 80; p.va = (Math.random() - .5) * 300;
+  son(300, .2, 'triangle', .07);
+}
+
+function chispas(x, y, color) {
+  for (let i = 0; i < 10; i++) {
+    const el = document.createElementNS(svg.namespaceURI, 'circle');
+    el.setAttribute('r', 2.5); el.setAttribute('fill', color); gEf.appendChild(el);
+    const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 90;
+    efectos.push({ el, x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, vida: .6 });
+  }
+}
+
+// ---------- Ganar ----------
+function tiempoJuego() { return fase === 'juego' ? (ahora - t0) / 1000 + extra : tiempoFinal; }
+let tiempoFinal = 0;
+function reloj(s) { s = Math.floor(s); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+function ganar() {
+  tiempoFinal = (ahora - t0) / 1000 + extra; fase = 'ganado'; $('mirar').disabled = true;
+  for (const p of personas) { p.estado = 'puesta'; p.tiembla = 0; }
+  const est = errores <= 1 ? 3 : errores <= 4 ? 2 : 1;
+  guardado.estrellas[nivel] = Math.max(guardado.estrellas[nivel] || 0, est);
+  guardado.max = Math.max(guardado.max, nivel + 1); guardar();
+  sonGano(); for (const h of huecos) chispas(h.x, h.y, '#ffd700');
+  aviso('', 1);
+  setTimeout(() => mostrarCapa(`<h2>¡Casa armada!</h2><div class="estrellas">${'★'.repeat(est)}${'☆'.repeat(3 - est)}</div>
+    <p>${personas.length} personas en ${reloj(tiempoFinal)} · ${errores} ${errores === 1 ? 'error' : 'errores'}</p>
+    <div class="fila"><button class="prim" id="sig">Casa ${nivel + 1}</button><button id="otra">Otra vez</button></div>`, {
+      sig: () => empezar(nivel + 1), otra: () => empezar(nivel) }), 1300);
+}
+
+// ---------- Pantallas ----------
+function mostrarCapa(html, acciones = {}) {
+  $('caja').innerHTML = html; $('capa').hidden = false;
+  for (const [id, f] of Object.entries(acciones)) if ($(id)) $(id).onclick = f;
+}
+function ocultarCapa() { $('capa').hidden = true; }
+let faseAntes = null, pausaDesde = 0;
+function pausar() { if (fase === 'juego' || fase === 'memoria') { faseAntes = fase; fase = 'pausa'; pausaDesde = ahora; } }
+function seguir() {
+  if (fase !== 'pausa') return ocultarCapa();
+  const dt = ahora - pausaDesde; t0 += dt; finMemoria += dt; proxDesarme += dt; fase = faseAntes; ocultarCapa();
+}
+function pantallaInicio() {
+  const n = Math.min(guardado.max, 99);
+  mostrarCapa(`<h1>Casa de gente</h1>
+    <p>Esta casa está hecha de gente, y se desarma sola.<br>Memorizá dónde vive cada uno y devolvelos a su lugar.<br>Si alguien tiembla, tocalo antes de que se suelte.</p>
+    <div class="fila"><button class="prim" id="jugar">${n > 1 ? `Seguir: casa ${n}` : 'Jugar'}</button>${n > 1 ? '<button id="desde1">Casa 1</button>' : ''}</div>
+    <p style="margin-bottom:0"><button id="qp">Qué probar</button></p>`, {
+    jugar: () => empezar(n), desde1: () => empezar(1), qp: () => queProbar(true) });
+}
+function queProbar(desdeInicio) {
+  if (!desdeInicio) pausar();
+  mostrarCapa(`<h2>Qué probar (versión ${VERSION})</h2><ul>
+    <li>Mirá la casa unos segundos; tocá para que se desarme.</li>
+    <li>Arrastrá a cada uno a su hueco (dedo en el celu, mouse en la PC).</li>
+    <li>Ponelo en un hueco que no es: rebota y suma un error.</li>
+    <li>Desde la casa 2, alguien tiembla: tocalo rápido y se queda. Si no, se suelta.</li>
+    <li>"Mirar +5s" muestra a todos un ratito.</li>
+    <li>Casas 1 y 2: la pista es ropa y cabeza; de la 3, solo la ropa; de la 6, nada.</li>
+    <li>¿Se siente como la casa del sueño? ¿Es lindo, aburre o estresa?</li></ul>
+    <button class="prim" id="ok">Volver</button>`, { ok: desdeInicio ? pantallaInicio : seguir });
+}
+$('probar').onclick = () => queProbar(fase === 'inicio');
+$('mirar').onclick = () => {
+  if (fase !== 'juego') return;
+  extra += 5; mirandoHasta = ahora + 1600; son(880, .08, 'sine', .06);
+};
+addEventListener('resize', () => { if (!huecos.length) return; medir(); ubicarCasa(); });
+
+// ---------- Bucle ----------
+function paso(t) {
+  ahora = t; const dt = Math.min(.05, (t - ultimo) / 1000); ultimo = t;
+  if (fase === 'memoria') {
+    const queda = Math.ceil((finMemoria - ahora) / 1000);
+    $('reloj').textContent = `Memorizá ${Math.max(0, queda)}`;
+    if (ahora >= finMemoria) desarmar();
+  } else if (fase === 'juego' || fase === 'ganado') {
+    $('reloj').textContent = reloj(tiempoJuego());
+  }
+  if (fase === 'juego' && ahora >= proxDesarme) {
+    const quietas = personas.filter(p => p.estado === 'puesta');
+    if (quietas.length) { const p = quietas[(Math.random() * quietas.length) | 0]; p.estado = 'tiembla'; p.tiembla = 1.3; sonTiembla(); }
+    proxDesarme = ahora + datosNivel(nivel).cada * 1000 * (.8 + Math.random() * .4);
+  }
+  const mirando = fase === 'juego' && ahora < mirandoHasta;
+  for (const h of huecos) {
+    const f = h.el.querySelector('.fantasma'), ver = mirando && !h.ocupado;
+    if (f.style.display !== (ver ? '' : 'none')) f.style.display = ver ? '' : 'none';
+  }
+  if (fase !== 'pausa') mover(dt);
+  for (let i = efectos.length - 1; i >= 0; i--) {
+    const e = efectos[i]; e.vida -= dt; e.x += e.vx * dt; e.y += e.vy * dt; e.vy += 200 * dt;
+    if (e.vida <= 0) { e.el.remove(); efectos.splice(i, 1); continue; }
+    e.el.setAttribute('cx', e.x); e.el.setAttribute('cy', e.y); e.el.setAttribute('opacity', e.vida / .6);
+  }
+  requestAnimationFrame(paso);
+}
+function mover(dt) {
+  const s = ahora / 1000;
+  for (const p of personas) {
+    let esc = 1, bob = 0;
+    if (p.estado === 'puesta' || p.estado === 'tiembla') {
+      const h = huecos[p.id], k = Math.min(1, dt * 12);
+      p.x += (h.x - p.x) * k; p.y += (h.y - p.y) * k; p.ang *= 1 - k;
+      esc = 1 + .035 * Math.sin(s * 2.2 + p.id * .7);   // la casa respira
+      if (p.estado === 'tiembla') {
+        p.tiembla -= dt; p.ang = Math.sin(s * 45) * 9;
+        if (p.tiembla <= 0) soltarDeLaCasa(p);
+      }
+    } else if (p.estado === 'flota') {
+      p.vx += (Math.random() - .5) * 60 * dt; p.vy += (Math.random() - .5) * 60 * dt;
+      const v = Math.hypot(p.vx, p.vy);
+      if (v > 28) { const f = Math.pow(.35, dt); p.vx *= f; p.vy *= f; }
+      // flotan afuera de la casa, para no tapar los huecos
+      const c = casaRect;
+      if (p.x > c.x0 && p.x < c.x1 && p.y > c.y0 && p.y < c.y1) {
+        const dl = p.x - c.x0, dr = c.x1 - p.x, db = c.y1 - p.y, m = Math.min(dl, dr, db);
+        const fuerza = 1100 * dt;
+        if (m === db) p.vy += fuerza; else if (m === dl) p.vx -= fuerza; else p.vx += fuerza;
+      }
+      p.x += p.vx * dt; p.y += p.vy * dt;
+      const mx = 20, top = 60, bot = H - 50;
+      if (p.x < mx) { p.x = mx; p.vx = Math.abs(p.vx); } if (p.x > W - mx) { p.x = W - mx; p.vx = -Math.abs(p.vx); }
+      if (p.y < top) { p.y = top; p.vy = Math.abs(p.vy); } if (p.y > bot) { p.y = bot; p.vy = -Math.abs(p.vy); }
+      p.ang += p.va * dt; p.va *= Math.pow(.4, dt); p.va += (Math.random() - .5) * 40 * dt;
+      if (Math.abs(p.ang) > 25) p.va -= Math.sign(p.ang) * 60 * dt;
+      bob = Math.sin(s * 1.6 + p.id) * 3;
+    } else if (p.estado === 'arrastre') esc = 1.15;
+    p.el.setAttribute('transform', `translate(${p.x.toFixed(1)},${(p.y + bob).toFixed(1)}) rotate(${p.ang.toFixed(1)}) scale(${esc.toFixed(3)})`);
+  }
+}
+
+// Para las pruebas automáticas
+if (PRUEBA) window.__casa = {
+  estado: () => ({ fase, nivel, errores, total: personas.length,
+    personas: personas.map(p => ({ id: p.id, estado: p.estado, x: p.x, y: p.y })), huecos: huecos.map(h => ({ id: h.id, x: h.x, y: h.y, ocupado: !!h.ocupado })) }),
+  pantalla(x, y) { const pt = svg.createSVGPoint(); pt.x = x; pt.y = y; const r = pt.matrixTransform(svg.getScreenCTM()); return { x: r.x, y: r.y }; },
+  temblar(id) { const p = personas[id]; p.estado = 'tiembla'; p.tiembla = 1.3; },
+  sinDesarme() { proxDesarme = Infinity; },
+  alFrente(id) { gGente.appendChild(personas[id].el); },
+};
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden || (fase !== 'juego' && fase !== 'memoria')) return;
+  pausar(); mostrarCapa('<h2>Pausa</h2><button class="prim" id="ok">Seguir</button>', { ok: seguir });
+});
+medir(); pantallaInicio();
+if (PRUEBA && params.get('nivel')) empezar(+params.get('nivel'));
+requestAnimationFrame(paso);
+</script>
+</body>
+</html>
+
+</body></html>

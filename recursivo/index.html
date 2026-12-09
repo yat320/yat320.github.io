@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset=utf8>
+<!-- Copia del artifact https://claude.ai/artifact/WYghxhXQhChEiUa9gFoF1V (09/12/2026). Para actualizarla, ver el CLAUDE.md de la raíz. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Recursivo</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="estilo.css">
+<header>
+  <h1>Recursivo <small>v4</small></h1>
+  <div id="era-nombre"></div>
+</header>
+<main>
+  <section class="caja objetivo">
+    <div class="etiqueta">Tu objetivo para pasar de era</div>
+    <div id="tarea"></div>
+    <div id="tarea-avance" class="avance"></div>
+    <div id="pista" class="nota"></div>
+    <div class="progreso"><div id="barra"></div></div>
+    <div id="progreso" class="nota"></div>
+  </section>
+  <section class="caja nueva">
+    <div class="etiqueta">La regla nueva de esta era</div>
+    <div id="regla-era"></div>
+    <div class="nota">Cuando una regla cambia una celda, la celda se ilumina.</div>
+  </section>
+  <div class="marco">
+    <div id="tablero"></div>
+    <div id="aviso" hidden></div>
+  </div>
+  <div id="acciones"></div>
+  <p id="estado" class="estado">Elegí una acción y tocá una celda.</p>
+  <div class="controles">
+    <button id="pausa">Pausar el tiempo</button>
+    <button id="queprobar">Qué probar</button>
+  </div>
+  <div class="ia">
+    <label id="ia-caja" hidden><input type="checkbox" id="usar-ia" checked> Reglas inventadas por IA</label>
+    <span id="ia-nota" class="nota"></span>
+  </div>
+  <details id="mas">
+    <summary>Más: qué pasó, historia, ramas y código</summary>
+    <nav id="pestanas">
+      <button data-p="era">Era</button>
+      <button data-p="log">Qué pasó</button>
+      <button data-p="tiempo">Tiempo</button>
+      <button data-p="codigo">Código</button>
+    </nav>
+    <section id="panel"></section>
+    <div class="controles">
+      <button id="guardar">Guardar punto</button>
+      <button id="reiniciar">Empezar de cero</button>
+    </div>
+  </details>
+</main>
+<dialog id="dialogo">
+  <h2>Qué probar (v4: Afuera)</h2>
+  <ol>
+    <li>Arriba dice dónde estás ("Estás en: Habitación"). Leé "Tu objetivo": qué hacer, cuánto llevás y cómo lograrlo.</li>
+    <li>Cumplí la tarea (o gastá las acciones). Se abre una puerta: el cartel dice por cuál salís y a qué lugar entrás (patio, calle, plaza…).</li>
+    <li>El lugar nuevo sale de lo que más hiciste: si construiste, te lleva a una calle; si sembraste, a un patio.</li>
+    <li>En "Más" → Era, "Por dónde pasaste" muestra el recorrido completo, para no perderte.</li>
+    <li>Arriba del tablero queda escrita la regla nueva de esa era, todo el tiempo.</li>
+    <li>Cuando una regla cambia celdas solas (crecen, se secan, se queman), esas celdas se iluminan y abajo del tablero aparece qué pasó.</li>
+    <li>Con la IA prendida, el tablero titila mientras Claude escribe la regla y el lugar nuevo.</li>
+    <li>Lo avanzado (historia, ramas, código) está cerrado en "Más": abrilo solo si te da curiosidad.</li>
+  </ol>
+  <button id="cerrar">Cerrar</button>
+</dialog>
+<script type="module" src="src/main.js"></script>
+
+</body></html>

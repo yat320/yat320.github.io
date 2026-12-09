@@ -1,0 +1,232 @@
+<!doctype html><html><head><meta charset=utf8>
+<meta name="robots" content="noindex">
+<!-- Copia del artifact https://claude.ai/artifact/14SazL622LiFBb3LKRdGgP (09/12/2026). Para actualizarla, ver el CLAUDE.md de la raíz. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>¿Quién fue? En la pradera</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
+<style>
+/* Layout: barra de comparación arriba, la pradera (se maneja a la mariquita), controles táctiles abajo */
+:root{
+  --bg:#eef2e8; --fg:#1b1f1a; --muted:#56604f; --card:#fbfcf8; --line:#d2dac9; --accent:#2f5e2d; --chip:#e1e8d8;
+  --ok:#2f7d3a; --mal:#b23b26;
+  --pixel:"Silkscreen","Courier New",monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121611;--fg:#e6ebe1;--muted:#9aa693;--card:#1b211a;--line:#2c352a;--accent:#a6d36b;--chip:#252d23;--ok:#7cc28f;--mal:#ef8a73;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121611;--fg:#e6ebe1;--muted:#9aa693;--card:#1b211a;--line:#2c352a;--accent:#a6d36b;--chip:#252d23;--ok:#7cc28f;--mal:#ef8a73;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--pixel);font-size:14px;line-height:1.4}
+.wrap{max-width:640px;margin:0 auto;padding-block:12px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:10px}
+header{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:1.2rem;margin:0}
+button{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:6px;padding:6px 10px;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.comparar{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.caja{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:6px;padding:4px 6px;min-width:0}
+.caja canvas{height:40px;width:auto;image-rendering:pixelated;max-width:100%}
+.caja span{font-size:1.2rem}
+.igual{font-size:1.3rem;color:var(--muted)}
+.marco{border:3px solid var(--fg);border-radius:6px;overflow:hidden;position:relative}
+#mundo{display:block;width:100%;height:auto;image-rendering:pixelated;touch-action:none}
+.controles{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px}
+.controles button{font-size:1.6rem;padding:14px 0}
+#fue{background:var(--accent);color:var(--bg);border-color:var(--accent);font-size:1.1rem}
+#fue:disabled{opacity:.35}
+.gano{display:grid;gap:10px;justify-items:center;border:3px solid var(--ok);border-radius:8px;padding:12px;background:var(--card)}
+.gano .est{font-size:2rem;color:var(--ok);letter-spacing:2px}
+.teclas{color:var(--muted);font-size:.7rem;text-align:center}
+[hidden]{display:none!important}
+dialog{max-width:min(420px,90vw);border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font-family:system-ui,sans-serif}
+dialog ul{padding-left:18px}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>¿Quién fue?</h1>
+    <div style="display:flex;gap:8px;align-items:center"><span id="num"></span><button id="probar">Qué probar</button></div>
+  </header>
+
+  <div class="comparar">
+    <div class="caja"><span>🔍</span><canvas id="hudA" width="16" height="8"></canvas></div>
+    <span class="igual" id="igual">=</span>
+    <div class="caja"><canvas id="hudB" width="16" height="8"></canvas><canvas id="hudBb" width="16" height="16"></canvas></div>
+  </div>
+
+  <div class="marco"><canvas id="mundo" width="160" height="96"></canvas></div>
+
+  <div class="controles">
+    <button id="izq" aria-label="Izquierda">◀</button>
+    <button id="der" aria-label="Derecha">▶</button>
+    <button id="fue" disabled>¡Fue!</button>
+  </div>
+  <p class="teclas">← → para caminar · espacio para acusar</p>
+  <div id="gano" class="gano" hidden></div>
+</div>
+
+<dialog id="dlg">
+  <h2 style="font-family:var(--pixel);font-size:1rem">Qué probar</h2>
+  <ul>
+    <li>Sos la mariquita. Caminá con ← → (o los botones).</li>
+    <li>La lupa de arriba muestra las dos marcas que dejó el culpable al lado de lo que se comió.</li>
+    <li>Acercate a cada bicho: al lado aparecen sus marcas. Comparalas con las de la lupa.</li>
+    <li>Varios comparten una marca: tienen que coincidir las dos. Ahí apretá "¡Fue!" (o espacio).</li>
+    <li>Si le errás, el bicho queda tachado y perdés una estrella.</li>
+  </ul>
+  <form method="dialog"><button>Cerrar</button></form>
+</dialog>
+
+<script>
+const D={"mushroom_red": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2ElEQVR4nGNgoBAw4pKQlpf6j8x/+vAZVrUsuDSuVRVBEQ9mYPiPzSAUjrS81H9kjTqrtzBcCfVBNej2GxRDmNA166zewqCzegsDAwMDhmad1VsY1qqKoHiPCZvNuADMQGRDMMIA3VaYzbjkmLD5mxgAcwUjsc5HtgDmkuDbbyCxgB7nNy+cwKpZ3cAChY8rbTBIy0v9//L+ERw/Pj7rP7olMMCETZAUQLEBGCmRgQEzDN7f2MHAwMDAYBHRwMDAgOp3RmTNJtUGRNl6pvUC3BCsLiAEkF0AAACpY7s6tk0FAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "mushroom_brown": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwUlEQVR4nGNgGGjAiE1QWl7qPzbxpw+fYahnwaYxQFsQq20bGBj+oxsEZ0jLS/2HabTTlWc4dPkhTmdvuPoebggTqZphLoS5lhFZMzEA2YINV99DXEAKQHcdIwMDxAsKAtwkGfTgw1eGpw+fMaIEIox9YkUDVk0WEQhxlECECaDHs6CGB4oBMIOR1eENg/c3duB0AVEGoIMTKxoYTqxoQPEuigHS8lL/cfkfF0AJRJNqA6I1nmm9gBoLMEOINQAWkAA4/FRXV9xXjgAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "mushroom_cluster": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVR4nGNgGPKAkRhF0vJS/5H5Tx8+g+tjIUbz0WxRFDHrqQz/YYYwoitGtgWbZoQhrxmePnzGyIKsea2qCFxBMAPDf6w6oeBotiiD9VSG/4zomnVWb2G4EuoDMeT2GwYGBgaGEysaUDRbRDTAXcmIbjM6QDfEIqIBNRCfPnzGiOxcZIUwW9BjARkwwRQhmwoDMM3IXjixogElsAlG49OHzxgtIhpwpgM4A90mZG9gMxTFAGl5qf8m1QaEHAMHZ1ovMGAkJHwBhc8FFAMA5O9mwmJsapgAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "flower_yellow": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+UlEQVR4nJWTsWrDMBCGv4Q+QUc74K3gLYa8Q6AEB89+Dk+dM/kNMgY8ZDIYQ+kTdAkkm8cSqD12zKpOFvJJMu0PQifx/7/vTmfwIIwC5YolnnzCrkmIU6y4vw8Lk7+U4q5J9LlrEuRZZjMxMIl/uQPQ6civ/3x8T4h59eD99AJAnF51KTqD/j4s4vRqifLqAeAU/yuD5+1Kx6bJpKPSxAWZgbOJshTfnRPjM4VRoPbHVxVGwWRJvjUHPuOyzSjbzOLoSQyjQJVtBkCxq5UU++DsgSkwTCl2tTXK1iuYovPnF5fDDbD/gVmMDRubOMd1lgCweVvrfc7kF+jferUN+9XtAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "thistle": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA80lEQVR4nGNgwAKk5aX+Y6OxASZsmuOt+7DS2AxgxKYZF1h4tIjh6cNnKHpQXPD04TPGhUeLGBgYGBjyHCRQaFyAYhcwoiuSlpf6L2IvzKBgI8vw4MhjOP3m4FsMzRhegAEFG1msNDaAYcDTh88Yz7ReYGBgYGB4cOQxAwMDA8OZ1gtYbcdwOjrff5bXf2ziGC6Qlpf6370lEG+CwaUOxQv4DIFpRgdMDAwQf5f6rMdpCLLmUp/1KOGBkQ6QbVl5/D5DuKUinI+uGcMAmCEwtkm1AQMsRmAuRVfPgi4AU4RsEL4oxJqQpOWl/ptUG8BdgS92AB7ZezeAT+73AAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "daisy": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAzklEQVR4nGNgoBWQlpf6j0yTpFFaXur/l/ePUGhcBjGha7554QScj87GZggTuoC6gQWKRnSD0AEjLtv/PcpE2CI3HcWCpw+fwfXBXfD04TNGdQMLnDZh04xiALoLsAFs4YBiGkwSl0F4XYBsC7pXCHkNBSAnIP9ZXvA0QHQ6wKaoe0sgQ/eWQKzyLMiau7cEMjAwMDCU+qz/j6wZKobhfwYGLIEI07Dy+H0GBgYGhjOtFxgYGBiwasYKkP0MCwN86jFiAWaTSbUBA4zGZwgAVuRzrgSmNSkAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "dandelion_seed": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAwklEQVR4nGNgwAKk5aX+Y6OJAtLyUv+/vH/0HxtNsmYYJsoQXJoJGcKIbsjNCydwWqJuYMHw9OEzFD1M+DRXtfah8G9eOIERoNR3gbqBBU7N2FyAAtAD0n+WF3lRCaP9Z3n9J5SYmNAF0P2ITzMDAwMDCzZF6IZ0bwlkYGBgYCj1Wf8fXY4FphmmCKYQi2asroMLoBvCwMDAsPL4fYYzrRdweg3FAHRvMDAwMJhUGzCcab2AUzOGAcgGmVQbwPn4DAEAL027322tJzcAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "fern": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA+0lEQVR4nJ2TMQqDMBiFX4o3sFMyhNzAoYtT9yKIk4dwdnJ28gYeoNDJxSMUujgIHsBK0Wukk5JojKUPREz83/v+PwSwiHEqbftWMU7lvUvkkclpr7ioIzxePYo6spJsDNRiAD+ZGLHvXSLD8qZ9m0xOavGcfMk87adL5u2SaC2kQYXYF2jyVjNo8haxL5AG1YaamPoGgNgXeLz65a2up0GFcZgIADhqelFHS0pcC40AgLa/EJjSbQQmCm3687M+BXVdHSRhnMr11I8I5rbGYSLOOEwEOTbna5qBqgV/T4xTGZa3/+7CrPfzYw3ZNWCcyvPVBQCcr671HnwBcR+mLMZb8XgAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "tall_grass": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAx0lEQVR4nK1SsQ3CMBA8e4yk8AopMkYa5qBOlZqKPZCo0jBCJBoKJAYgVuSs4RTwkv1+xxRc4+LOd/evB76oTeVRQFZTm8pfXkcfCrhY0gCAzhmeb4efWkUG7dCIn2pT+XZoxFE0ADi7qr4bE3duSJqwneaOhOv9XWr/aUDzhqlSkxwf7eBxemaTQq7vRji7qsiAp8zTUkwHAC0tkD7Ty5tQejKClFDikkPiqfO0iE0iA2dXtbdAAq+fNNhLynGRW+n2efpfsAHyK2UuU5oqEAAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "bush_berries": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA7UlEQVR4nKVTMQoCMRCciB8QrTzltLaxsDkQ/ILV3VvEOvgWrfyCINhccY21Bk0q5Z4QC8mSxERRpwm72ZmdJRvgT7BQMkm72o6lUME6AGiGiJPl2K3i0DEhSiRpVxtikQ2xPpxeupW8enHUtMlFNow5heOMQxuRRqgw1H2xuQZFmW39G5S8ghSKkQPf/nl/ceLYeCRg2zZkW8Tc+6OQQGxGH6u85wpIoVjJK6zyHnUcTPvO6TuzwYDnM3ZmbUr6xBD5trtDCsWcRbJF3sGQyYEtAgDzUYty22NN8fZYA3A38eNnkkIxE7/7VD/jAaOaaSliB4/iAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "clover": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAr0lEQVR4nGNgGGjAiC4gLS/1H8Z++vAZIzofXT0LumaTagOEQCsDBh/dELgBMM3hlooI2WoGDD66IUw4vMaw8vh9FBoXwDAApgFmM4zGZRCKf2ABhuJvKDjTeoGBgQEzIOEc9DBAthFZ7EzrBQaiwoBYAI+Fpw+fMTK0MvxnqEZ1tkm1Ad6AxJuQTKoN4H5HsQibC9AVEEqBeIG0vNR//1le/5ENwQUoDkS8riBGHQClD1YPRtbsHwAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "reeds": {"cat": "plants", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAxUlEQVR4nJWSMQ4CIRBFP3sDEystrKxsLLjGJt7DI5itzN5GK69gSUE8gcSwh7DRQofAwID+Cvgzbz4E4KvlavFCRZLfkbnbzJIivuZ+AihNkxpEgPXPamHsx+AAmO/XYkPs83TZFcjgQEkZQB+2RaCUrviINSBP1wS0lABK01p+MQEVlhr4WQcA3k3KjDYx7tdH1kRnZrTwblIAoIDPSx8vphqfa+g1vJtUSDD0GgBwOt9CUbyO99QcEpB++fs08K+4Nb0B9VBQmiwlT5kAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "beetle": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA4UlEQVR4nK1TMQ6CMBR9JWzcAAYWZ70GO8JsOIBx8DyGubW718DZpUN7A+c66CelLYiJL2nS/L73897PLxBBUeZ2TQ0AkhixbtqJIFZbRFHm9ng+2aLMrXtfJXTv7pmLkrgPZHNuBrEozCfVTYtHVkUdbp43SMGhlRl1id+dxPt6GzR4ZBV8l4yERCDxVd6jLsgJAEjB3xGo2+5wCchD3wX1oe8AAFoZFuzBr0gnEVaKiC8Ft6lWhknBPxHi0/chBQfgRNDKMK0Mo2xLGPpu5APeX/jWhMRujcWIc3vvi/+CFzz0fF3iKyUIAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "ladybug": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkElEQVR4nN2SsRWAIBBDPzxHsNLCyomY04msKKByBywUBAGV1nTkLiTHAf/GOA1unAb31CNqwhJvtM365VdxrdbdG5a5D2e1bgAkHLg4ibyL1bqVhSe/zH2SJBuhFaIUPYZ3LfFGW5EliEf4UpNwrKcmekPYgtFWKKiOAtej+vghQXLJS5JYDI0/0Zs8OrRiB2riT6u8/dvpAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "butterfly": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvElEQVR4nNWS0QnDIBCGz5AJAn1JAhmhAzhAhukmfXeYDJA9KkRfhKxgH9pfTrmDQJ/6g3jxvnj/qUQ/yiCYljEjDj4aCZaYHon9cSugdZSDjwY/IJaYKjGsM53b8QVSVV1jOgDDOlezJInpNJjb5XGrLvhorEvFluaCr53bQdYlCj6a6hbaSto58HxpAU6uCg761gGs8pakVnb6XKV4iOhRqqptXFy8nveMBzQtY+ZDYsRN2m9pTbfxd3oDhc9xI7fDcCsAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "bee": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAnklEQVR4nGNgoAWQlpf6Ly0v9R8Xn6DmeZee/Z936dl/mEZkPlGav7x/9P/L+0dwjch8dEOYCLmo1teEYdVjFgYGBgaGMNk/DM2bzzDgdQkhLxDU/Omi9/9PF73/42Nj9YK0vNT/65sMGRgYGBg0/c4z4GLD1KIYQHQUMTDADYPpYWJgYGB4+vAZI7EGwFyBVQ85YYBhCiHvkOLakQIApZacIICeIcoAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "snail": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAoUlEQVR4nGNgGPKAEZ+ktLzUf2T+04fPMNSz4NPcF2GAIla0guE/ukFYXYCs+dDlh3BxO115qEEX4IZgGADTfOjyQ7gGZAAThxmC0wvIGtBdgAyYYLbiMwSbRrgB0vJS/4NDw3AaYqcrj9M7cBcwMDAwoBsC0wjzAoyG+R8GGGFeOLGiAZ8vsAKLiAaEC8jR/PThM0Z4NBIKSHSALVUODAAAz+5HEaNLuZwAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "caterpillar": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAm0lEQVR4nGNgGAVwIC0v9V9aXuo/qfoYYZqRBZ8+fIYhjkuMBcaQlpf6b1JtAJFpZfjPwMDA0L0lEG5oqc96rGJwU02qDRjOtF5ggBkSbqnIwMDAwLDy+H04GwZgYqU+6xmYkCWQNa88fh9DE7JmGJ8RpgDFC0SCM60XEC54+vAZ45nWCwzyt9QYiKHPtF6ABywKgIUyIXoUIAAAAfNascNpYHMAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "ant": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqElEQVR4nO1RMRKDIBBcbG1Sa2H+4BusLBl4RiZFXqXjn6CAmobaFJlDBBlNlyI7czPH3t7dAsAfO7Rds37DA0AVi7iQmbjEFx08Xs+17ZoQdKZ6Oogd2bzf6iBQziPliTPaMkbNcdNVKOe3NzjaWMpjZANSm2eogM9dlPNQzqMfRijnwYUMg/phBIBQozDasp0DLiSWeSpuW+YpDDbaskwQ/8SV/DfwBvXeW4F62zgzAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "dragonfly": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAsUlEQVR4nGNgoBWQlpf6Ly0v9Z+QOkaYYpjA04fPGKXlpf43bz7DwMDAwFDrawIXQ1YDY7MgK4ZqwLAVmxqYIYzYFITJ/mEIm3CNgYGBgWFVgRbDqscsyJpRXABnwJwIM2jN2ksMDAwMDCHBenCN6M5nYGBgYELmILvi4oIkFI3Nm88wNG8+w4AesCimoUvqJ8yDGwQD6C5gwSWJK9TRARMuCWIBbQ2AxQDZgJikPAwAANsHUAtdeHb8AAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "frog": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAArklEQVR4nGNgGH5AWl7qv7S81H9ixTEUfXn/6P+X949QFOMSx6oZRvvP8voPs9V/lheKHLIhjMgGmFQbEOXNM60XGJ4+fMbIwMDAwESqZgYGBgaTagMGmCtYkCUqVz0hyoD2MBk4mwVdItxSEa/mlcfvo/CZSHE+smaYN+AuONN6gcGk2gDDBmwAppaBgYGBBZvtZ1ovYNWIrtak2oCBERaaTx8+Q2FjMwCb2oEHAHxZaJUDSCpmAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "worm": {"cat": "critters", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgUlEQVR4nGNgGAXDCUjLS/2Xlpf6T5Y6aXmp/y9mHfj/YtaB/7gMgokjq2NgYGBglJaX+n+2ehmGTcatUQxPHz5jhGmGqTFujWJAZjOha4KBs9XL4LaiW2DcGgW3AG4DAwMDw9OHz3C6CN1VMMCITSHMQGSnwizAajIuQGzMDCwAAGhQSabhmubhAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "rock_small": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAeUlEQVR4nGNgGAXDADDikpCWl/qPzH/68BlWtRiCMI29fT0o4sVFJVgNQuFIy0v9h2n0cbJh2LLvCIaNxUUlKIYwYtOMCxw7forBytIMxRAmYjUjG9Lb1wP3KhOyBCGN2NgoXggODSPKFWtXr4J7ASMQiTEAV5SSBQDzuDlb5gU2xgAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "rock_big": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmUlEQVR4nGNgGGjAiE1QWl7qP7rY04fPsKpFEYRp7O3rwVBYXFSC1SA4R1pe6j9Mo4+TDQMDAwPDln1HCBrEiE0zNo3YDHr68BkjI7JmYsCx46cYrCzN4IYwEaMBnxheA5BtwwWYcNnCwMCAoRmbOiZ8kvg0w/gs2ASRbSZkMDwag0PD8CpEB2tXr4JEI0wAW/LFB3AlbfoDADQiSshdwtD3AAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "rock_moss": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAyUlEQVR4nGNgGGjAiE1QWl7qP7rY04fPsKpFEYRp7N4SiKGw1Gc9VoOYkDV3bwlkMKk2gEuuPH4fzu7eEsjQvSUQw3VMMM29fT0oGphuWTNECsfADYLJ9fb1MEjLS/2HGcQI04wMlr9dAteMT6y4qAThBWSArPDY8VMoYseOn4KLoYQBNnDs+CkGK0szfEogBiCbiAzQNWNTx4RPEp9mGJ8FmyCyzYQMZmRggERjcGgYXoXoYO3qVQxPHz5jhKcqbMkXH8CVtOkPAMNZWEhVpoSHAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "log": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAqElEQVR4nGNgGAWMMIa0vNR/GPvpw2eM2JXjMEBaXur/iRUNcEGLiAaiDWGEaT62YQPDocsPGex05RmsAgIYLCIaCGp++vAZIwu65kOXHzIwMGxgCNAWJGjABgaG/0yEFF14+guvPIoByF6AAQNpNrwGsiBzkL0AU4xuADqfySKigcEqIACuGeaCDVffYyhGBhuuvmd4+vAZI95oRE4b6AAWzRQnpIEHAPuuUklSz1V6AAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "branch": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAgUlEQVR4nGNgGFJAWl7qP0Wal13O/o9uCBMxpkvLS/3v3hLIsPL4fYbuLYGYaqXlpf5ne2ljmI4uj80FjMiKArQFGTZcfY9hADbxpw+fMaIYgGwIMWDD1fcMTx8+Y2RBN3UDAwNOl8BcgwxQDED2BsyJGDZDLcAJiIlritLDKMAEAOdQQQeOgB1nAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "leaf_fallen": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nOWSsQkCQRBF34oNeGCye7AFWMIVcKl9WIrx9WFqZmIJFiCoyYE2IIyRx+zusAYmgj+def9/mIH/UIheQvRizeafQIDjZglANyDX883pHWdwBajVDSPapGgQopccbPqW+/5itpx9AycGOdz0LUAC5/WLBrVUC54M3ulWag1OGmwPT2tehQFciF7WqwW70wPQNx8BqvAk/WW1r/tNvQArhkwP/1QoUgAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "pinecone": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAkklEQVR4nGNgwAGk5aX+I9O4ABMuzSbVBig0PkNwusB/ltd/QpoZcWkO0BaE8zdcfc/w9OEzrGoxvADTbKcrz8DAwMBgpyvPEKAtiNMbLLg0H7r8EIVmYGBg2MDA8B/dJVgDEV3zocsPsSnDbQAuFxBtANkuePrwGeOGq++xKsQVExRHI1ZBmCHILsOlbhQwMAAArlVSmMaY1wUAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "nest_eggs": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApUlEQVR4nGNgGAVYgbS81H9sbKI1f3n/6L+0vNR/aXmp//MuPYOzidYMwzADYBibIYzImm9eOIEiueoxC4Yltb4mDE8fPoPrY4RpDtAWZLDTlWc4dPkhQXrD1fdwQ1iQNcMAsmJkABNnYGBg2MDA8P/pw2eMTLgUwACy7dgAy9OHzxg3MDBgBA4+VyB7ASUQA7QFsdqCDJA1oxgAM4SQAciaBwcAAB6Get8qeMqjAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "cloud": {"cat": "props", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAb0lEQVR4nGNgGPKAEZeEtLzUf2T+04fPsKrFEIRpvHnhBIq4uoEFVoNQONLyUv/RNaIDdIPgBhCjGd2gpw+fMTKSoxnZECZyNcMAEwMDA8Oqxywka4TpgXuhefMZkgyo9TVBhAHMEFIMwJUuRiIAAPb+L0UvI0GZAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "grass": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAApklEQVR4nGNcdjn7/8rj9xnwgQdHHjMo2MjC+eGWigwrj99nCLdUZGD0n+X1H69uAoAJXSDcUpEyA2DegRmEzcAHRx7D2dT1ArLJ+ACyOhQDkEMaF0D3EkYY4NMAiz6YRbSJRgYGzLDAFzZYAxE9LPCFDUmB+ODIYwzX4A1EdMUKNrIoljw48hi/AdhchBwrCjayDEwwAWwBhS0ZI+dceDSiZ1dSAAB0akZdUdDOtgAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "grass_flowers": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA2klEQVR4nKVSQQrCMBCc9B0WmldIoC8Q0VPJoXi2L9A/+ILaq/QgvXoWDwHxFQZy8RXWg0RTszaF7m3Z2dmd2WXLatZiRERussfGA0jBwwQWtMbOAxyv9zBBCBQkGBORFNzTSenWypA5e1SXltLuki0mW+RNQdZZ3xml4MNM/I3DlAEYZi5JcIqSYCMA1Fn5JXCfyE62m1AhBUfeFO8rAMBZNAC6bq9uXXtsTSuD+VOjzsp+E/um2y0HPVKdlWQz8OeMWhkkaewRWQlujdzAArQyHU+SNP7UrMEvtfVS0Gc4KuEAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "dirt": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAvklEQVR4nJ2TOw7DIBBEB2RxCQoqqgiFPhK1latE8iF9AiSfwAWXoHEKZ1HCz7FfxWcZNLPAXs/bBgDOKMzLihY+RFgpijpGAlfhZ4p9iMX8LwEfInyImEb9s26l2AVyZcIZlQqtFJiXFc4o+BDTHjsKkcJrMdCgdni/pd+ZbgattpJlKwU4eWkV1SBLziiwx11v06i7j6gHp3SvcuohAaW10wL0H4BPBkd/4TvxGkN1NbuxR7LQaxuRt9wZhTcvYU+Adh/SqQAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "sand": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAo0lEQVR4nMWTwRGDIBREn3ZAF9RgBRwpI6WkBqv4l8ykAmzBewpICcnBwaD+j1yc7I3P7s7uZ+he0/hBQRJhiBEA5wPv+anR6NUprGKAx/1m0X4GSUQlOB9WM43TWRVaYVZoQRKxDZIIzgezGix7+m+Fg4EWt1bhYFC+fRYPMeJ82MzL87U7OIsP0JekvaCstK+RYVaofaBNAuuiRVw1yCnO8AVgBj1TVeinZwAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "stone_floor": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAp0lEQVR4nJ2SMQ6EMAwElzwqUiIqat6CEKKjv6cgGjpqKgQSn+KqIF9iOwdukx3v2i6avr28s9Cqrkos68a+GU28HycAiGIAMJqQwuuq/B/AlRiB656biQrwzt4RpKLvRvqsQajDYprHi4qe2AeiCN5ZcdqSu2QG2s6DmLq8AVpn2jGOaHLXth8nPkMnwtlTDtBgV4v1s4U3ldxB7ogSQByBixQGzMG/QFtOaFOc0OoAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "water": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAWklEQVR4nGP0qt/xn4ECwERIQUiwHmUGrFl7Ca88Cy7bkDXiE2ecd+nZf0K24ANMlGhmYCAiDEaAAfBoJCcKGRgYGBgpScohwXqUeWHN2kuDIBDhBhDKdbgAAIRIIUzrjaOJAAAAAElFTkSuQmCC", "n": 1, "ms": 0}, "grass_edge": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAA5klEQVR4nK2SOwrCQBRFT4aQFdhICNHCSoJpxZBabCxdhOACXICLcAduQwbSCi4gkSg2rsDCWOgbcPBD1FMN9/24740zXo4qLCb9NqssZ9JvA7DKcqMLojnPGtRB/VL8lwauPApdGrGVBA9JErN1ALfQJa0kYN4MWG93AOi7JrHkdAFgbw0CcKajbqUbyiQJuqGYNwMWx9LE7LzN4XxrUNf35nAm9j0AVBqFL5NeIcVpFOIMep1qNuwY/3VRse99XQxf/APbWu0Gse8he0uj8PMVZKIszsZ9qloT32EsvDubYJ88jUKutThTTnggCKAAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "sky_day": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAMklEQVR4nGP0qt/xn4ECwMLKykyJfgYWNjYKDRh4F7BR6gLWURcMh3Qw8C5gY2OhyAAATVgDk5kQhsMAAAAASUVORK5CYII=", "n": 1, "ms": 0}, "sky_dusk": {"cat": "tiles", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAALklEQVR4nGOsilrxn4ECwMLG/J0S/Qws7Mw/hrwBLBQawDbwXhh4A0YDceADEQASrxHWJtmynwAAAABJRU5ErkJggg==", "n": 1, "ms": 0}, "butterfly_fly": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABcUlEQVR4nO2WwW3DMAxFGSETGMjFNuBzTx3AA/jWRbJJ7x7GA+TcFRrAycWAV3AvpfpDixJlpEWA5gEGBIIUP0WJMNGdqZpyqZpysdote+TE5rLHJLy+nK87TVjMp2rK5XQ8EBFR29ONYLRr+2t7WGNRo/TT7HuZFBNhkOYjhRddTfMw0ul4oLafborntaUQhPdMsaUBDoOKrvbO8gqmfKTgkC1kt8anwAawPkauUbeTSWPJLT6PQE4D3MryjXaCGpfzdcdXXhM0DyO1/aTOGGYexj87ZMfC8Y1pJ4gCtULmYVy915e3D2+LPR2in4PkOcLxKbY2wMmkoQLafvJFxAqJicC9cgZgLrkN8E/AIh4JFSIHkaTo6uQNQN9ctjTAHwCKTw3CnEIwcQ58XXPY0oDgENSSy1khwacUircOwd/AdJhVUy6f76/+t5N/QfFXVPpo++AaY62CQxqscaxPfindK/GyAM3n0bhHA548+Sd8ASvaWx9nyXAMAAAAAElFTkSuQmCC", "n": 4, "ms": 110}, "bee_fly": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABHklEQVR4nO2VMW6DQBBFH8inAFnUKS1xC4uUvg1V7uEDpDTXQIrsxrUdmdaS5dLSpMkigpiN2bWyVsSvZhj+n78zYoEnRJolkmaJaPm/NpBmiax3jax3jZi+3fxeDWf/IQ2YXtfzUa7nY9u3m/+m4+U/tIGh/tqzR/mfWScClEUOVc1qfmM1v0FVUxa5nA5NNGTg7ftdAKoa4EeucQFOhyYqi1wMryzytvb+OWtzje/rvz2EbYO2LT5ig5ftUi7bpdhiW/+x/KgvsN8sAHh5/UCLten58O/lGvQ1XPmxi8DQFnz4Y/4wRqt/ybry49AGYNw3bYbY5fjw49AGuhqmtt8s0GKtnyv/ae6AroZW0w7vwx+8jP7SwIQJEyaExBchXzAhgWPWzgAAAABJRU5ErkJggg==", "n": 4, "ms": 70}, "dragonfly_fly": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAA7klEQVR4nO2UMQ6CMBSG/xJOATHsDrJwDSYNM/EEXoCpF/AExJno1Gt00cHdGD2FCS62edQWUCJh8N9K/++9Py+vAFNVGAV1GAX10BpdHmYab5c7C6Og5kICAIo00d+op09TLiSKNNF3Ns6nzV4N31LbPLZiZnAaxMUxEwSAbPZAtj0DAKrNHNXVp807J8CFxP5wAgCslotWjlGQprUVANrHT2vFean5ttAePdApHHfrRmMuJLiQnYulJqCCK9bFNVKZpjgvdRClvhMweRfn0wM19d16mz55NZ7rYixNOwBdpG80lO/1K/0l/9coegKVWIuxOdS7cwAAAABJRU5ErkJggg==", "n": 2, "ms": 80}, "beetle_walk": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAABKElEQVR4nL2VMVKEQBBF/2xxCgi4gXsN8xHiLQ5gGXgei1jlMGtsQgDXmE381meYnh1L3V9FANvvd/fQzQKRmrYOj89PoWnroM/iuGuK+djz/2CDsXhXUgQA+K7H9PYKAFjmNcmR0VjKYg4pk6atg+/6zXMa+q5PdqNMnJxMittURZPYQLto2jrkToAxqd/prXxFUAOOp5dkARgHFrgrQooPFj+NA3MENuTioyP84O/wPn3sTM7jkJ2BEl7zOT2Ba7CasIPf8gc1ohRmsMp3/WaweF/Ka87dFtxamyEsVfw94FAdT/fFHtyYSofw8wdF6GvLrV5KMoShWubVsQMgs4JfsrZgmVeHcTBXUPmzMN9DyMsamlxyLaKE5wUY/wXWceaS/yV/U10AG6YBKSD7HyMAAAAASUVORK5CYII=", "n": 2, "ms": 160}, "ant_walk": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAA2klEQVR4nO2TMRKDIBBFP7ZpUmth7pAzpErpwCF1vBMUUtNQmyKzzLqBMZgy/hkH/Oz7MisAp04JdX271vi/co0sHrRJEB+5n/vIEQ4AlAyZpzEt0vvivOIhi/NK5KDr25XqSjk5frMBmt+ul1RsQ4T0yeNBR3lFMIe+lQ0xdeco3+TMvfleaA3/sQHZplrV8g3w/hc2RNwfT9DIfRsiBm3Aa6j9so7zgzapnnj+LM6r1IHFeTVPIwZtNjvkB43fCnkAiaMcKeIop6iub9fcvS35fL0mq7yDf9MLBpHOLya/xx0AAAAASUVORK5CYII=", "n": 2, "ms": 120}, "ladybug_open": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAAxElEQVR4nO2UPRKDIBCFH0yOYKWFlSfinJ7IigIq70CKZBOEXX7G0UmR17ns91ieCvDXL2uaxzDNY7iSVxLI1Z31bP8ZPivUJi4N0ZpW7PFIDdZl+DybbQcAHGpA4IaQWJLkoVMDs+38xu/6ugzZSWtsyUNnXTdLAXl8sWhiru6sVzWWJHlkCcQx9qy1rHM9Gnh9lTVQ0hkWiP4CZ70ygBgn8I2R4u9hJY/DK2g5Tbp5D8t5dN2EtFHJPGapN/VrvVFv0RPkTqNEiqxtUQAAAABJRU5ErkJggg==", "n": 2, "ms": 220}, "snail_crawl": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAQCAYAAAB3AH1ZAAAA0ElEQVR4nGNgGAUDDBjxSUrLS/1H5j99+AyvenL0s+DT3BdhgCJWtILhP7EOIVY/VoOQNR+6/BAubqcrDzXoAl5HkKIfwxCY5kOXH8I1IAOYOC5HkKofZxQga0D3ASmAkH4mmKvxGYLPYkJ6CelnkpaX+h8cGobTIDtdeZzBycDAwIBPLzH6mXAZBNMIC0IYDYs/bI4gRz8jAwMkGE+saMDlCZzAIgKiB12vRUQDhhgu/UwEVeHRTGrBhE0/3ABiEhMyQLYcW4lHyDxKHD+8AAAheJO5ixYn7gAAAABJRU5ErkJggg==", "n": 2, "ms": 400}, "caterpillar_crawl": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABkUlEQVR4nO1Wu27CQBAco3wFFIiGmsIN/0BjIfBfRClC5dqVv8QgRON/cOPCNQ1yAb/hVGuN13fnGKIoUryNH3szs7O3PgDGGGOMn4rZfFq/gn0F/2xMXMkhRcm6vvXCyets9y6dIe9dnBO9kI0kWYAkCzrkNgN+tIIfrazNYE7mvVcPT/AuE4K36bv0bE2YaKAYSLIAAJDmtxaBiVQMFHHZ4TDtQJrfOgb9aIUiLjsN1E0DYG2gbkaSBY0W18I1vQmBFCEG0vyGcL3oFCqknGMsAITrBcJs0QgDwGFzaWF1E0S3ucZoNkGaxjiXvsYKXr87bC51MwGyA0zORfIO2AywmOR5BzjPca8enmgLP0+gxtn0eQJNONOzBxg6CGB+XeJ8OmK726NaXo3CRVw24ycjtd3tcT4doSdCcMIrxlnTNEkax/VofcH24SRfxCU8La4L5ANOd1ob6GuECyfYPhyfJ/rbZ8wQH60CTKflbD6t3z8/ar6aDJi4fgun6+zzMfg/x3d/5/8K7tn8GGP8s/gCidmPka8xA/4AAAAASUVORK5CYII=", "n": 4, "ms": 150}, "worm_wiggle": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABGUlEQVR4nO1VwQ2DMAx0qk4BD4bINlmFd5ZgAOZggQ7BA8QW6adGVxNDQlu1qnJSJDB3PtuJCFFBQUFBQUEW6qYKOXHJifG0+FewV0jdVGHphk2xGN8b0NING70Wl9p3DS/KRQOtECwUOTJ+NKA9bY6v/HY0PFkHEdGFg7e2J15ERLe2J2lERGS9W9c0zgaNrHfqxDkv82R+LZ6qxZrl4r4wF78baSDBTTFHNo56jcsc1NZNFfAZm4hpU/KnADdpGmdz1T6yUU5ibsh6txakFYdDxGfWPga2Dg551ruA79M4G47FvPjUxPyedkAe6djxkxzmndXGcskmUrWolzut9ZiU8MwVlfJzOvI8o2V9ruYjePVu/5lG/hl3w7xwHthU9gAAAAAASUVORK5CYII=", "n": 4, "ms": 150}, "frog_idle": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAAA70lEQVR4nO2UMQ6CMBiFH4ZTgAlxYu3AgFdgYdOzmM7EO3ADvYgMDF2ZDERYWdjrBCnQEpi02je1r+/7h5c/BYyMjES5nsNdz+Fr/Z/iXc/hXVvxrq1GYZX/jXycRjxOoxkv8wFgJ4YKlsEnIQAgoGRoLaAEAOCTEAXLoGr403yfU/Gi398t1YAl5QlDXTaW6OnK77bCwLxFnXlbfLjcX6sGXE97qa8jb08fzsfDInx7PBcH68bbW9ZHhANKgAR8OGvKDxuQJwwBJYsNT7MyTzfelrWXJ0wKTrOq5nXirf43rMtmdJYNkGV76c4b/avezXtUXWa00oYAAAAASUVORK5CYII=", "n": 4, "ms": 250}, "frog_hop": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABeUlEQVR4nO1WoW7DMBS8SPmKZFI0VGoQ0P1CSdE2ED7lFybjaL8wlQ9sRSX7hRUEhBZNqZbQknIPTM6eM6dxbINO6pEqfvfe+S5WauDMECeRiJNImK6fHVwMxEkkjoe9OB72Cndo3be+M1wMSI78Xa4WQm56uVootbEZU/QD3RAAaOo2MFmn9V21xYzNsau2yNY5yqICAKSc4eX2uavN2Fw7P+VMN/oPyqLS9tvoa4cAUEhD674MTOn1MYP2hnQATTDlDCgggJ8EAdAEhYsBObsf5OPbl1H/092V8uyiH9JCts6RcoZsnf8SB2o62Bqg6/c31yd7Xz8+veqHgL83aGNgijbt1e3BRl85ATYJuhqQz2VRIeXs5Bvuc33oKwG4HEFbA7rNy693H31uylnHtdUPXRP0ZaCp20CeiKG/WqXe+0Db6gcyAJrKGCSXCjV1G5jcFUy5ppgyU8cNXRPcPLx3YmNmaN3VuM1MLZfekcfuy1O4F1zwP/ANS3ysOIlfK4cAAAAASUVORK5CYII=", "n": 4, "ms": 110}, "flower_yellow_sway": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABRklEQVR4nNWXMYuDMBTH/8p9go5acCu4VbjvcHAUD+d+jk6db/IbdCw4dCqIcPQTdCn0Nsej0Hbs6JpOF2JMYmrAkAdiEt7vb/J4eYmAxMIoIKL2K2aiMRb7JoPrMkGcotO+Xe6e7gSGaIzN+rxAXSa0X5cJ+H5fRE00bLA+P/DvrDOmMhONMVmaEnwEH4dry3FZNPjZzgAAcXoWppOJhi2WZsDtcvfi9NwBl0UDAL2LN9WwxWpHcfIxpe2hGaDSsMW2FsELiUyVAaYaNlhhEeTTSTYmm4SK7wvg0O+z20DG65xi1CGMAvK1+SRhFLQeJewg37kHyITzKkNeZUofF3l6EwyjgORVBgBYLfaEh/vMVV5YA1iAEcVqsde6CrvEd04BFtod/3D6/gXw2j+Aq3xLiC0i2qCDvHALAMD7ek7fQybhCv8EF3z4krpoCTcAAAAASUVORK5CYII=", "n": 4, "ms": 260}, "thistle_sway": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABS0lEQVR4nGNgwAKk5aX+Y6NJAZSYQU+9TNgMiLfuw0qT4ghyzaC3XkZsBuACC48WMTx9+IwRpwIKzRgIvSgp4OnDZ4wLjxYxMDAwMOQ5SKDQxAJKzBgIvSM+BWAISMtL/RexF2ZQsJFleHDkMZx+c/AtQc9Twwx668UoBBkYGBgUbGSx0qQASsygp16MAHj68BnjmdYLDAwMDAwPjjxmYGBgYDjTeoHo2KfUjIHSi1FVSMtL/fef5fUfmzip+pHlyNFPqv0wO4nRzwQT7N4SSLCuxaWOkH5YDJCrn1T78RWU6PpRsgA+R8A04wNDUT8TAwMkxEp91uM0BFlzqc96jBAeyvox2gHIobTy+H2GcEtFOB+b5UNdP9Z2AIxtUm3AACtVGRhw562hrJ8FXQC5wCLF4qGqH2tDSFpe6r9JtQEDAwMkFEntDg8l/QAusvSdswMYjAAAAABJRU5ErkJggg==", "n": 4, "ms": 260}, "daisy_sway": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABM0lEQVR4nO2WMQrCMBSGf4unaMGOrh0cPIMI0mN4ACdnpx5A8AZOLr2DDg5dnaSCri7O1sUX0iQ0TQMNER+UpKHfn5fX95IAf1NbFIcV3/at4YpFFIdVFIfV63mrtSZiNhp9s4EocClO7F3st3Wiq4YLNhAHxsm0BotibcxGo292QB0xgu/bkvWD0bY2yb18MI43Gw1XLMuAe/kYjJOpal2NArzZaLhiWQDEKKrMtA5NNFyxUirRxyrTZYDOGfpLTSXUdX5+cSa8tAleihPEdNKlF++EjtcFsOv8pGvjP4D6JWKxm7FztO09wDdeugeoPsryFFmeau8BPvJDHs7yFACwmh8qHv6ONaavr7y0CRKwP14BAOdNAUBfu7/AMxF6qIZagZ7y0ilAkZqsE1Br4oRv/AeyKdUybbinzQAAAABJRU5ErkJggg==", "n": 4, "ms": 260}, "dandelion_seed_sway": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABDElEQVR4nGNgwAKk5aX+Y6NJAZSYMVB64QZ8ef/oPzaaHmYMlF6sBsAwJY4gxYyB0ovXAGo4ghgzBkovI7pBNy+cwBlI6gYWDE8fPmPEqYBCMwZCLxM+A6pa+1D4Ny+cwFuoUGLGQOkdTQHoBqgbWOA0gNgUQI4ZA6UXwyDkQsN/lhdJJSkx+kkpREmxH2Y2Je6HGwSj/Wd5/UfmE9Q8BPUzoQtgyyekNIKGmn4WbIrQDeneEsjAwMDAUOqz/j++Qmgo6meBaYYpginEohlvCTxU9cMF0A1hYGBgWHn8PsOZ1gsMDAzYkxY+RwwV/RjtAGS+SbUBw5nWCwQtH8r6cSYpk2oDOJ8URww1/QD7y/IEM/QwQAAAAABJRU5ErkJggg==", "n": 4, "ms": 260}, "tall_grass_sway": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABMklEQVR4nOVWMQ6CMBR9cAWddPAKDOxegMVzODMxM3kPEycWj0DiwmDiAcQQuAYu/oaWX6rW2FTfQmn/e21f298CDyxXix4GmGJsNFxxReP+su2HQSqBi/mUhisuAIS6yeyOm6ec1cFG45tcyYA4i1jicrXo4yyS/nWCNhouuCEAtLcuSJPCOBmK4Ry20XDFFQZwzh1O15HoFGw0XHEBIKQzQxhuF66Oa7fRsO3fduxSDqjy8yiAa0uTAu2tC0xxr2q44AoDVKfqsmHrVdAK0rajmPl6JvGq/Iw4i0RZncC7/adJgd1xI/UBAHXZiLKqIeUALolQ5/QdQh287/zRNajDVJvP/NFDSHWtLhvWSR1844t3wFQSIXBn13e+tAOmnHpmFXzkS26Y3s+6q+9X+H+JO3uBpHltPDrCAAAAAElFTkSuQmCC", "n": 4, "ms": 260}, "fern_sway": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABOklEQVR4nN2XMQ6CMBSG/xpvoBMMhBswuDC5GxLjxCGcmZyZuIEHMHFi4QgmLg4mHACN0WvUwZS0QBFbY1PfQqD9fh4/fW0e0BOu59C+8SGho2GKrQV25ZrqJqGq8St2JBPIihX2xwpZsVJyU0fjl2zLAF4AgHYSn2qYYmsBtnR25ZoutwvhfmgSqhom2BEvwNybbQJh0mwTDHJTR8MUK5RAEuWIQx+n9CxMOqVnxKGPJMpl3/4VDRMsAdq1AwBx6GN/rOor/zyJctyvD8IL6WiYYoXk+VrpqqPm+L/wpMvBPhebTtrO1w7y7sgclO2oNvPE9Rza3DnfOQi8Nhf2B2zmx/frgyBF63iIC1+Y3Ay2fGznpeF6Dl1uF8q9gC18Zy/A4nK4qbzbKl7aDE3nEwDAdD75uBmyiX8CklTO5p2iI+kAAAAASUVORK5CYII=", "n": 4, "ms": 260}, "reeds_sway": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAQCAYAAACm53kpAAABJklEQVR4nOVWvQ6CMBg8XFk0cdIBFicXhr6Gie/hIxAm49toQuIrODIQE3eJwZXdRQdtbUv5KTUieFM/7rv7mkspAC9MnckdJajiTT3a0g5ow3I+EhrltcyrhjT1aEvLAqhjqgsTj29qWQBxeitt5PkicxOPtrQsgPFqViji+bKETTza0uZeAUrKpk3QxOMT83W0uQCI7yk3xENOeOpM7sT3EG1iEN8TapkHAHdoIzxlSJOrZTo/Ta6Wai6tAbAaAMJTBndoM055CZZtCNBL+Nf1lQH0HUIAqrT6zitPAG1UCaqGdE0/AN4XCY/z4ZIT0WfRJhYusC7rLeB50673EXQQLAgz6bKenYBgQQAA292RNfFrvuaHd10vfIfr/j+rvt990P8lHoWMXCZpzwkTAAAAAElFTkSuQmCC", "n": 4, "ms": 260}, "water_flow": {"cat": "anim", "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAQCAYAAABQrvyxAAAAc0lEQVR4nGP0qt/xn2EIAyZCCkKC9SiygNb6GYd6DLAgc5B9u2btJaLE16y9RJY+dECqPpg447xLz/4jKyIVwDwxUPqHfBIimIkHOxj1wECDIe8BeDFKSVE4kOIUlUIDXYSGBOuNFqMDDoaPBwZ7qxMXAADL4VPy7WoXVQAAAABJRU5ErkJggg==", "n": 3, "ms": 300}};
+const BICHOS=[
+  {id:"caracol",s:"snail_crawl",t:["baba","hojitas"],victima:"mushroom_red"},
+  {id:"oruga",s:"caterpillar_crawl",t:["hojitas","bolitas"],victima:"clover"},
+  {id:"escarabajo",s:"beetle_walk",t:["hojitas","tierra"],victima:"bush_berries"},
+  {id:"hormiga",s:"ant_walk",t:["tierra","fila"],victima:"fern_sway"},
+  {id:"lombriz",s:"worm_wiggle",t:["tierra","gotas"],victima:"leaf_fallen"},
+  {id:"abeja",s:"bee_fly",t:["polen","aire"],aire:true,victima:"flower_yellow_sway"},
+  {id:"mariposa",s:"butterfly_fly",t:["aire","naranja"],aire:true,victima:"daisy_sway"},
+  {id:"libelula",s:"dragonfly_fly",t:["aire","gotas"],aire:true,victima:"reeds_sway"},
+  {id:"rana",s:"frog_idle",t:["gotas","huellas"],victima:"rock_moss"},
+];
+const ORDEN=["oruga","abeja","hormiga","caracol","libelula","escarabajo","mariposa","lombriz","rana"];
+const NOCHE=new Set(["caracol","lombriz","rana"]);
+const AEREAS=new Set(["polen","aire","naranja"]);
+const MARCA={
+  baba:(c,x,y)=>{c.fillStyle="#cfeef7";c.fillRect(x,y,3,1);c.fillStyle="#ffffff";c.fillRect(x+1,y,1,1)},
+  hojitas:(c,x,y)=>{c.fillStyle="#a6d36b";c.fillRect(x,y-1,2,2);c.fillStyle="#2f5e2d";c.fillRect(x+1,y,1,1)},
+  bolitas:(c,x,y)=>{c.fillStyle="#1f3d1e";c.fillRect(x,y,1,1);c.fillRect(x+2,y-1,1,1)},
+  tierra:(c,x,y)=>{c.fillStyle="#6b4a2b";c.fillRect(x-1,y,4,1);c.fillRect(x,y-1,2,1);c.fillStyle="#3b2f25";c.fillRect(x,y,1,1)},
+  fila:(c,x,y)=>{c.fillStyle="#3b2f25";c.fillRect(x,y,1,1);c.fillRect(x+3,y,1,1)},
+  gotas:(c,x,y)=>{c.fillStyle="#9ed2e6";c.fillRect(x,y-2,1,2);c.fillStyle="#4a7fb8";c.fillRect(x-1,y,3,1)},
+  polen:(c,x,y)=>{c.fillStyle="#f2d14b";c.fillRect(x,y,1,1);c.fillRect(x+2,y+1,1,1)},
+  aire:(c,x,y)=>{c.fillStyle="#f4efe2";c.fillRect(x,y,2,1);c.fillRect(x+2,y-1,1,1)},
+  naranja:(c,x,y)=>{c.fillStyle="#e08a2f";c.fillRect(x,y,1,1);c.fillRect(x+1,y+2,1,1)},
+  huellas:(c,x,y)=>{c.fillStyle="#2f5e2d";c.fillRect(x,y,1,1);c.fillRect(x+1,y-1,1,1);c.fillRect(x+2,y,1,1)},
+};
+function marca(c,m,x,y){
+  const sombra={set fillStyle(v){},fillRect:(a,b,w,h)=>{c.fillStyle="#1b1f1a";c.fillRect(a+1,b+1,w,h)}};
+  MARCA[m](sombra,x,y); MARCA[m](c,x,y);
+}
+// Control: cada par de marcas es de un solo bicho
+BICHOS.forEach(a=>{if(BICHOS.filter(b=>a.t.every(m=>b.t.includes(m))).length!=1)console.error("marcas repetidas",a.id)});
+
+// ---------- Estado ----------
+let E={caso:0,est:[]};
+try{const g=JSON.parse(localStorage.getItem("quienfue3")||"null");if(g&&typeof g.caso=="number")E=g;}catch(e){}
+const guardar=()=>{try{localStorage.setItem("quienfue3",JSON.stringify(E))}catch(e){}};
+const WORLD=512, VW=160, VH=96, SUELO=64, POZO=[416,480];
+let yo, sosp=[], escenaMarcas=[], deco=[], tachados=new Set(), resuelto=false, cerca=null, cam=0, festejo=0;
+
+// ---------- Imágenes ----------
+const IMG={};
+const listos=Promise.all(Object.entries(D).map(([k,v])=>new Promise(r=>{const i=new Image();i.onload=()=>{IMG[k]=i;r()};i.src=v.src;})));
+const cuadro=(k,t)=>{const d=D[k];return d.n>1?Math.floor(t/d.ms)%d.n:0};
+function pintar(c,k,t,x,y,flip,f){const i=IMG[k];if(!i)return;f=f??cuadro(k,t);
+  if(flip){c.save();c.translate(Math.round(x)+16,Math.round(y));c.scale(-1,1);c.drawImage(i,f*16,0,16,16,0,0,16,16);c.restore();}
+  else c.drawImage(i,f*16,0,16,16,Math.round(x),Math.round(y),16,16)}
+const $=id=>document.getElementById(id);
+function rnd(s){return()=>(s=(s*16807)%2147483647)/2147483647}
+const culpable=()=>BICHOS.find(b=>b.id==ORDEN[E.caso]);
+
+function marcasDe(b,cx,r){ // nube de marcas alrededor de un punto
+  const out=[]; b.t.forEach(m=>{for(let i=0;i<4;i++){const a=AEREAS.has(m);
+    out.push({m,x:cx-14+r()*28,y:a?30+r()*14:SUELO+2+r()*3});}}); return out;
+}
+function cargar(){
+  const c=culpable(), r=rnd(E.caso*131+7);
+  resuelto=false; tachados=new Set(); festejo=0; $("gano").hidden=true;
+  yo={x:20,dir:1,paso:0};
+  escenaMarcas=marcasDe(c,64,r);
+  // sospechosos: el culpable, todos los que comparten una marca, y otros hasta 6
+  const comp=BICHOS.filter(b=>b!==c&&b.t.some(m=>c.t.includes(m)));
+  const resto=BICHOS.filter(b=>b!==c&&!comp.includes(b)).sort(()=>r()-.5);
+  const lista=[c,...comp,...resto].slice(0,6).sort(()=>r()-.5);
+  const xs=[136,200,264,328,392,456];
+  sosp=lista.map((b,i)=>{const x=xs[i];return {b,x,y:b.aire?34:SUELO-13,m:marcasDe(b,x+8,r)};});
+  deco=[["tall_grass_sway",104],["rock_small",170],["fern_sway",232],["mushroom_brown",296],["bush_berries",360],["reeds_sway",420],["reeds_sway",470],["daisy_sway",8]];
+  $("num").textContent=`${E.caso+1}/${ORDEN.length} ★${E.est.reduce((a,b)=>a+(b||0),0)}`;
+  dibujarHud($("hudA"),c.t);
+}
+function dibujarHud(cv,ms){
+  const g=cv.getContext("2d"); g.clearRect(0,0,16,8);
+  if(!ms){g.fillStyle=getComputedStyle(document.body).color;g.font="10px monospace";g.fillText("?",5,8);return;}
+  marca(g,ms[0],2,4); marca(g,ms[1],10,4);
+}
+
+// ---------- Controles ----------
+const teclas={izq:false,der:false};
+addEventListener("keydown",e=>{
+  if(e.key=="ArrowLeft"||e.key=="a"){teclas.izq=true;e.preventDefault();}
+  if(e.key=="ArrowRight"||e.key=="d"){teclas.der=true;e.preventDefault();}
+  if(e.key==" "||e.key=="Enter"){ if(document.activeElement?.tagName!="BUTTON"||document.activeElement.id=="fue"){e.preventDefault();acusar();} }
+});
+addEventListener("keyup",e=>{if(e.key=="ArrowLeft"||e.key=="a")teclas.izq=false;if(e.key=="ArrowRight"||e.key=="d")teclas.der=false;});
+[["izq","izq"],["der","der"]].forEach(([id,k])=>{const b=$(id);
+  b.addEventListener("pointerdown",e=>{teclas[k]=true;b.setPointerCapture(e.pointerId);});
+  ["pointerup","pointercancel","lostpointercapture"].forEach(ev=>b.addEventListener(ev,()=>teclas[k]=false));
+  b.addEventListener("contextmenu",e=>e.preventDefault());});
+$("fue").onclick=()=>acusar();
+
+function acusar(){
+  if(resuelto||!cerca||tachados.has(cerca.b.id)) return;
+  if(cerca.b===culpable()){
+    resuelto=true; festejo=performance.now(); const est=Math.max(1,3-tachados.size); E.est[E.caso]=est; E.caso++; guardar();
+    const g=$("gano"); g.hidden=false;
+    g.innerHTML=`<div class="est">${"★".repeat(est)}${"☆".repeat(3-est)}</div><button id="sig" style="font-size:1rem;padding:10px 18px">${E.caso<ORDEN.length?"Siguiente ▶":"Fin ▶"}</button>`;
+    $("sig").onclick=()=>{ if(E.caso<ORDEN.length) cargar(); else fin(); };
+  } else { tachados.add(cerca.b.id); cerca.sacude=performance.now(); }
+}
+function fin(){
+  const s=E.est.reduce((a,b)=>a+(b||0),0); const g=$("gano"); g.hidden=false;
+  g.innerHTML=`<div class="est">★ ${s}/${ORDEN.length*3}</div><button id="otra" style="font-size:1rem;padding:10px 18px">↺ Otra vez</button>`;
+  $("otra").onclick=()=>{E={caso:0,est:[]};guardar();cargar();};
+}
+
+// ---------- Mundo ----------
+const cv=$("mundo"), cx=cv.getContext("2d"); cx.imageSmoothingEnabled=false;
+let antes=0, ultCerca;
+function paso(t){
+  const dt=Math.min(50,t-antes||16)/16; antes=t;
+  const mueve=(teclas.der?1:0)-(teclas.izq?1:0);
+  if(!resuelto&&mueve){ yo.x=Math.max(0,Math.min(WORLD-16,yo.x+mueve*1.1*dt)); yo.dir=mueve; yo.paso+=dt; }
+  cam=Math.max(0,Math.min(WORLD-VW,yo.x+8-VW/2));
+  cerca=sosp.find(s=>Math.abs(s.x-yo.x)<18)||null;
+  if(cerca!==ultCerca){ ultCerca=cerca; dibujarHud($("hudB"),cerca?cerca.b.t:null);
+    const g=$("hudBb").getContext("2d"); g.clearRect(0,0,16,16); if(cerca){g.imageSmoothingEnabled=false;pintar(g,cerca.b.s,0,0,0,false,0);} }
+  $("fue").disabled=resuelto||!cerca||tachados.has(cerca?.b.id);
+  dibujar(t); requestAnimationFrame(paso);
+}
+function dibujar(t){
+  const c=culpable(), noche=NOCHE.has(c.id);
+  for(let x=0;x<VW;x+=16) cx.drawImage(IMG[noche?"sky_dusk":"sky_day"],0,0,16,16,x,0,16,SUELO);
+  if(noche){cx.fillStyle="rgba(20,20,60,.55)";cx.fillRect(0,0,VW,SUELO);cx.fillStyle="#f4efe2";cx.fillRect(140-cam/8,8,5,5);}
+  pintar(cx,"cloud",t,((t/180)%(VW+40))-20,6); pintar(cx,"cloud",t,((t/240+80)%(VW+40))-20,16);
+  cx.save(); cx.translate(-Math.round(cam),0);
+  const x0=Math.floor(cam/16)*16;
+  for(let x=x0;x<cam+VW+16;x+=16){ const agua=x>=POZO[0]&&x<POZO[1];
+    cx.drawImage(IMG[agua?"water_flow":"grass_edge"],agua?cuadro("water_flow",t)*16:0,0,16,16,x,SUELO,16,16);
+    for(let y=SUELO+16;y<VH;y+=16) cx.drawImage(IMG[agua?"sand":"dirt"],x,y,16,16); }
+  deco.forEach(([k,x])=>pintar(cx,k,t,x,SUELO-13));
+  // escena del caso
+  pintar(cx,c.victima,t,56,SUELO-13);
+  const on=Math.floor(t/400)%2; cx.fillStyle="#f2d14b"; cx.fillRect(48,SUELO-20-on,1,3); cx.fillRect(80,SUELO-22+on,1,3);
+  escenaMarcas.forEach(p=>marca(cx,p.m,Math.round(p.x),Math.round(p.y)));
+  // la mariquita detective
+  const f=(!resuelto&&(teclas.izq||teclas.der))?Math.floor(yo.paso/6)%2:0;
+  const salto=resuelto?Math.abs(Math.sin((t-festejo)/150))*6:0;
+  pintar(cx,"ladybug_open",t,yo.x,SUELO-13-salto,yo.dir>0,f);
+  // sospechosos y sus marcas
+  sosp.forEach(s=>{
+    s.m.forEach(p=>marca(cx,p.m,Math.round(p.x),Math.round(p.y)));
+    let x=s.x; if(s.sacude&&t-s.sacude<400) x+=Math.round(Math.sin((t-s.sacude)/30)*2);
+    const y=s.y+(s.b.aire?Math.round(Math.sin(t/300+s.x)*2):0);
+    pintar(cx,s.b.s,t,x,y,yo.x>s.x);
+    if(tachados.has(s.b.id)){cx.strokeStyle="#c8442e";cx.lineWidth=2;cx.beginPath();cx.moveTo(x+2,y+2);cx.lineTo(x+14,y+14);cx.moveTo(x+14,y+2);cx.lineTo(x+2,y+14);cx.stroke();}
+    else if(s===cerca&&!resuelto){cx.fillStyle="#f4efe2";cx.fillRect(x+7,y-6+on,2,3);cx.fillRect(x+6,y-7+on,4,1);}
+  });
+  cx.restore();
+  if(resuelto){ cx.fillStyle="#f2d14b"; for(let i=0;i<10;i++){const a=(t/600+i)%1;cx.fillRect((i*37+t/20)%VW,a*SUELO,1,2);} }
+}
+$("probar").onclick=()=>$("dlg").showModal();
+listos.then(()=>{ if(E.caso>=ORDEN.length){E.caso=ORDEN.length-1;cargar();resuelto=true;fin();} else cargar(); requestAnimationFrame(paso); });
+</script>
+
+</body></html>

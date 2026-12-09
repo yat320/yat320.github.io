@@ -1,0 +1,225 @@
+<!doctype html><html><head><meta charset=utf8>
+<meta name="robots" content="noindex">
+<!-- Copia del artifact https://claude.ai/artifact/DwcL9s9o7W4PsQijLqjs4b (09/12/2026). Para actualizarla, ver el CLAUDE.md de la raíz. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Escalera al 4D</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: una pantalla. Arriba el objeto (canvas, se arrastra para mirarlo). Abajo la lección paso a paso con preguntas. */
+:root{
+  --ink:#0b0d1a; --panel:#13162a; --line:#262a45; --bone:#e9e6f2; --mute:#8b88a3; --ok:#4dd4ac; --bad:#ff6b6b;
+  --display:"Syne", system-ui, sans-serif; --mono:"JetBrains Mono", ui-monospace, monospace;
+  color-scheme:dark;
+}
+html,body{height:100%;background:var(--ink);overflow:hidden}
+body{color:var(--bone);font-family:var(--mono);font-size:12px;user-select:none;-webkit-user-select:none}
+.app{height:100%;display:flex;flex-direction:column;max-width:620px;margin:0 auto}
+.stage{position:relative;flex:1 1 52%;min-height:220px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.hdr{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));top:12px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;pointer-events:none}
+.hdr h1{margin:0;font:800 20px/1 var(--display)}
+.hdr p{margin:4px 0 0;color:var(--mute);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.score{font-size:10.5px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;text-align:right;font-variant-numeric:tabular-nums}
+.score b{display:block;color:var(--ok);font-size:15px;font-weight:600}
+.dots{display:flex;gap:5px;margin-top:8px}
+.dots i{width:18px;height:3px;border-radius:2px;background:var(--line)}
+.dots i.on{background:var(--bone)}
+.counts{position:absolute;left:max(16px,env(safe-area-inset-left,0px));right:80px;bottom:10px;display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:10.5px;font-variant-numeric:tabular-nums;pointer-events:none}
+.counts b{color:var(--bone);font-weight:600}
+.bottom{flex:0 0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);background:var(--panel);min-height:190px}
+.bottom h2{margin:0;font:600 16px/1.2 var(--display);text-wrap:balance}
+.txt{margin:0;color:var(--mute);line-height:1.6;font-size:12px;max-width:62ch}
+.txt b{color:var(--bone);font-weight:600}
+.q{color:var(--bone);font-size:12.5px;line-height:1.5}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{font:inherit;font-size:11.5px;letter-spacing:.04em;color:var(--bone);background:transparent;border:1px solid var(--line);border-radius:6px;padding:9px 12px;cursor:pointer}
+.btn.pri{background:var(--bone);color:var(--ink);border-color:var(--bone);font-weight:600}
+.btn.num{min-width:54px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.btn.right{border-color:var(--ok);color:var(--ok)}
+.btn.wrong{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{cursor:default}
+.btn:focus-visible{outline:2px solid var(--ok);outline-offset:2px}
+.slider{display:flex;align-items:center;gap:10px}
+.slider input{flex:1;min-width:0;accent-color:var(--ok)}
+.slider span{color:var(--mute);font-variant-numeric:tabular-nums;width:4ch;text-align:right}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:11.5px}
+.tw{overflow-x:auto}
+th,td{padding:4px 10px 4px 0;text-align:right;white-space:nowrap}
+th{color:var(--mute);font-weight:400;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+td:first-child,th:first-child{text-align:left}
+tr.hl td{color:#b48cff;font-weight:600}
+</style>
+
+<div class="app">
+  <div class="stage">
+    <canvas id="c" aria-label="Figura: arrastrá para mirarla desde otro ángulo"></canvas>
+    <div class="hdr">
+      <div><h1>Escalera al 4D</h1><p id="sub">Paso 1 de 8</p><div class="dots" id="dots"></div></div>
+      <div class="score">Predicciones<b id="score">0/8</b></div>
+    </div>
+    <div class="counts" id="counts"></div>
+  </div>
+  <div class="bottom" id="panel"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('c'),cx=cv.getContext('2d');
+let W,H,DPR=Math.min(devicePixelRatio||1,2);
+function size(){const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+addEventListener('resize',size);
+const AX='XYZW',COL=['#ff6b6b','#ffd166','#4dd4ac','#b48cff'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2;
+
+// ---------- geometría ----------
+// k-cubo dentro de 4D; el eje k-1 se escala por s (s=0: la copia todavía no se separó)
+function kcube(k,s=1){const V=[],E=[];
+  for(let m=0;m<1<<k;m++){const v=[0,0,0,0];for(let a=0;a<k;a++)v[a]=(m>>a&1?1:-1)*(a===k-1?s:1);V.push(v)}
+  for(let m=0;m<1<<k;m++)for(let a=0;a<k;a++)if(!(m>>a&1))E.push([m,m|1<<a,a]);
+  return{V,E}}
+const eye=()=>[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+function rotM(i,j,t){const R=eye(),c=Math.cos(t),s=Math.sin(t);R[i][i]=c;R[j][j]=c;R[i][j]=-s;R[j][i]=s;return R}
+const mul=(R,v)=>R.map(r=>r[0]*v[0]+r[1]*v[1]+r[2]*v[2]+r[3]*v[3]);
+
+const V={yaw:-.5,pitch:.35,auto:true,front:false};
+function project(p){ // 4D → pantalla. W y Z usan el mismo truco: más lejos = más chico
+  const fw=3/(3-p[3]);let x=p[0]*fw,y=p[1]*fw,z=p[2]*fw;
+  const yaw=V.front?0:V.yaw,pitch=V.front?0:V.pitch;
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x1=x*cy+z*sy,z1=-x*sy+z*cy,y1=y*cp-z1*sp,z2=y*sp+z1*cp;
+  const f=4.2/(4.2-z2);return[x1*f,y1*f,z2]}
+
+// ---------- pasos ----------
+const STEPS=[
+ {t:'Un punto',dim:0,txt:'Todo empieza con un <b>punto</b>: dimensión cero. No tiene largo, ni ancho, ni alto. Vamos a construir un objeto 4D usando un solo truco, repetido cuatro veces.'},
+ {t:'Arrastrar en X',dim:1,ax:0,v:[1,2,3],vc:2,e:[0,1,2],ec:1,
+  txt:'Arrastrá el punto en una dirección (X, rojo). El rastro que deja es un <b>segmento</b>: dimensión 1.',
+  why:'El punto se copió: <b>2 vértices</b>. Y el arrastre dejó <b>1 arista</b> uniendo el original con la copia.'},
+ {t:'Arrastrar en Y',dim:2,ax:1,v:[3,4,6],vc:4,e:[3,4,6],ec:4,
+  txt:'Ahora arrastrá el segmento entero en una dirección <b>perpendicular</b> a X: la Y (amarillo). Sale un cuadrado.',
+  why:'Los 2 vértices se duplican: <b>4</b>. Aristas: 1 original + 1 copia + 2 nuevas (una por vértice arrastrado) = <b>4</b>.'},
+ {t:'Arrastrar en Z',dim:3,ax:2,v:[6,8,12],vc:8,e:[8,12,16],ec:12,front:true,
+  txt:'Arrastrá el cuadrado en Z (verde), perpendicular a X y a Y. Lo miramos <b>de frente</b>: como Z apunta hacia vos, la parte de atrás se ve más chica. Un cubo dibujado en papel es <b>un cuadrado dentro de otro</b>.',
+  why:'4 vértices duplicados: <b>8</b>. Aristas: 4 + 4 + 4 nuevas = <b>12</b>. Fijate el dibujo: cuadrado chico adentro, cuadrado grande afuera, unidos por las esquinas.'},
+ {t:'Arrastrar en W',dim:4,ax:3,v:[12,16,24],vc:16,e:[24,28,32],ec:32,
+  txt:'El salto: arrastrá el cubo en <b>W</b> (violeta), una dirección perpendicular a X, Y y Z al mismo tiempo. No existe en nuestro espacio, así que usamos el mismo truco que con Z en el papel: <b>más lejos en W = más chico</b>.',
+  why:'8 vértices duplicados: <b>16</b>. Aristas: 12 + 12 + 8 nuevas = <b>32</b>. Es un teseracto: <b>un cubo dentro de otro</b>, igual que el cubo era un cuadrado dentro de otro. Las aristas violetas unen cada vértice con su copia.'},
+ {t:'Girarlo',dim:4,rot:true,
+  txt:'Girá el cubo en XZ, de frente: el cuadrado de atrás <b>pasa adelante</b> y el de adelante <b>pasa atrás</b>. Ahora girá el teseracto en XW: el cubo chico <b>sale</b> y el grande <b>entra</b>. Es lo mismo, una dimensión más arriba. Nada se deforma de verdad: todos los cubos son iguales, como las caras del cubo.'},
+ {t:'Desplegarlo',dim:4,net:true,
+  txt:'Un cubo se puede abrir en <b>6 cuadrados</b> planos: la cruz de cartón. Un teseracto se abre en <b>8 cubos</b>. Esa cruz 3D la pintó Dalí en <i>Corpus Hypercubus</i> (1954). Para cerrarla habría que doblar cada cubo 90° hacia W, cosa que en nuestro espacio no se puede.'},
+ {t:'Lo construiste',dim:4,end:true,
+  txt:'Con un solo truco, arrastrar en una dirección nueva y perpendicular, llegaste a 4D. El patrón te deja predecir cualquier dimensión sin verla:'}
+];
+let si=0,score=0,asked=0;
+const st={phase:'',s:1,anim:null,ang:0,rotPlane:null,net:0,netMode:'cube',dim:0};
+
+function dots(){$('dots').innerHTML=STEPS.map((_,i)=>`<i class="${i<=si?'on':''}"></i>`).join('')}
+function counts(k){if(k===null){$('counts').innerHTML='';return}
+  const v=2**k,e=k*2**(k-1),f=k*(k-1)/2*2**(k-2),c=k===4?8:k===3?1:0;
+  $('counts').innerHTML=`<span><b>${v}</b> vértices</span><span><b>${e}</b> aristas</span>`+(k>=2?`<span><b>${k===2?1:f}</b> caras</span>`:'')+(k>=3?`<span><b>${c}</b> ${c===1?'cubo':'cubos'}</span>`:'')}
+
+function show(){const S=STEPS[si];$('sub').textContent=`Paso ${si+1} de ${STEPS.length}`;dots();
+  V.front=!!S.front;st.rotPlane=null;st.ang=0;st.net=0;st.netMode='cube';
+  if(S.ax!==undefined){st.dim=S.dim;st.s=0;st.phase='v';counts(S.dim-1)}
+  else{st.dim=S.dim;st.s=1;st.phase='';counts(S.dim)}
+  if(S.rot){st.dim=3;V.front=true;counts(3)}
+  if(S.net)counts(null);
+  render()}
+function render(){const S=STEPS[si],p=$('panel');let h=`<h2>${S.t}</h2>`;
+  if(S.ax===undefined){h+=`<p class="txt">${S.txt}</p>`;
+    if(S.rot)h+=`<div class="row"><button class="btn ${st.dim===3?'pri':''}" id="rc" type="button">Cubo en XZ</button><button class="btn ${st.dim===4?'pri':''}" id="rt" type="button">Teseracto en XW</button></div>
+      <div class="slider"><span style="width:auto">Giro</span><input id="ang" type="range" min="0" max="180" value="${Math.round(st.ang*180/Math.PI)}" aria-label="Ángulo de giro"><span id="angV">${Math.round(st.ang*180/Math.PI)}°</span></div>`;
+    if(S.net)h+=`<div class="row"><button class="btn ${st.netMode==='cube'?'pri':''}" id="nc" type="button">Abrir el cubo</button><button class="btn ${st.netMode==='tes'?'pri':''}" id="nt" type="button">Los 8 cubos del teseracto</button></div>`;
+    if(S.end)h+=`<div class="tw"><table><tr><th>Forma</th><th>Dim</th><th>Vértices</th><th>Aristas</th></tr>${['Punto','Segmento','Cuadrado','Cubo','Teseracto','Penteracto'].map((n,k)=>`<tr class="${k===4?'hl':''}"><td>${n}</td><td>${k}</td><td>${2**k}</td><td>${k*2**Math.max(0,k-1)}</td></tr>`).join('')}</table></div>
+      <p class="txt">Acertaste <b>${score} de ${asked}</b> predicciones. Regla: vértices se duplican; aristas = el doble de antes + un vértice nuevo por cada vértice viejo.</p>`;
+    h+=`<div class="row">${si?'<button class="btn" id="back" type="button">Atrás</button>':''}${si<STEPS.length-1?`<button class="btn pri" id="go" type="button">${si?'Siguiente':'Empezar'}</button>`:'<button class="btn pri" id="again" type="button">Empezar de nuevo</button>'}</div>`}
+  else{
+    if(st.phase==='v'||st.phase==='e'){const isV=st.phase==='v',opts=isV?S.v:S.e;
+      h+=`<p class="txt">${S.txt}</p><div class="q">Antes de arrastrar: ¿cuántos <b>${isV?'vértices':'aristas'}</b> va a tener?</div>
+        <div class="row">${opts.map(n=>`<button class="btn num" type="button" data-n="${n}">${n}</button>`).join('')}</div>`}
+    else if(st.phase==='go'){h+=`<p class="txt">${S.txt}</p><div class="row"><button class="btn pri" id="drag" type="button">Arrastrar en ${AX[S.ax]}</button></div>`}
+    else if(st.phase==='anim'){h+=`<p class="txt">${S.txt}</p><div class="q">Arrastrando…</div>`}
+    else{h+=`<p class="txt">${S.why}</p><div class="row"><button class="btn" id="redo" type="button">Ver de nuevo</button><button class="btn pri" id="go" type="button">Siguiente</button></div>`}}
+  p.innerHTML=h;wire()}
+function wire(){const S=STEPS[si];
+  $('go')&&($('go').onclick=()=>{si++;show()});$('back')&&($('back').onclick=()=>{si--;show()});
+  $('again')&&($('again').onclick=()=>{si=0;score=0;asked=0;$('score').textContent='0/8';show()});
+  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{const n=+b.dataset.n,c=st.phase==='v'?S.vc:S.ec;asked++;
+    if(n===c)score++;$('score').textContent=`${score}/8`;
+    document.querySelectorAll('[data-n]').forEach(x=>{x.disabled=true;if(+x.dataset.n===c)x.classList.add('right')});if(n!==c)b.classList.add('wrong');
+    setTimeout(()=>{st.phase=st.phase==='v'?'e':'go';render()},n===c?650:1300)});
+  $('drag')&&($('drag').onclick=()=>{st.phase='anim';st.anim={t:0};render()});
+  $('redo')&&($('redo').onclick=()=>{st.s=0;counts(S.dim-1);st.phase='anim';st.anim={t:0};render()});
+  if($('ang')){$('ang').oninput=e=>{st.ang=e.target.value*Math.PI/180;st.angAnim=null;$('angV').textContent=e.target.value+'°'}}
+  $('rc')&&($('rc').onclick=()=>{st.dim=3;V.front=true;counts(3);st.ang=0;st.angAnim={to:Math.PI/2};render()});
+  $('rt')&&($('rt').onclick=()=>{st.dim=4;V.front=false;counts(4);st.ang=0;st.angAnim={to:Math.PI/2};render()});
+  $('nc')&&($('nc').onclick=()=>{st.netMode='cube';st.net=0;render()});
+  $('nt')&&($('nt').onclick=()=>{st.netMode='tes';st.net=0;render()})}
+
+// ---------- input ----------
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};cv.setPointerCapture(e.pointerId);V.front=false});
+cv.addEventListener('pointermove',e=>{if(!drag)return;V.yaw+=(e.clientX-drag.x)*.01;V.pitch=Math.max(-1.3,Math.min(1.3,V.pitch+(e.clientY-drag.y)*.01));drag={x:e.clientX,y:e.clientY}});
+['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=null));
+
+// ---------- dibujo ----------
+function seg(a,b){cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.stroke()}
+function drawCube(k,s,R){const {V:Vs,E}=kcube(k,s);const sc=Math.min(W,H)*.2,ox=W/2,oy=H*.52;
+  const P=Vs.map(v=>{const q=project(R?mul(R,v):v);return[ox+q[0]*sc,oy-q[1]*sc,q[2]]});
+  cx.lineCap='round';
+  const es=E.map(e=>({e,z:(P[e[0]][2]+P[e[1]][2])/2})).sort((a,b)=>a.z-b.z);
+  for(const {e:[a,b,ax],z} of es){cx.strokeStyle=COL[ax];cx.globalAlpha=Math.max(.35,Math.min(1,.75+z*.12));
+    cx.lineWidth=ax===k-1&&s<1?2.6:1.8;seg(P[a],P[b])}
+  cx.globalAlpha=1;cx.fillStyle='#e9e6f2';for(const p of P){cx.beginPath();cx.arc(p[0],p[1],k===0?5:2.6,0,6.283);cx.fill()}
+  if(k===0){cx.strokeStyle='rgba(233,230,242,.25)';cx.beginPath();cx.arc(P[0][0],P[0][1],14+Math.sin(performance.now()/400)*3,0,6.283);cx.stroke()}}
+
+function face(pts,col,a){const sc=Math.min(W,H)*.13,ox=W/2,oy=H*.56;const Q=pts.map(p=>{const q=project([p[0],p[1],p[2],0]);return[ox+q[0]*sc,oy-q[1]*sc,q[2]]});
+  cx.beginPath();Q.forEach((q,i)=>i?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.closePath();
+  cx.globalAlpha=a;cx.fillStyle=col;cx.fill();cx.globalAlpha=Math.min(1,a+.5);cx.strokeStyle=col;cx.lineWidth=1.3;cx.stroke();cx.globalAlpha=1;
+  return Q.reduce((s,q)=>s+q[2],0)/4}
+function drawCubeNet(t){const f=ease(Math.min(1,t)),phi=f*Math.PI/2,c=Math.cos(phi),s=Math.sin(phi);
+  const F=[];const add=(p,col)=>F.push({p,col});
+  add([[-1,-1,-1],[1,-1,-1],[1,-1,1],[-1,-1,1]],'#ffd166');
+  const ext=(a,b,d)=>[a,b,[b[0]+2*d[0],b[1]+2*d[1],b[2]+2*d[2]],[a[0]+2*d[0],a[1]+2*d[1],a[2]+2*d[2]]];
+  add(ext([-1,-1,1],[1,-1,1],[0,c,s]),'#4dd4ac');add(ext([-1,-1,-1],[1,-1,-1],[0,c,-s]),'#4dd4ac');
+  add(ext([-1,-1,-1],[-1,-1,1],[-s,c,0]),'#ff6b6b');add(ext([1,-1,-1],[1,-1,1],[s,c,0]),'#ff6b6b');
+  const b=-Math.PI/2+2*phi,td=[0,Math.cos(b),Math.sin(b)],e1=[-1,-1+2*c,1+2*s],e2=[1,-1+2*c,1+2*s];
+  add(ext(e1,e2,td),'#ffd166');
+  F.map(x=>({...x,z:x.p.reduce((a,p)=>a+p[2]*.2+p[1]*.0,0)})).forEach(x=>face(x.p,x.col,.22))}
+function drawTesNet(t){const cells=[[0,3,0],[0,1,0],[0,-1,0],[0,-3,0],[2,1,0],[-2,1,0],[0,1,2],[0,1,-2]];
+  const cols=['#b48cff','#e9e6f2','#b48cff','#ffd166','#ff6b6b','#ff6b6b','#4dd4ac','#4dd4ac'];
+  const n=Math.min(8,Math.floor(t*2.2)+1),sc=Math.min(W,H)*.075,ox=W/2,oy=H*.55;
+  const order=[1,0,2,3,4,5,6,7];
+  for(let q=0;q<n;q++){const k=order[q],[cx0,cy0,cz0]=cells[k];const {V:Vs,E}=kcube(3,1);
+    const P=Vs.map(v=>{const pp=project([v[0]+cx0,v[1]+cy0,v[2]+cz0,0].map(x=>x*.55));return[ox+pp[0]*sc*1.8,oy-pp[1]*sc*1.8]});
+    const fresh=q===n-1&&t*2.2<8?Math.min(1,(t*2.2)%1*2):1;
+    cx.strokeStyle=cols[k];cx.globalAlpha=.35+.6*fresh;cx.lineWidth=1.4;E.forEach(([a,b])=>seg(P[a],P[b]))}
+  cx.globalAlpha=1;cx.fillStyle='#8b88a3';cx.font='10.5px JetBrains Mono, monospace';cx.fillText(`${n} de 8 cubos`,16,H-14)}
+
+let last=performance.now();
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+  cx.fillStyle='#0b0d1a';cx.fillRect(0,0,W,H);
+  const S=STEPS[si];
+  if(!drag&&!V.front&&!reduce)V.yaw+=dt*.25;
+  if(st.anim){st.anim.t+=dt/(reduce?.6:2.2);st.s=ease(Math.min(1,st.anim.t));
+    if(st.anim.t>=1){st.anim=null;st.s=1;st.phase='done';counts(S.dim);render()}}
+  if(st.angAnim){const d=st.angAnim.to-st.ang;st.ang+=Math.sign(d)*Math.min(Math.abs(d),dt*.9);if(Math.abs(d)<1e-6)st.angAnim=null;
+    if($('ang')){$('ang').value=Math.round(st.ang*180/Math.PI);$('angV').textContent=Math.round(st.ang*180/Math.PI)+'°'}}
+  if(S.net){st.net+=dt*.5;
+    if(st.netMode==='cube'){const tt=st.net%5;drawCubeNet(tt<.8?0:tt<3.3?(tt-.8)/2:tt<4.2?1:1-(tt-4.2)/.8)}
+    else drawTesNet(Math.min(st.net,4))}
+  else if(S.rot){drawCube(st.dim,1,rotM(0,st.dim===3?2:3,st.ang))}
+  else if(S.ax!==undefined){drawCube(st.phase==='v'||st.phase==='e'||st.phase==='go'?S.dim-1:S.dim,st.phase==='v'||st.phase==='e'||st.phase==='go'?1:st.s)}
+  else drawCube(S.dim,1);
+  // ejes presentes
+  cx.font='600 11px JetBrains Mono, monospace';cx.textAlign='right';
+  const k=S.net?0:S.rot?st.dim:S.dim;for(let a=0;a<k;a++){cx.fillStyle=COL[a];cx.fillText(AX[a],W-16-(k-1-a)*13,H-14)}
+  cx.textAlign='left';
+  requestAnimationFrame(frame)}
+
+size();show();requestAnimationFrame(frame);
+</script>
+
+</body></html>

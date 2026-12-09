@@ -1,0 +1,1132 @@
+<!doctype html><html><head><meta charset=utf8>
+<meta name="robots" content="noindex">
+<!-- Copia del artifact https://claude.ai/artifact/D4NhfddK1eNeXvDq9M5fT5 (09/12/2026). Para actualizarla, ver el CLAUDE.md de la raíz. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Punto</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Pantalla completa: el juego ocupa todo. El marco agrega la marca de versión, el sueño y la historia. */
+:root {
+  --fondo: #f3f2ef;
+  --tinta: #1d1c1a;
+  --tenue: #9a968e;
+  --graba: #c8402f;
+  --velo: rgba(243, 242, 239, .93);
+  --hoja: #e9e7e1;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --texto: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --fondo: #121211; --tinta: #ecebe7; --tenue: #6b6862; --graba: #e0634f; --velo: rgba(18, 18, 17, .93); --hoja: #1d1c1a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --fondo: #121211; --tinta: #ecebe7; --tenue: #6b6862; --graba: #e0634f; --velo: rgba(18, 18, 17, .93); --hoja: #1d1c1a; color-scheme: dark; }
+html, body { height: 100%; }
+[hidden] { display: none !important; }
+body { background: var(--fondo); color: var(--tinta); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: var(--texto); }
+#mundo { position: fixed; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+
+#marca {
+  position: fixed; z-index: 5;
+  left: calc(6px + env(safe-area-inset-left, 0px));
+  bottom: calc(4px + env(safe-area-inset-bottom, 0px));
+  font: 11px/1 var(--mono); color: var(--tenue); letter-spacing: .04em;
+  display: flex; gap: 6px; align-items: center;
+  background: none; border: 0; padding: 4px; cursor: pointer; border-radius: 4px;
+}
+#marca:focus-visible { outline: 1px solid var(--tenue); }
+#marca i { width: 6px; height: 6px; border-radius: 50%; background: var(--tenue); }
+#marca.on i { background: var(--graba); }
+@media (prefers-reduced-motion: no-preference) { #marca.on i { animation: lat 2s ease-in-out infinite; } }
+@keyframes lat { 50% { opacity: .35; } }
+
+#historia button {
+  font: 500 13px/1 var(--texto); color: var(--tinta); background: transparent;
+  border: 1px solid var(--tenue); border-radius: 999px; padding: 9px 16px; cursor: pointer;
+}
+#historia button:focus-visible { outline: 2px solid var(--graba); outline-offset: 2px; }
+
+#aviso {
+  position: fixed; z-index: 6; left: 50%; transform: translateX(-50%);
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  max-width: calc(100% - 32px); padding: 9px 14px; border-radius: 8px;
+  background: var(--hoja); color: var(--tinta); font-size: 13px; line-height: 1.4; text-align: center;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) { #aviso { transition: opacity .6s; } }
+
+#hablar {
+  position: fixed; z-index: 5;
+  right: calc(10px + env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--tenue);
+  background: var(--fondo); color: var(--tenue); display: grid; place-items: center; cursor: pointer; padding: 0;
+  touch-action: manipulation;
+}
+#hablar:hover, #hablar:focus-visible { color: var(--tinta); border-color: var(--tinta); outline: none; }
+@media (pointer: coarse) { #hablar { width: 48px; height: 48px; } }
+#decir {
+  position: fixed; z-index: 7; left: 50%; transform: translateX(-50%);
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px)); width: min(360px, calc(100% - 32px));
+}
+@media (pointer: coarse) { #decir { bottom: auto; top: calc(14px + env(safe-area-inset-top, 0px)); } }
+#decir input {
+  width: 100%; box-sizing: border-box; font: 16px/1.3 var(--texto); color: var(--tinta);
+  background: var(--hoja); border: 1px solid var(--tenue); border-radius: 999px; padding: 10px 16px; outline: none;
+  user-select: text; -webkit-user-select: text;
+}
+#decir input:focus-visible { border-color: var(--graba); }
+#globo {
+  position: fixed; z-index: 6; left: 50%; transform: translateX(-50%);
+  top: calc(18% + env(safe-area-inset-top, 0px)); max-width: calc(100% - 32px);
+  padding: 8px 14px; border-radius: 14px; background: var(--tinta); color: var(--fondo);
+  font: 500 15px/1.3 var(--texto); pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) { #globo { transition: opacity .5s; } }
+#pastilla {
+  position: fixed; z-index: 6; left: 50%; transform: translateX(-50%);
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px)); max-width: calc(100% - 140px);
+  font: 12px/1.2 var(--mono); color: var(--tenue); background: var(--fondo);
+  border: 1px solid var(--hoja); border-radius: 999px; padding: 7px 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#pastilla.lista { color: var(--fondo); background: var(--tinta); border-color: var(--tinta); font: 500 13px/1.2 var(--texto); padding: 9px 16px; cursor: pointer; }
+#pastilla.lista:focus-visible { outline: 2px solid var(--graba); outline-offset: 2px; }
+#historia {
+  position: fixed; inset: 0; z-index: 12; background: var(--velo); overflow: auto;
+  padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+#historia .caja { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+#historia .cab { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+#historia h2 { margin: 0; font: 500 17px/1.3 var(--texto); }
+#historia ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+#historia li { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 10px; align-items: baseline; padding-block: 10px; border-top: 1px solid var(--hoja); }
+#historia li > div { min-width: 0; }
+#historia .v { font: 12px/1 var(--mono); color: var(--tenue); font-variant-numeric: tabular-nums; }
+#historia .n { font-weight: 500; }
+#historia .c { font-size: 13px; color: var(--tenue); margin-top: 3px; }
+#historia .diag { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+#historia pre { margin: 0; padding: 10px 12px; background: var(--hoja); border-radius: 6px; font: 11px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text; max-height: 40vh; overflow: auto; }
+#historia .actual { font: 11px/1 var(--mono); color: var(--graba); }
+</style>
+
+<canvas id="mundo" tabindex="0" aria-label="Juego"></canvas>
+<button id="marca" type="button" aria-label="Versiones del juego"><i></i><span id="marca-txt">…</span></button>
+<button id="hablar" type="button" aria-label="Escribirle algo al punto" title="Escribirle algo (Enter)">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8.5 8.5h7M8.5 11.5h4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+</button>
+<div id="aviso" hidden></div>
+<form id="decir" hidden autocomplete="off">
+  <input id="decir-texto" type="text" maxlength="40" placeholder="Decile algo (hasta 3 palabras)" aria-label="Decile algo al punto" enterkeyhint="send">
+</form>
+<div id="globo" hidden></div>
+<button id="pastilla" type="button" hidden></button>
+<div id="historia" hidden>
+  <div class="caja">
+    <div class="cab"><h2>Versiones</h2><button id="historia-cerrar" type="button">Volver al juego</button></div>
+    <ol id="historia-lista"></ol>
+    <div class="diag">
+      <div class="cab"><span class="c">Diagnóstico (para pasarle a Claude si algo no anda)</span><button id="diag-copiar" type="button">Copiar</button></div>
+      <pre id="diag-texto"></pre>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     JUEGO BASE (v1). Las versiones siguientes las escribe Claude
+     y se guardan en la base del artifact; ésta queda como respaldo.
+     Contrato: el código declara  const JUEGO = { nombre, iniciar(api) }.
+     ============================================================ -->
+<script type="text/plain" id="base-codigo">
+// v1 — lo que intentaste en la v0: WASD (sobre todo W), espacio, ráfagas de clics.
+const JUEGO = {
+  nombre: "un punto",
+  iniciar(api) {
+    const p = { x: api.ancho() / 2, y: api.alto() / 2, salto: 0, destino: null };
+    const VEL = 220, R = 7;
+    const ecos = [];
+    const mov = { w: [0,-1], arrowup: [0,-1], s: [0,1], arrowdown: [0,1], a: [-1,0], arrowleft: [-1,0], d: [1,0], arrowright: [1,0] };
+    api.exponer(p);
+
+    api.alTecla((tipo, tecla) => {
+      const k = tecla.toLowerCase();
+      if (tipo === "baja" && k === " " && p.salto <= 0) { p.salto = 1; api.registrar("salta"); }
+      if (tipo === "baja" && mov[k]) p.destino = null;
+    });
+    api.alPuntero((tipo, x, y, boton) => {
+      if (tipo === "baja" && boton === 0) {
+        p.destino = { x, y };
+        ecos.push({ x, y, t: 0 });
+        api.registrar("ir");
+      }
+    });
+
+    let quieto = true;
+    api.alCuadro((dt) => {
+      let dx = 0, dy = 0;
+      for (const t of api.teclas) { const m = mov[t.toLowerCase()]; if (m) { dx += m[0]; dy += m[1]; } }
+      if (dx || dy) {
+        const n = Math.hypot(dx, dy); p.x += dx / n * VEL * dt; p.y += dy / n * VEL * dt;
+      } else if (p.destino) {
+        const ex = p.destino.x - p.x, ey = p.destino.y - p.y, d = Math.hypot(ex, ey);
+        if (d < 2) { p.destino = null; api.registrar("llega"); }
+        else { const paso = Math.min(d, VEL * 1.4 * dt); p.x += ex / d * paso; p.y += ey / d * paso; }
+      }
+      const moviendo = !!(dx || dy || p.destino);
+      if (moviendo && quieto) api.registrar("se-mueve");
+      quieto = !moviendo;
+      p.x = Math.max(R, Math.min(api.ancho() - R, p.x));
+      p.y = Math.max(R, Math.min(api.alto() - R, p.y));
+      if (p.salto > 0) p.salto = Math.max(0, p.salto - dt * 2.4);
+
+      const c = api.ctx, tinta = api.color("tinta"), tenue = api.color("tenue");
+      c.clearRect(0, 0, api.ancho(), api.alto());
+      for (let i = ecos.length - 1; i >= 0; i--) {
+        const e = ecos[i]; e.t += dt;
+        if (e.t > 0.6) { ecos.splice(i, 1); continue; }
+        c.strokeStyle = tenue; c.globalAlpha = 1 - e.t / 0.6; c.lineWidth = 1.5;
+        c.beginPath(); c.arc(e.x, e.y, 4 + e.t * 40, 0, Math.PI * 2); c.stroke();
+      }
+      c.globalAlpha = 1;
+      const alto = Math.sin(p.salto * Math.PI) * 18;
+      c.fillStyle = tenue; c.globalAlpha = 0.35;
+      c.beginPath(); c.ellipse(p.x, p.y + R + 2, R * (1 - alto / 40), 2.5, 0, 0, Math.PI * 2); c.fill();
+      c.globalAlpha = 1; c.fillStyle = tinta;
+      c.beginPath(); c.arc(p.x, p.y - alto, R, 0, Math.PI * 2); c.fill();
+    });
+  }
+};
+</script>
+<script type="application/json" id="base-pruebas">
+[
+  {"nombre": "W mueve el punto", "pasos": [{"tecla": "w", "ms": 400}], "espera": ["se-mueve"]},
+  {"nombre": "las flechas mueven el punto", "pasos": [{"tecla": "ArrowLeft", "ms": 400}], "espera": ["se-mueve"]},
+  {"nombre": "clic: el punto va hasta ahí", "pasos": [{"clic": [0.2, 0.3]}, {"esperar": 3000}], "espera": ["ir", "llega"]},
+  {"nombre": "espacio: salta", "pasos": [{"pulsar": " "}, {"esperar": 600}], "espera": ["salta"]}
+]
+</script>
+<script type="application/json" id="base-notas">
+{"nombre": "un punto", "hizo": "En la v0 (pantalla vacía): WASD, sobre todo W; espacio; ráfagas de clics que iban bajando de a poco y después una fila de clics hacia el borde de arriba y de vuelta; arrastres cortos; E, 2, clic derecho, Shift + clic derecho, rueda y Enter.", "quiso": "Probar los controles típicos de un juego: moverse, saltar, tocar algo.", "cambios": "Aparece un punto. WASD y flechas lo mueven, el clic lo manda ahí, espacio lo hace saltar.", "pendientes": ["arrastrar o dibujar", "E", "números (2)", "clic derecho y Shift + clic derecho", "rueda", "Enter", "dobles clics"]}
+</script>
+
+<!-- ============================================================
+     PROBADOR — corre en un Worker, aislado y con tiempo límite.
+     Recibe el código del juego dentro de la misma fuente (sin eval).
+     ============================================================ -->
+<script type="text/plain" id="probador">
+const ANCHO = 800, ALTO = 600, DT = 1 / 60;
+function lienzoFalso(cuenta) {
+  const t = { fillStyle: "#000", strokeStyle: "#000", lineWidth: 1, globalAlpha: 1, font: "10px sans-serif", textAlign: "start", textBaseline: "alphabetic", lineCap: "butt", lineJoin: "miter", shadowBlur: 0, shadowColor: "transparent", globalCompositeOperation: "source-over", lineDashOffset: 0, canvas: { width: ANCHO, height: ALTO } };
+  return new Proxy(t, {
+    get(o, k) {
+      if (k in o) return o[k];
+      if (typeof k !== "string") return undefined;
+      return (...a) => {
+        cuenta.n++;
+        if (k === "measureText") return { width: 7 * String(a[0] || "").length };
+        if (k.startsWith("create")) return { addColorStop() {} };
+        if (k === "getImageData") return { data: new Uint8ClampedArray(4 * Math.max(1, (a[2] | 0) * (a[3] | 0))), width: a[2], height: a[3] };
+        if (k === "getTransform") return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+        if (k === "isPointInPath" || k === "isPointInStroke") return false;
+        if (k === "getLineDash") return [];
+        return undefined;
+      };
+    },
+    set(o, k, v) { o[k] = v; return true; }
+  });
+}
+function instancia() {
+  const reg = [], oy = { t: [], p: [], c: [], r: [], w: [] }, teclas = new Set(), cuenta = { n: 0 };
+  const ctx = lienzoFalso(cuenta);
+  const api = Object.freeze({
+    lienzo: { width: ANCHO, height: ALTO }, ctx, version: 0,
+    ancho: () => ANCHO, alto: () => ALTO, teclas,
+    alCuadro: (f) => { oy.c.push(f); }, alTecla: (f) => { oy.t.push(f); }, alPuntero: (f) => { oy.p.push(f); }, alRueda: (f) => { oy.r.push(f); }, alPalabra: (f) => { oy.w.push(f); },
+    registrar: (tipo) => { reg.push(String(tipo)); }, exponer: () => {}, color: () => "#888888",
+    guardar: () => {}, leer: () => null, recordar: () => {}, recuerdo: () => null
+  });
+  const J = __fabrica();
+  if (!J || typeof J.iniciar !== "function") throw new Error("el código no define JUEGO con iniciar(api)");
+  J.iniciar(api);
+  let t = 0;
+  const cuadros = (n) => { for (let i = 0; i < n; i++) { t += DT; for (const f of oy.c) f(DT, t); } };
+  const tecla = (tipo, k) => { if (tipo === "baja") teclas.add(k); if (tipo === "sube") teclas.delete(k); for (const f of oy.t) f(tipo, k); };
+  const puntero = (tipo, x, y, b) => { for (const f of oy.p) f(tipo, x * ANCHO, y * ALTO, b || 0); };
+  const rueda = (d) => { for (const f of oy.r) f(d); };
+  const decir = (txt) => { for (const f of oy.w) f(String(txt)); };
+  return { reg, cuadros, tecla, puntero, rueda, decir, cuenta };
+}
+const msA = (ms) => Math.max(1, Math.round((ms || 0) / (1000 * DT)));
+function correrPaso(m, s) {
+  if (s.tecla !== undefined) { m.tecla("baja", s.tecla); m.cuadros(msA(s.ms || 300)); m.tecla("sube", s.tecla); m.cuadros(1); }
+  else if (s.pulsar !== undefined) { m.tecla("baja", s.pulsar); m.cuadros(3); m.tecla("sube", s.pulsar); m.cuadros(1); }
+  else if (s.clic) { m.puntero("baja", s.clic[0], s.clic[1], s.boton); m.cuadros(3); m.puntero("sube", s.clic[0], s.clic[1], s.boton); m.cuadros(1); }
+  else if (s.arrastre) {
+    const [[x0, y0], [x1, y1]] = s.arrastre, n = msA(s.ms || 400);
+    m.puntero("baja", x0, y0, 0);
+    for (let i = 1; i <= n; i++) { m.puntero("arrastra", x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n, 0); m.cuadros(1); }
+    m.puntero("sube", x1, y1, 0); m.cuadros(1);
+  }
+  else if (s.rueda !== undefined) { m.rueda(Math.sign(s.rueda) || 1); m.cuadros(1); }
+  else if (s.decir !== undefined) { m.decir(s.decir); m.cuadros(2); }
+  else if (s.esperar !== undefined) m.cuadros(msA(s.esperar));
+  else throw new Error("paso desconocido: " + JSON.stringify(s));
+}
+function probarTodo(pruebas) {
+  const fallas = [];
+  // 1) humo: arranca, dibuja, y aguanta un rato de entradas al azar sin romperse
+  try {
+    const m = instancia();
+    m.cuadros(30);
+    if (m.cuenta.n === 0) fallas.push("no dibuja nada en pantalla");
+    const K = ["w", "a", "s", "d", "ArrowUp", "ArrowLeft", " ", "e", "Enter", "1", "2", "Shift", "Escape"];
+    let semilla = 7; const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 240; i++) {
+      const r = azar();
+      if (r < .3) correrPaso(m, { tecla: K[Math.floor(azar() * K.length)], ms: 100 + azar() * 300 });
+      else if (r < .6) correrPaso(m, { clic: [azar(), azar()], boton: azar() < .15 ? 2 : 0 });
+      else if (r < .75) correrPaso(m, { arrastre: [[azar(), azar()], [azar(), azar()]], ms: 300 });
+      else if (r < .82) correrPaso(m, { rueda: azar() < .5 ? -1 : 1 });
+      else if (r < .84) correrPaso(m, { decir: ["hola", "salta", "más rápido", "comida"][Math.floor(azar() * 4)] });
+      else correrPaso(m, { esperar: 200 });
+    }
+  } catch (e) { fallas.push("se rompe jugando: " + (e && e.message || e)); }
+  // 2) cada prueba, en un juego recién empezado
+  for (const p of pruebas) {
+    try {
+      const m = instancia();
+      m.cuadros(5);
+      for (const s of p.pasos) correrPaso(m, s);
+      for (const ev of (p.espera || [])) if (!m.reg.includes(ev)) throw new Error('esperaba que registre "' + ev + '" y registró: ' + (m.reg.slice(0, 15).join(", ") || "nada"));
+      for (const ev of (p.no || [])) if (m.reg.includes(ev)) throw new Error('no tendría que registrar "' + ev + '"');
+    } catch (e) { fallas.push('prueba "' + p.nombre + '": ' + (e && e.message || e)); }
+  }
+  return fallas;
+}
+self.onmessage = (e) => {
+  let fallas;
+  try { fallas = probarTodo(e.data.pruebas || []); } catch (x) { fallas = ["no arranca: " + (x && x.message || x)]; }
+  self.postMessage({ ok: fallas.length === 0, fallas });
+};
+</script>
+
+<!-- ============================================================
+     MARCO — fijo. Graba lo que hace el jugador, corre el juego,
+     lo duerme, le pide a Claude la versión siguiente, la prueba
+     y la guarda. Claude no lo reescribe.
+     ============================================================ -->
+<script id="marco">
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const lienzo = $("mundo"), ctx = lienzo.getContext("2d");
+  const marca = $("marca"), marcaTxt = $("marca-txt");
+  const MIN_ACCIONES = 10, MAX_LETRAS = 60000;
+  const PROHIBIDO = /\b(import|export|constructor|prototype|__proto__|globalThis|window|document|eval|Function|fetch|XMLHttpRequest|WebSocket|localStorage|sessionStorage|indexedDB|claude|postMessage|importScripts|location|navigator|setTimeout|setInterval|requestAnimationFrame|while|async|await|Worker|Proxy|Reflect|self|opener)\b|for\s*\(\s*[^;]*;\s*;|\bdo\s*\{/;
+  const SOMBRAS = ["window", "document", "globalThis", "self", "fetch", "XMLHttpRequest", "WebSocket", "localStorage", "sessionStorage", "indexedDB", "claude", "importScripts", "postMessage", "location", "navigator", "setTimeout", "setInterval", "requestAnimationFrame", "Worker", "top", "parent", "frames", "opener"];
+  const t0 = performance.now();
+  const ahora = () => Math.round(performance.now() - t0);
+  const r3 = (n) => Math.round(n * 1000) / 1000;
+  const ahoraISO = () => new Date().toISOString();
+
+  const BASE = {
+    version: 1, autor: "base",
+    codigo: $("base-codigo").textContent,
+    pruebas: JSON.parse($("base-pruebas").textContent),
+    notas: JSON.parse($("base-notas").textContent),
+    historia: []
+  };
+  BASE.historia = ["v1: " + BASE.notas.cambios];
+
+  let db = null, sample = null;
+  let actual = BASE;           // versión que se está jugando
+  let estado = "cargando";     // cargando | jugando | dormido | soñando | historia
+  let J = null;
+
+  function copiaJSON(o) { try { return o == null ? null : JSON.parse(JSON.stringify(o)); } catch (e) { return null; } }
+  // ---------- registro técnico (qué le pasa a la página en el visor del jugador) ----------
+  const sesion = "s" + Date.now() + "-" + Math.random().toString(36).slice(2, 5);
+  const registro = []; let regSucio = false, regUlt = 0;
+  function reg(txt) { registro.push([Math.round(performance.now() - t0), String(txt).slice(0, 300)]); if (registro.length > 300) registro.splice(0, registro.length - 300); regSucio = true; }
+  setInterval(() => {
+    if (!regSucio || !db) return;
+    regSucio = false;
+    db.doc("registro/" + sesion).set({ sesion, inicio: new Date(Date.now() - (performance.now() - t0)).toISOString(), lineas: registro.map((l) => l[0] + " ms  " + l[1]), ua: navigator.userAgent.slice(0, 200) }).catch(() => {});
+  }, 2000);
+
+  // ---------- registro de la vuelta ----------
+  let eventos = [], vueltaId = "", trozo = 0, desde = 0, sucio = false, acciones = 0, ultimaAccion = performance.now();
+  let cabecera = {};
+  const MAX_TROZO = 3000;
+  const anotar = (tipo, ...datos) => { eventos.push([ahora(), tipo, ...datos]); sucio = true; };
+  function nuevaVuelta() {
+    eventos = []; trozo = 0; desde = 0; acciones = 0; ultimaAccion = performance.now();
+    vueltaId = "v" + actual.version + "-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+    cabecera = { version: actual.version, juego: actual.notas.nombre || "", inicio: ahoraISO(), pantalla: [innerWidth, innerHeight], tactil: matchMedia("(pointer: coarse)").matches, idioma: navigator.language || "" };
+    anotar("inicio", actual.version);
+  }
+  // Guardado: si la base falla, se ve en la marca, se guarda una copia en el navegador y se reintenta.
+  let dbOk = true, fallasDb = [], pendientes = [];
+  function notarFallaDb(que, e) {
+    reg("falla de guardado (" + que + "): " + ((e && e.code) || "") + " " + String((e && e.message) || e).slice(0, 120));
+    dbOk = false;
+    fallasDb.push({ que, code: (e && e.code) || "", msg: String((e && e.message) || e).slice(0, 200), cuando: ahoraISO() });
+    if (fallasDb.length > 20) fallasDb.shift();
+    try { localStorage.setItem("punto:fallas", JSON.stringify(fallasDb)); } catch (x) {}
+    if (db && que !== "falla") db.doc("fallas/" + Date.now() + "-" + Math.random().toString(36).slice(2, 5)).set({ ...fallasDb[fallasDb.length - 1], version: actual.version }).catch(() => {});
+    ponerMarca();
+  }
+  const copiaLocal = (ver) => { try { localStorage.setItem("punto:ver:v" + ver.version, JSON.stringify(ver)); } catch (e) {} };
+  const copiasLocales = () => { const r = []; try { for (const k of Object.keys(localStorage)) if (k.startsWith("punto:ver:v")) r.push(+k.slice(11)); } catch (e) {} return r.sort((a, b) => b - a); };
+  const leerCopia = (n) => { try { const t = localStorage.getItem("punto:ver:v" + n); return t ? JSON.parse(t) : null; } catch (e) { return null; } };
+  const PARTE = 12000;
+  function paraDb(ver) {
+    const partes = []; for (let i = 0; i < ver.codigo.length; i += PARTE) partes.push(ver.codigo.slice(i, i + PARTE));
+    const d = { ...ver, codigoPartes: partes, pruebasJSON: JSON.stringify(ver.pruebas), formato: 2 };
+    delete d.codigo; delete d.pruebas;
+    return d;
+  }
+  function deDb(d) {
+    if (!d) return null;
+    if (d.formato === 2) { const v = { ...d, codigo: (d.codigoPartes || []).join(""), pruebas: JSON.parse(d.pruebasJSON || "[]") }; delete v.codigoPartes; delete v.pruebasJSON; return v; }
+    return d;
+  }
+  async function guardarEnDb(ver) {
+    await db.doc("versiones/v" + ver.version).set(paraDb(ver));
+    await db.doc("juego/actual").set({ version: ver.version, cambiada: ahoraISO() });
+  }
+  let reintentando = false;
+  async function reintentarPendientes() {
+    if (reintentando || !pendientes.length || !db) return;
+    reintentando = true;
+    try {
+      while (pendientes.length) { await guardarEnDb(pendientes[0]); pendientes.shift(); }
+      ponerMarca(); avisar("Ya quedó guardada la v" + actual.version + ".", 4000);
+    } catch (e) { notarFallaDb("reintento", e); }
+    reintentando = false;
+  }
+  const guardarLocal = () => { try { localStorage.setItem("punto:" + vueltaId, JSON.stringify({ ...cabecera, eventos })); } catch (e) {} };
+  async function vaciar(cerrar) {
+    if (!vueltaId || (!sucio && !cerrar)) return;
+    sucio = false;
+    const lote = eventos.slice(desde);
+    const doc = { ...cabecera, trozo, eventos: lote, n: lote.length, actualizado: ahoraISO(), cerrada: !!cerrar };
+    if (!db) { guardarLocal(); return; }
+    try {
+      await db.doc("partidas/" + vueltaId + "-" + trozo).set(doc);
+      if (lote.length >= MAX_TROZO) { trozo++; desde = eventos.length; }
+      if (!dbOk) { dbOk = true; ponerMarca(); }
+      if (pendientes.length) reintentarPendientes();
+    } catch (e) { sucio = true; guardarLocal(); notarFallaDb("partida", e); }
+  }
+  setInterval(() => vaciar(false), 3000);
+  // Cada 10 s, si ya hizo lo suficiente, la vuelta queda guardada como pendiente: si cierra el juego de golpe,
+  // al volver el punto está dormido con esa vuelta, listo para soñar.
+  let pendienteN = -1;
+  setInterval(() => {
+    if (estado === "jugando" && !sueno && acciones >= MIN_ACCIONES && eventos.length !== pendienteN) { pendienteN = eventos.length; guardarPendiente(); }
+  }, 10000);
+  addEventListener("pagehide", () => { anotar("salir"); vaciar(true); if (estado === "jugando") guardarPendiente(); });
+  document.addEventListener("visibilitychange", () => {
+    anotar(document.hidden ? "oculta" : "visible");
+    if (!document.hidden && arranquePendiente) { ajustar(); if (ancho && alto && estado === "cargando") arrancar(arranquePendiente); }
+    if (document.hidden) { vaciar(false); if (estado === "jugando") guardarPendiente(); }
+  });
+
+  // ---------- pantalla ----------
+  let ancho = 0, alto = 0;
+  function ajustar() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    ancho = innerWidth || document.documentElement.clientWidth || 0; alto = innerHeight || document.documentElement.clientHeight || 0;
+    lienzo.width = Math.round(ancho * dpr); lienzo.height = Math.round(alto * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  ajustar();
+  addEventListener("resize", () => {
+    ajustar(); anotar("tam", ancho, alto);
+    if (arranquePendiente && ancho && alto && (estado === "cargando" || estado === "soñando")) { const v = arranquePendiente; const ev = eventos; arrancar(v); if (ev.length) eventos.unshift(...ev.filter((e) => e[1] !== "inicio")); }
+  });
+  const ponerMarca = () => {
+    const mal = db && (!dbOk || pendientes.length);
+    marca.classList.toggle("on", !!db && !mal);
+    marcaTxt.textContent = "v" + actual.version + (!db ? " · local" : mal ? " · sin guardar" : "");
+  };
+
+  let avisoT = 0;
+  function avisar(txt, ms) {
+    const a = $("aviso"); a.textContent = txt; a.hidden = false; a.style.opacity = "1";
+    clearTimeout(avisoT); avisoT = setTimeout(() => { a.style.opacity = "0"; avisoT = setTimeout(() => { a.hidden = true; }, 700); }, ms || 6000);
+  }
+
+  // ---------- entrada ----------
+  const teclas = new Set();
+  const oy = { tecla: [], puntero: [], cuadro: [], rueda: [], palabra: [] };
+  let errores = 0;
+  function fallo(e) { errores++; if (errores <= 20) anotar("error", String(e && e.message || e).slice(0, 300)); }
+  const llamar = (lista, ...a) => { for (const f of lista) { try { f(...a); } catch (e) { fallo(e); } } };
+  const accion = () => { acciones++; ultimaAccion = performance.now(); };
+
+  addEventListener("keydown", (e) => {
+    if (estado === "historia") { if (e.key === "Escape") cerrarHistoria(); return; }
+    if (["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", " ", "Tab", "Backspace"].includes(e.key)) e.preventDefault();
+    if (estado === "escribiendo") return;
+    if (estado !== "jugando") return;
+    if (e.key === "Enter" && !e.repeat) { e.preventDefault(); abrirDecir(); return; }
+    accion();
+    if (e.repeat) anotar("kr", e.key); else { teclas.add(e.key); anotar("k", e.key, e.code); }
+    llamar(oy.tecla, e.repeat ? "repite" : "baja", e.key);
+  });
+  addEventListener("keyup", (e) => {
+    if (estado !== "jugando") return;
+    teclas.delete(e.key); anotar("ku", e.key); llamar(oy.tecla, "sube", e.key);
+  });
+  addEventListener("blur", () => { teclas.clear(); anotar("foco-", 0); });
+  addEventListener("focus", () => anotar("foco+", 0));
+
+  let ultMov = 0;
+  lienzo.addEventListener("pointerdown", (e) => {
+    lienzo.focus();
+    if (estado !== "jugando") return;
+    try { lienzo.setPointerCapture(e.pointerId); } catch (_) {}
+    accion();
+    anotar("pd", r3(e.clientX / ancho), r3(e.clientY / alto), e.button, e.pointerType[0]);
+    llamar(oy.puntero, "baja", e.clientX, e.clientY, e.button);
+  });
+  lienzo.addEventListener("pointermove", (e) => {
+    if (estado !== "jugando") return;
+    const t = performance.now();
+    if (e.buttons) accion();
+    if (t - ultMov > 80) { ultMov = t; anotar(e.buttons ? "pa" : "pm", r3(e.clientX / ancho), r3(e.clientY / alto)); }
+    llamar(oy.puntero, e.buttons ? "arrastra" : "mueve", e.clientX, e.clientY, e.button);
+  });
+  lienzo.addEventListener("pointerup", (e) => {
+    if (estado !== "jugando") return;
+    anotar("pu", r3(e.clientX / ancho), r3(e.clientY / alto), e.button);
+    llamar(oy.puntero, "sube", e.clientX, e.clientY, e.button);
+  });
+  lienzo.addEventListener("dblclick", (e) => { if (estado === "jugando") anotar("dbl", r3(e.clientX / ancho), r3(e.clientY / alto)); });
+  lienzo.addEventListener("contextmenu", (e) => { e.preventDefault(); if (estado === "jugando") anotar("ctx", r3(e.clientX / ancho), r3(e.clientY / alto)); });
+  let ultRueda = 0;
+  addEventListener("wheel", (e) => {
+    if (estado === "historia") return;
+    e.preventDefault();
+    if (estado !== "jugando") return;
+    accion();
+    const t = performance.now();
+    if (t - ultRueda > 120) { ultRueda = t; anotar("rueda", Math.sign(e.deltaY), Math.sign(e.deltaX)); llamar(oy.rueda, Math.sign(e.deltaY) || Math.sign(e.deltaX)); }
+  }, { passive: false });
+  addEventListener("error", (e) => { reg("error: " + String((e.error && e.error.message) || e.message).slice(0, 200)); if (estado === "jugando") fallo(e.error || e.message); });
+  addEventListener("unhandledrejection", (e) => { reg("error (promesa): " + String((e.reason && (e.reason.message || e.reason.code)) || e.reason).slice(0, 200)); });
+
+  // ---------- decirle algo al punto (Enter) ----------
+  // Una pista corta, no un manual: hasta 3 palabras y 40 letras.
+  let globoT = 0;
+  // El botón abre lo mismo que Enter: así se puede escribir desde el celular.
+  $("hablar").addEventListener("click", () => { if (estado === "jugando") { reg("botón: escribir"); abrirDecir(); } else if (estado === "escribiendo") cerrarDecir(); });
+  function abrirDecir() {
+    estado = "escribiendo"; teclas.clear();
+    const f = $("decir"), i = $("decir-texto");
+    i.value = ""; f.hidden = false; i.focus();
+    reg("abre para escribir");
+  }
+  function cerrarDecir() { $("decir").hidden = true; if (estado === "escribiendo") estado = "jugando"; lienzo.focus(); }
+  $("decir").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const texto = $("decir-texto").value.replace(/\s+/g, " ").trim().split(" ").slice(0, 3).join(" ").slice(0, 40);
+    cerrarDecir();
+    if (!texto) return;
+    accion();
+    acciones = Math.max(acciones, MIN_ACCIONES);   // escribir es un pedido claro: alcanza para soñar
+    anotar("palabra", texto);
+    reg("escribió: " + texto);
+    const g = $("globo"); g.textContent = texto; g.hidden = false; g.style.opacity = "1";
+    clearTimeout(globoT); globoT = setTimeout(() => { g.style.opacity = "0"; globoT = setTimeout(() => { g.hidden = true; }, 600); }, 2600);
+    llamar(oy.palabra, texto);
+  });
+  $("decir-texto").addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); cerrarDecir(); } e.stopPropagation(); });
+  $("decir-texto").addEventListener("blur", () => { setTimeout(() => { if (estado === "escribiendo") cerrarDecir(); }, 150); });
+
+  // ---------- la api que recibe el juego ----------
+  let expuesto = null;
+  const memoria = {};
+  const api = Object.freeze({
+    lienzo, ctx,
+    get version() { return actual.version; },
+    ancho: () => ancho, alto: () => alto, teclas,
+    alCuadro: (f) => { oy.cuadro.push(f); },
+    alTecla: (f) => { oy.tecla.push(f); },
+    alPuntero: (f) => { oy.puntero.push(f); },
+    alRueda: (f) => { oy.rueda.push(f); },
+    alPalabra: (f) => { oy.palabra.push(f); },
+    registrar: (tipo, datos) => anotar("j:" + String(tipo).slice(0, 40), datos === undefined ? null : datos),
+    exponer: (obj) => { expuesto = obj; },
+    color: (nombre) => getComputedStyle(document.documentElement).getPropertyValue("--" + nombre).trim() || "#888",
+    guardar: (k, v) => { memoria[String(k)] = v; },
+    // memoria que dura entre partidas, en este navegador (récords, lo aprendido)
+    recordar: (k, v) => { try { localStorage.setItem("punto:rec:" + String(k).slice(0, 40), JSON.stringify(v)); } catch (e) {} },
+    recuerdo: (k) => { try { const t = localStorage.getItem("punto:rec:" + String(k).slice(0, 40)); return t == null ? null : JSON.parse(t); } catch (e) { return null; } },
+    leer: (k) => (String(k) in memoria ? memoria[String(k)] : null)
+  });
+
+  // ---------- compilar un juego ----------
+  function revisar(codigo) {
+    if (typeof codigo !== "string" || !codigo.trim()) return "el código está vacío";
+    if (codigo.length > MAX_LETRAS) return "el código es demasiado largo (" + codigo.length + " letras, máximo " + MAX_LETRAS + ")";
+    const m = codigo.match(PROHIBIDO);
+    if (m) return "usa algo que no está permitido: " + m[0];
+    if (!/\bJUEGO\b/.test(codigo)) return "el código no declara JUEGO";
+    return null;
+  }
+  const envoltura = (codigo) => '"use strict";\nreturn (function () {\n' + codigo + '\n;return typeof JUEGO === "undefined" ? null : JUEGO;\n})();';
+  function compilar(codigo) {
+    let f;
+    try { f = new Function(...SOMBRAS, envoltura(codigo)); }
+    catch (e) {
+      if (e instanceof SyntaxError) throw e;
+      // Sin eval: lo cargo como script.
+      window.__fabricaJuego = null;
+      const s = document.createElement("script");
+      s.textContent = "window.__fabricaJuego = function (" + SOMBRAS.join(",") + ") {" + envoltura(codigo) + "};";
+      document.head.appendChild(s); s.remove();
+      f = window.__fabricaJuego;
+      if (typeof f !== "function") throw new Error("no se pudo cargar el código");
+    }
+    const obj = f(...SOMBRAS.map(() => undefined));
+    if (!obj || typeof obj.iniciar !== "function") throw new Error("el código no define JUEGO con iniciar(api)");
+    return obj;
+  }
+
+  // ---------- probarlo aislado ----------
+  function probar(codigo, pruebas) {
+    return new Promise((listo) => {
+      const fuente = "function __fabrica(" + SOMBRAS.join(",") + ") {" + envoltura(codigo) + "}\n" + $("probador").textContent;
+      let w;
+      try { w = new Worker(URL.createObjectURL(new Blob([fuente], { type: "text/javascript" }))); }
+      catch (e) { listo({ ok: false, fallas: ["no se pudo crear el probador: " + e.message] }); return; }
+      const corte = setTimeout(() => { w.terminate(); listo({ ok: false, fallas: ["la prueba tardó demasiado (¿un bucle sin fin?)"] }); }, 8000);
+      w.onmessage = (e) => { clearTimeout(corte); w.terminate(); listo(e.data); };
+      w.onerror = (e) => { e.preventDefault(); clearTimeout(corte); w.terminate(); listo({ ok: false, fallas: ["no compila: " + (e.message || "error de sintaxis") + (e.lineno ? " (línea " + Math.max(1, e.lineno - 3) + ")" : "")] }); };
+      w.postMessage({ pruebas });
+    });
+  }
+
+  // ---------- arrancar una versión ----------
+  let arranquePendiente = null;
+  function arrancar(ver) {
+    ajustar();
+    if (!ancho || !alto) { actual = ver; arranquePendiente = ver; estado = "cargando"; return; }
+    arrancarSinMedir(ver);
+  }
+  function arrancarSinMedir(ver) {
+    arranquePendiente = null;
+    actual = ver;
+    oy.tecla.length = 0; oy.puntero.length = 0; oy.cuadro.length = 0; oy.rueda.length = 0; oy.palabra.length = 0;
+    teclas.clear(); expuesto = null; errores = 0;
+    for (const k in memoria) delete memoria[k];
+    ctx.clearRect(0, 0, ancho, alto);
+    nuevaVuelta();
+    try { J = compilar(ver.codigo); J.iniciar(api); }
+    catch (e) {
+      fallo(e);
+      if (ver !== BASE) { avisar("La v" + ver.version + " no arrancó (" + (e.message || e) + "). Vuelvo a la v1."); arrancar(BASE); return; }
+    }
+    estado = "jugando";
+    ponerMarca();
+  }
+
+  // ---------- la vuelta queda guardada para soñar ----------
+  // No hay más "dormirse": la vuelta se guarda sola mientras jugás y al salir. La próxima vez que se abre el juego,
+  // sueña en segundo plano con esa vuelta mientras jugás, y avisa cuando la versión nueva está lista.
+  const proxima = () => actual.version + 1;
+  let pendAnterior = null;   // una vuelta guardada que todavía no se soñó: lo que hagas ahora se le suma
+  let sueno = null;          // el sueño en curso: { N, inicio, fase }
+  let lista = null;          // una versión nueva soñada, esperando que la juegues
+  function guardarPendiente() {
+    if (sueno) return;       // mientras sueña con la anterior, no se pisa: se suma cuando termine
+    if (acciones < MIN_ACCIONES) return;
+    let ev = eventos.filter((e) => e[1] !== "pm");
+    let acc = acciones;
+    if (pendAnterior && pendAnterior.version === actual.version && pendAnterior.vuelta !== vueltaId) {
+      const fin = pendAnterior.eventos.length ? pendAnterior.eventos[pendAnterior.eventos.length - 1][0] : 0;
+      const off = fin + 2000 - (ev.length ? ev[0][0] : 0);
+      ev = pendAnterior.eventos.concat([[fin + 1000, "sigue"]], ev.map((e) => [e[0] + off].concat(e.slice(1))));
+      acc += pendAnterior.acciones || 0;
+    }
+    const d = { vuelta: vueltaId, version: actual.version, cabecera, eventos: ev.slice(-6000), acciones: acc, expuesto: copiaJSON(expuesto), cuando: ahoraISO() };
+    try { localStorage.setItem("punto:pendiente", JSON.stringify(d)); } catch (e) {}
+    if (db) db.doc("juego/pendiente").set(d).catch((e) => notarFallaDb("pendiente", e));
+  }
+  async function borrarPendienteSi(vuelta) {
+    // sólo si la guardada sigue siendo la que se soñó
+    try { const l = JSON.parse(localStorage.getItem("punto:pendiente") || "null"); if (l && l.vuelta === vuelta) localStorage.removeItem("punto:pendiente"); } catch (e) {}
+    if (!db) return;
+    try {
+      const p = await db.doc("juego/pendiente").get();
+      const d = p.exists ? copiaJSON(p.data()) : null;
+      if (d && d.vuelta === vuelta) await db.doc("juego/pendiente").set({ vuelta: null, cuando: ahoraISO() });
+    } catch (e) {}
+  }
+  async function leerPendiente() {
+    let d = null;
+    if (db) { try { const p = await db.doc("juego/pendiente").get(); if (p.exists) d = copiaJSON(p.data()); } catch (e) { reg("no pude leer la vuelta pendiente: " + (e && (e.code || e.message))); } }
+    else { try { d = JSON.parse(localStorage.getItem("punto:pendiente") || "null"); } catch (e) {} }
+    return d && d.vuelta && Array.isArray(d.eventos) ? d : null;
+  }
+
+  // La pastilla de abajo: "soñando la v8 · 40 s" mientras sueña; "v8 lista · Jugarla" cuando termina.
+  function pintarPastilla() {
+    const b = $("pastilla");
+    if (lista) { b.hidden = false; b.disabled = false; b.className = "lista"; b.textContent = "v" + lista.version + " lista · Jugarla"; return; }
+    if (sueno) { b.hidden = false; b.disabled = true; b.className = ""; b.textContent = "soñando la v" + sueno.N + (sueno.fase === "probando" ? " · probándola" : "") + " · " + Math.round((performance.now() - sueno.inicio) / 1000) + " s"; return; }
+    b.hidden = true;
+  }
+  setInterval(pintarPastilla, 1000);
+  $("pastilla").addEventListener("click", () => {
+    if (!lista) return;
+    const ver = lista; lista = null; pintarPastilla();
+    reg("botón: jugar la v" + ver.version);
+    arrancar(ver);
+    avisar("v" + ver.version + " · " + ver.notas.cambios, 9000);
+  });
+
+  // ---------- resumir lo que hizo ----------
+  const pct = (x, y) => "(" + Math.round(x * 100) + "%, " + Math.round(y * 100) + "%)";
+  const nombreTecla = (k) => k === " " ? "Espacio" : k.length === 1 ? k.toUpperCase() : k;
+  function resumir(ev) {
+    // Una línea por acción, en el momento en que empieza; lo que responde el juego se pega a la acción que lo provocó.
+    const L = [], abiertas = {}; let pd = null;
+    const ultimaAccion = () => { for (let i = L.length - 1; i >= 0; i--) if (!L[i].juego) return L[i]; return null; };
+    for (const e of ev) {
+      const [t, tipo, a, b, c] = e;
+      if (tipo === "k") { const l = { t, tipo: "tecla", tecla: a, dur: null, resp: [] }; L.push(l); abiertas[a] = l; }
+      else if (tipo === "ku") { const l = abiertas[a]; if (l) { l.dur = (t - l.t) / 1000; delete abiertas[a]; } }
+      else if (tipo === "pd") { pd = { t, tipo: "clic", boton: c, x0: a, y0: b, x1: a, y1: b, recorrido: 0, resp: [] }; L.push(pd); }
+      else if (tipo === "pa" && pd) { pd.recorrido += Math.hypot(a - pd.x1, b - pd.y1); pd.x1 = a; pd.y1 = b; }
+      else if (tipo === "pu" && pd) { pd.recorrido += Math.hypot(a - pd.x1, b - pd.y1); pd.x1 = a; pd.y1 = b; pd.dur = (t - pd.t) / 1000; pd = null; }
+      else if (tipo === "dbl") { const u = ultimaAccion(); if (u && u.tipo === "clic") u.doble = true; }
+      else if (tipo === "rueda") L.push({ t, tipo: "rueda", dir: a, resp: [] });
+      else if (tipo === "palabra") L.push({ t, tipo: "palabra", texto: a, resp: [] });
+      else if (tipo.startsWith("j:")) {
+        const txt = tipo.slice(2) + (a != null ? " " + JSON.stringify(a).slice(0, 60) : "");
+        const u = ultimaAccion();
+        if (u && t - u.t < 700) u.resp.push(txt); else L.push({ t, juego: true, txt: "   → el juego, solo: " + txt });
+      }
+      else if (tipo === "error") L.push({ t, juego: true, txt: "   → ERROR del juego: " + a });
+      else if (["oculta", "visible", "salir", "duerme"].includes(tipo)) L.push({ t, juego: true, txt: "(" + tipo + ")" });
+    }
+    const resp = (r) => { if (!r.length) return ""; const c = {}; for (const x of r) c[x] = (c[x] || 0) + 1; return "  → el juego: " + Object.entries(c).map(([k, v]) => k + (v > 1 ? " ×" + v : "")).join(", "); };
+    const texto = (l) => {
+      if (l.juego) return l.txt;
+      if (l.tipo === "tecla") return "tecla " + nombreTecla(l.tecla) + " (" + (l.dur == null ? "sin soltar" : l.dur.toFixed(1) + " s") + ")";
+      if (l.tipo === "rueda") return "rueda hacia " + (l.dir > 0 ? "abajo" : "arriba");
+      if (l.tipo === "palabra") return "ESCRIBIÓ: «" + l.texto + "»";
+      const cual = l.boton === 2 ? "clic derecho" : l.boton === 1 ? "clic del medio" : "clic";
+      if (l.recorrido > 0.03) return "arrastre (" + cual + ") de " + pct(l.x0, l.y0) + " a " + pct(l.x1, l.y1) + (l.dur ? " en " + l.dur.toFixed(1) + " s" : "");
+      return (l.doble ? "doble " : "") + cual + " en " + pct(l.x0, l.y0);
+    };
+    // juntar ráfagas: clics seguidos (con sus posiciones) y la misma línea repetida
+    const out = [];
+    for (const l of L) {
+      const u = out[out.length - 1], tx = texto(l);
+      if (u && !l.juego && l.tipo === "clic" && u.tipo === "clic" && !(l.recorrido > 0.03) && !(u.recorrido > 0.03) && l.boton === u.boton && l.t - u.tFin < 1200) { u.n++; u.tFin = l.t; u.pos.push(pct(l.x0, l.y0)); u.resp.push(...l.resp); continue; }
+      if (u && u.tx === tx && l.t - u.tFin < 3000) { u.n++; u.tFin = l.t; if (l.resp) u.resp.push(...l.resp); continue; }
+      out.push({ ...l, tx, n: 1, tFin: l.t, pos: l.tipo === "clic" ? [pct(l.x0, l.y0)] : [], resp: (l.resp || []).slice() });
+    }
+    const s = (t) => (t / 1000).toFixed(1).padStart(6) + " s  ";
+    const lineas = out.map((o) => {
+      let txt = o.tx;
+      if (o.tipo === "clic" && o.n > 1 && !(o.recorrido > 0.03)) {
+        const pos = o.pos.length > 14 ? o.pos.slice(0, 7).join(" ") + " … " + o.pos.slice(-7).join(" ") : o.pos.join(" ");
+        txt = o.n + " " + (o.boton === 2 ? "clics derechos" : "clics") + " seguidos en " + ((o.tFin - o.t) / 1000).toFixed(1) + " s: " + pos;
+      } else if (o.n > 1) txt += " ×" + o.n;
+      return s(o.t) + txt + (o.juego ? "" : resp(o.resp));
+    });
+    if (lineas.length > 320) return lineas.slice(0, 160).concat(["   … (" + (lineas.length - 320) + " líneas más) …"], lineas.slice(-160)).join("\n");
+    return lineas.join("\n") || "(no hizo nada)";
+  }
+
+  // El recorrido, dibujado con caracteres, por tramos separados por pausas.
+  function recorridos(ev, cab) {
+    cab = cab || cabecera;
+    // Tramos: se corta con cada clic (el viaje hasta un clic no es un trazo) y con pausas de más de 0,9 s.
+    const pan = (cab && cab.pantalla && cab.pantalla[0]) ? cab.pantalla : [ancho || 800, alto || 600];
+    // Un tramo es una racha de acciones (teclas o clics) sin pausas de más de 1,5 s.
+    // Al empezar una racha con un clic, el viaje del protagonista hasta ese primer clic no cuenta como trazo.
+    // Un tramo es una racha de acciones (teclas o clics) sin pausas de más de 1,5 s.
+    // (La posición del clic es de la pantalla y la del protagonista es la que expone el juego: no se mezclan.)
+    // También corta al pasar del mouse al teclado: entre letra y letra suele haber clics.
+    const tramos = []; let cur = [], ultIn = -1e9, hayPos = false, ultTipo = "";
+    for (const e of ev) {
+      if (e[1] === "pd" || e[1] === "k") {
+        const corte = e[0] - ultIn > 1500 || (e[1] === "k" && ultTipo === "pd");
+        if (corte && cur.length) { tramos.push(cur); cur = [cur[cur.length - 1]]; }
+        ultIn = e[0]; ultTipo = e[1];
+        continue;
+      }
+      if (e[1] !== "pos") continue;
+      hayPos = true;
+      cur.push(e);
+    }
+    if (cur.length) tramos.push(cur);
+    if (!hayPos) return "(el juego no expuso una posición x, y)";
+    // Primero, el dibujo completo de la vuelta: todo el recorrido junto, sin cortar (muchos jugadores escriben saltando con clics).
+    const todos = ev.filter((e) => e[1] === "pos");
+    const completo = (() => {
+      // recortado a la zona usada, sin deformar (una fila de caracteres = dos columnas de alto)
+      const xs = todos.map((q) => q[2] * pan[0]), ys = todos.map((q) => q[3] * pan[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      const esc = Math.min(71 / Math.max(1, x1 - x0), 31 * 2 / Math.max(1, y1 - y0));
+      const CC = Math.round((x1 - x0) * esc) + 1, FF = Math.round((y1 - y0) * esc / 2) + 1;
+      const g = Array.from({ length: FF }, () => Array(CC).fill(" "));
+      const P = (x, y) => [Math.max(0, Math.min(CC - 1, Math.round((x * pan[0] - x0) * esc))), Math.max(0, Math.min(FF - 1, Math.round((y * pan[1] - y0) * esc / 2)))];
+      for (let i = 1; i < todos.length; i++) {
+        const [a0, b0] = P(todos[i - 1][2], todos[i - 1][3]), [a1, b1] = P(todos[i][2], todos[i][3]);
+        const n = Math.max(Math.abs(a1 - a0), Math.abs(b1 - b0), 1);
+        for (let k = 0; k <= n; k++) g[Math.round(b0 + (b1 - b0) * k / n)][Math.round(a0 + (a1 - a0) * k / n)] = "#";
+      }
+      return "DIBUJO COMPLETO DE LA VUELTA (todo el recorrido junto, sin cortar; ocupa de " + pct(x0 / pan[0], y0 / pan[1]) + " a " + pct(x1 / pan[0], y1 / pan[1]) + " de la pantalla):\n+" + "-".repeat(CC) + "+\n" + g.map((r) => "|" + r.join("") + "|").join("\n") + "\n+" + "-".repeat(CC) + "+";
+    })();
+    const largo = (tr) => { let L = 0; for (let i = 1; i < tr.length; i++) L += Math.hypot((tr[i][2] - tr[i - 1][2]) * pan[0], (tr[i][3] - tr[i - 1][3]) * pan[1]); return L; };
+    // cuántas veces dobla: un garabato con forma (una letra) dobla varias veces en poco espacio
+    const giros = (tr) => { let n = 0, ang = null; for (let i = 1; i < tr.length; i++) { const dx = tr[i][2] - tr[i - 1][2], dy = tr[i][3] - tr[i - 1][3]; if (Math.hypot(dx, dy) < 0.004) continue; const a = Math.atan2(dy, dx); if (ang !== null && Math.abs(Math.atan2(Math.sin(a - ang), Math.cos(a - ang))) > 0.6) n++; ang = a; } return n; };
+    let elegidos = tramos.filter((tr) => tr.length > 2 && largo(tr) > 40);
+    if (elegidos.length > 24) { const orden = elegidos.map((tr, i) => [i, giros(tr) / Math.max(1, largo(tr) / 100)]).sort((a, b) => b[1] - a[1]).slice(0, 24).map((x) => x[0]).sort((a, b) => a - b); elegidos = orden.map((i) => elegidos[i]); }
+    const C = elegidos.length > 12 ? 22 : 36, F = elegidos.length > 12 ? 11 : 18, out = [];
+    for (const tr of elegidos) {
+      const xs = tr.map((q) => q[2] * pan[0]), ys = tr.map((q) => q[3] * pan[1]);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+      // los caracteres son el doble de altos que de anchos: 1 fila = 2 columnas
+      const esc = Math.min((C - 1) / Math.max(1, x1 - x0), (F - 1) * 2 / Math.max(1, y1 - y0));
+      const P = (x, y) => [Math.round((x - x0) * esc), Math.round((y - y0) * esc / 2)];
+      const [cw] = P(x1, y1), fh = P(x1, y1)[1];
+      const g = Array.from({ length: fh + 1 }, () => Array(cw + 1).fill(" "));
+      for (let i = 1; i < tr.length; i++) {
+        const [a0, b0] = P(xs[i - 1], ys[i - 1]), [a1, b1] = P(xs[i], ys[i]);
+        const n = Math.max(Math.abs(a1 - a0), Math.abs(b1 - b0), 1);
+        for (let k = 0; k <= n; k++) g[Math.round(b0 + (b1 - b0) * k / n)][Math.round(a0 + (a1 - a0) * k / n)] = "#";
+      }
+      const [as, bs] = P(xs[0], ys[0]), [ae, be] = P(xs[xs.length - 1], ys[ys.length - 1]);
+      g[bs][as] = "o"; g[be][ae] = "x";
+      const zona = "ocupa de " + pct(x0 / pan[0], y0 / pan[1]) + " a " + pct(x1 / pan[0], y1 / pan[1]) + " de la pantalla";
+      const teclas = ev.filter((e) => e[1] === "k" && e[0] >= tr[0][0] - 300 && e[0] <= tr[tr.length - 1][0]).map((e) => nombreTecla(e[2])).join("");
+      out.push((teclas ? "[teclas " + teclas.slice(0, 30) + "] " : "") + "de " + (tr[0][0] / 1000).toFixed(1) + " s a " + (tr[tr.length - 1][0] / 1000).toFixed(1) + " s, " + zona + ":\n" + g.map((r) => "  " + r.join("").replace(/\s+$/, "")).join("\n"));
+    }
+    return completo + "\n\nPOR TRAMOS (agrandados; si hay muchos, van los que tienen más forma):\n" + (out.length ? out.join("\n\n") : "(casi no se movió)");
+  }
+
+  // ---------- el pedido a Claude ----------
+  const API_TXT = `El juego es un único código JavaScript que declara  const JUEGO = { nombre: "...", iniciar(api) { ... } };
+El marco llama a JUEGO.iniciar(api) una vez. Todo lo demás pasa por la api:
+- api.ctx: contexto 2D del lienzo, ya escalado: trabajás en píxeles CSS. api.ancho(), api.alto(): tamaño actual (puede cambiar; leelo en cada cuadro).
+- api.alCuadro((dt, t) => {}): se llama en cada cuadro; dt en segundos (máx 0.05), t segundos desde el inicio. Acá va TODA la lógica de tiempo y el dibujo (limpiá con clearRect al empezar cada cuadro).
+- api.alTecla((tipo, tecla) => {}): tipo "baja" | "repite" | "sube"; tecla es KeyboardEvent.key ("w", "W", " ", "ArrowUp", "Enter", "Shift", "e", "2"...). Compará en minúsculas.
+- api.teclas: Set con las teclas apretadas ahora.
+- api.alPuntero((tipo, x, y, boton) => {}): tipo "baja" | "mueve" | "arrastra" | "sube"; x, y en píxeles; boton 0 izquierdo, 2 derecho. Sirve para mouse y toque.
+- api.alRueda((d) => {}): d = 1 hacia abajo, -1 hacia arriba.
+- api.alPalabra((texto) => {}): el jugador le escribió algo al juego (Enter, hasta 3 palabras). El juego puede reaccionar (el protagonista mira, salta, algo aparece). Enter lo maneja el marco: no lo uses como tecla.
+- api.registrar(nombre, datos?): avisa que pasó algo del juego. OBLIGATORIO: cada mecánica llama api.registrar con un nombre corto en minúsculas cuando ocurre ("salta", "junta-estrella", "se-mueve"...). Así se arman las pruebas y así se lee lo que respondió el juego.
+- api.exponer(objeto): el estado principal del juego. Si tiene x e y (en píxeles) del protagonista, el marco graba su recorrido. Exponé siempre el protagonista con x, y. Se manda en el próximo pedido.
+- api.color(nombre): colores del tema, "tinta" (el color principal), "tenue", "fondo", "graba" (un rojo de acento). Si usás colores propios, que se vean bien sobre fondo claro y oscuro.
+- api.guardar(clave, valor) / api.leer(clave): memoria mientras dura la vuelta.
+- api.recordar(clave, valor) / api.recuerdo(clave): memoria que dura entre partidas en este navegador (récord, mejor día). recuerdo devuelve null si no hay.
+Prohibido (el código se rechaza): window, document, fetch, eval, Function, setTimeout, setInterval, requestAnimationFrame, while, do, for(;;), async, await, this, import, constructor, prototype, self. Todo lo que pasa con el tiempo va en alCuadro. Los for tienen que terminar. Sin texto de instrucciones en pantalla, salvo que sea parte del juego (un número de puntaje, una palabra que dice algo del mundo).`;
+  const PRUEBAS_TXT = `Cada prueba: {"nombre": "...", "pasos": [...], "espera": ["nombre-registrado", ...], "no": [opcional]}
+Pasos posibles: {"tecla": "w", "ms": 400} (mantener) | {"pulsar": " "} | {"clic": [x, y], "boton": 0} (x, y entre 0 y 1) | {"arrastre": [[x0, y0], [x1, y1]], "ms": 400} | {"rueda": 1} | {"decir": "texto"} (lo que el jugador escribe con Enter) | {"esperar": 1000}.
+La prueba arranca un juego nuevo en una pantalla de 800×600, corre los pasos y verifica que se haya llamado api.registrar con cada nombre de "espera". Además el marco prueba solo que el juego dibuje y que aguante entradas al azar sin romperse.`;
+
+  function pedido(base, fuente, errorAnterior, intentoAnterior) {
+    base = base || actual;
+    fuente = fuente || { eventos, cabecera, expuesto };
+    const N = base.version + 1, eventosV = fuente.eventos, cab = fuente.cabecera || cabecera;
+    const estadoTxt = (() => { try { return fuente.expuesto ? JSON.stringify(fuente.expuesto).slice(0, 1500) : "(no expuso nada)"; } catch (e) { return "(no se pudo leer)"; } })();
+    return `Sos quien escribe un juego que se reescribe a partir de lo que hace el jugador. No le explicamos nada al jugador: lo que intenta hacer es la instrucción. Empezó en una pantalla vacía (v0). Ahora está en la v${base.version} y terminó una vuelta: vos escribís la v${N}.
+
+HISTORIA DE VERSIONES:
+${(base.historia || []).join("\n")}
+
+LO QUE HIZO EN ESTA VUELTA (tiempo, acción; después de la flecha, lo que respondió el juego; sin flecha, el juego no respondió nada):
+${resumir(eventosV)}
+
+LO QUE LE ESCRIBIÓ AL PUNTO (con Enter, hasta 3 palabras): ${(() => { const p = eventosV.filter((e) => e[1] === "palabra").map((e) => "«" + e[2] + "»"); return p.length ? p.join(", ") + "\nEs lo más directo que tenés: tomalo como el pedido principal de esta vuelta, interpretado como lo haría un juego (respondé con mecánicas, cosas y mundo, no con texto en pantalla)." : "(nada)"; })()}
+
+RECORRIDO DEL PROTAGONISTA. Primero el dibujo completo; mirá ese antes que los tramos: un mensaje escrito saltando con clics de un punto a otro sólo se lee entero ahí. Después, por tramos (una racha de teclas o clics sin pausas de más de 1,5 s es un tramo, y pasar del mouse al teclado empieza otro; cada dibujo está agrandado para que se vea la forma; o = empieza, x = termina). El jugador no ve el recorrido en pantalla: si forma letras, números o una figura, puede ser un mensaje a propósito, y en ese caso es lo más importante de la vuelta. Leelo con cuidado, trazo por trazo (dónde empieza, hacia dónde va, dónde cierra): un 2 y un 3 se parecen arriba pero no abajo. Si dudás entre lecturas, poné las dos en "quiso", decí cuál elegís y por qué.
+${recorridos(eventosV, cab)}
+
+Pantalla del jugador: ${cab.pantalla[0]}×${cab.pantalla[1]} px, ${cab.tactil ? "táctil" : "con mouse y teclado"}.
+Estado que expuso el juego al terminar: ${estadoTxt}
+Pendientes de versiones anteriores (cosas que intentó y todavía no tienen respuesta): ${(base.notas.pendientes || []).join("; ") || "(ninguno)"}
+
+CÓDIGO DE LA v${base.version}:
+${base.codigo}
+
+PRUEBAS QUE LA v${N} TIENE QUE SEGUIR PASANDO:
+${JSON.stringify(base.pruebas)}
+
+TU TRABAJO:
+1. Interpretá. Separá lo que hizo y el juego respondió, de lo que intentó y no pasó nada. Lo que repitió o insistió es un pedido. Fijate en las posiciones: no inventes patrones que los datos no muestran.
+2. Escribí la v${N} COMPLETA (no un parche). Reglas:
+   - Todo lo que ya funciona sigue funcionando (las pruebas de arriba tienen que pasar: no cambies los nombres que registran).
+   - Sumá de 1 a 3 respuestas a lo que intentó y no tuvo respuesta, empezando por lo más insistente. Interpretalo como lo esperaría alguien que juega: si hace clics rápidos sobre algo, quiere afectarlo; si arrastra, quiere mover o dibujar.
+   - El juego crece en complejidad de a poco: cada versión un paso, con sentido. Siempre tiene que haber algo para hacer; si ya hay varias mecánicas, empezá a darles un propósito (algo que buscar, un obstáculo, un objetivo chico).
+   - Si en esta vuelta no intentó nada nuevo, profundizá lo que más usó.
+   - Mantené el estilo: simple, limpio, el punto es el protagonista.
+   - Tiene que seguir siendo un JUEGO: un objetivo claro, algo que lo hace difícil, la posibilidad de ganar o de perder, y volver a empezar. No rompas eso: lo nuevo se suma al objetivo o al desafío. Se puede mostrar un tablero chico con números (puntaje, día, energía).
+
+${API_TXT}
+
+${PRUEBAS_TXT}
+${errorAnterior ? `
+TU INTENTO ANTERIOR NO PASÓ. Esto falló:
+${errorAnterior}
+Tu código anterior era:
+${intentoAnterior}
+Corregilo y mandá la versión completa de nuevo.
+` : ""}
+RESPONDÉ EXACTAMENTE CON ESTE FORMATO, sin nada antes ni después:
+===NOTAS===
+{"nombre": "nombre corto del juego", "hizo": "qué hizo el jugador, en una o dos frases", "quiso": "qué interpretás que quiso hacer", "cambios": "qué cambiaste, en una frase para el jugador (rioplatense, de vos)", "pendientes": ["lo que intentó y todavía no tiene respuesta"]}
+===CODIGO===
+const JUEGO = { ... };
+===PRUEBAS===
+[ las pruebas NUEVAS de lo que agregaste, de 1 a 4 ]`;
+  }
+
+  function separar(texto, base) {
+    base = base || actual;
+    const m = texto.match(/===NOTAS===\s*([\s\S]*?)\s*===CODIGO===\s*([\s\S]*?)\s*===PRUEBAS===\s*([\s\S]*)$/);
+    if (!m) throw new Error("la respuesta no tiene el formato ===NOTAS=== / ===CODIGO=== / ===PRUEBAS===");
+    const limpiar = (s) => s.replace(/^```[a-z]*\s*/i, "").replace(/\s*```\s*$/, "").trim();
+    let notas, pruebas;
+    try { notas = JSON.parse(limpiar(m[1])); } catch (e) { throw new Error("las NOTAS no son JSON válido: " + e.message); }
+    try { pruebas = JSON.parse(limpiar(m[3])); } catch (e) { throw new Error("las PRUEBAS no son JSON válido: " + e.message); }
+    if (!Array.isArray(pruebas)) throw new Error("las PRUEBAS tienen que ser una lista");
+    pruebas = pruebas.slice(0, 6).filter((p) => p && typeof p.nombre === "string" && Array.isArray(p.pasos) && Array.isArray(p.espera));
+    if (!pruebas.length) throw new Error("no hay ninguna prueba válida para lo nuevo");
+    for (const p of pruebas) { p.espera = p.espera.map(String); if (p.no) p.no = [].concat(p.no).map(String); }
+    const n = (k) => typeof notas[k] === "string" ? notas[k].slice(0, 500) : "";
+    notas = { nombre: n("nombre") || base.notas.nombre, hizo: n("hizo"), quiso: n("quiso"), cambios: n("cambios") || "(sin descripción)", pendientes: Array.isArray(notas.pendientes) ? notas.pendientes.map(String).slice(0, 12) : [] };
+    return { notas, codigo: limpiar(m[2]), pruebas };
+  }
+
+  function anotarSueno(d) {
+    reg("sueño: " + d.resultado + (d.code ? " " + d.code : "") + (d.error ? " · " + d.error.slice(0, 120) : ""));
+    const doc = { desde: actual.version, cuando: ahoraISO(), vuelta: vueltaId, ...d };
+    try { localStorage.setItem("punto:sueno:" + Date.now(), JSON.stringify(doc)); } catch (e) {}
+    if (db) db.doc("suenos/" + Date.now()).set(doc).catch((e) => notarFallaDb("sueno", e));
+  }
+  async function sonarEnFondo(pend) {
+    if (sueno || !sample || !pend) return;
+    const base = actual, N = base.version + 1;
+    const fuente = { eventos: pend.eventos, cabecera: pend.cabecera || cabecera, expuesto: pend.expuesto, vuelta: pend.vuelta };
+    sueno = { N, inicio: performance.now(), fase: "pensando" };
+    reg("empieza a soñar la v" + N + " (de fondo)");
+    pintarPastilla();
+    const intentos = [];
+    let error = null, previo = "";
+    const terminar = () => { sueno = null; pintarPastilla(); };
+    for (let intento = 1; intento <= 2; intento++) {
+      sueno.fase = intento === 1 ? "pensando" : "corrigiendo";
+      let resp;
+      try {
+        const r = await sample(pedido(base, fuente, error, previo), { modelTier: "complex", cache: false, onText: () => { if (sueno) sueno.fase = "escribiendo"; } });
+        if (r.truncated) throw { code: "cortado", message: "la respuesta se cortó antes de terminar" };
+        resp = r.text;
+      } catch (e) {
+        // Claude no pudo (ocupado, sin permiso, se cortó): la vuelta queda guardada y se intenta la próxima vez.
+        anotarSueno({ resultado: "error-claude", code: e.code || "", error: String(e.message || "").slice(0, 300), vuelta: fuente.vuelta, desde: base.version });
+        if (e.code === "not_granted") avisar("Para que el juego crezca, la página necesita permiso para usar Claude.", 7000);
+        terminar();
+        return;
+      }
+      sueno.fase = "probando";
+      let nueva;
+      try {
+        nueva = separar(resp, base);
+        const rev = revisar(nueva.codigo);
+        if (rev) throw new Error(rev);
+        const todas = base.pruebas.concat(nueva.pruebas);
+        const res = await probar(nueva.codigo, todas);
+        if (!res.ok) throw new Error(res.fallas.slice(0, 6).join("\n"));
+        nueva.pruebas = todas;
+      } catch (e) {
+        error = String(e.message || e); previo = nueva ? nueva.codigo : resp;
+        intentos.push({ error, texto: resp.slice(0, 60000) });
+        continue;
+      }
+      const ver = { version: N, autor: "claude", codigo: nueva.codigo, pruebas: nueva.pruebas, notas: nueva.notas, historia: (base.historia || []).concat(["v" + N + ": " + nueva.notas.cambios]), creada: ahoraISO(), desde: base.version, intentos: intento, vuelta: fuente.vuelta };
+      const ok = await guardarVersion(ver, base);
+      anotarSueno({ resultado: ok ? "ok" : "cruce", version: N, intentos: intento, largo: nueva.codigo.length, notas: nueva.notas, vuelta: fuente.vuelta, desde: base.version });
+      pendAnterior = null;
+      await borrarPendienteSi(fuente.vuelta);
+      if (ok) lista = ver;
+      terminar();
+      return;
+    }
+    // no pasó las pruebas dos veces: esa vuelta se descarta (si no, se reintentaría igual cada vez)
+    anotarSueno({ resultado: "no-paso", error: (error || "").slice(0, 500), vuelta: fuente.vuelta, desde: base.version });
+    guardarIntento(N, intentos);
+    pendAnterior = null;
+    await borrarPendienteSi(fuente.vuelta);
+    terminar();
+  }
+
+  async function guardarVersion(ver, base) {
+    base = base || actual;
+    copiaLocal(ver);
+    if (!db) return true;
+    try {
+      const p = await db.doc("juego/actual").get();
+      const enDb = p.exists ? (copiaJSON(p.data()) || {}).version : 1;
+      if (enDb && enDb !== base.version) {
+        // Otra ventana (o Claude desde el chat) llegó antes: lo soñado no se tira, queda guardado aparte.
+        try { await db.doc("alternativas/v" + ver.version + "-" + Date.now()).set(paraDb(ver)); reg("conflicto: lo soñado quedó en alternativas"); } catch (e) { notarFallaDb("alternativa", e); }
+        return false;
+      }
+      await guardarEnDb(ver);
+    } catch (e) {
+      notarFallaDb("version", e);
+      pendientes.push(ver);
+      avisar("La v" + ver.version + " no se pudo guardar en la base (" + ((e && e.code) || "error") + "). Quedó una copia en este navegador y lo vuelvo a intentar.", 10000);
+    }
+    return true;
+  }
+  function guardarIntento(N, intentos) {
+    if (!intentos.length) return;
+    const d = { desde: actual.version, intentos, cuando: ahoraISO(), vuelta: vueltaId }, id = "v" + N + "-" + Date.now();
+    try { localStorage.setItem("punto:intento:" + id, JSON.stringify(d)); } catch (e) {}
+    if (db) db.doc("intentos/" + id).set(d).catch((e) => notarFallaDb("intento", e));
+  }
+  async function leerVersion(n) {
+    if (n === 1) return BASE;
+    if (db) { try { const d = await db.doc("versiones/v" + n).get(); if (d.exists) return deDb(copiaJSON(d.data())); } catch (e) { notarFallaDb("leer", e); } }
+    return leerCopia(n);
+  }
+
+  // ---------- historia de versiones ----------
+  let estadoAntes = "jugando";
+  async function abrirHistoria() {
+    if (estado === "historia") return;
+    estadoAntes = estado;
+    estado = "historia"; teclas.clear();
+    const lista = $("historia-lista");
+    lista.textContent = "";
+    const fila = (v) => {
+      const li = document.createElement("li");
+      const n = document.createElement("span"); n.className = "v"; n.textContent = "v" + v.version;
+      const d = document.createElement("div");
+      const t = document.createElement("div"); t.className = "n"; t.textContent = v.notas && v.notas.nombre || "";
+      const c = document.createElement("div"); c.className = "c"; c.textContent = v.notas && v.notas.cambios || "";
+      d.append(t, c);
+      let fin;
+      if (v.version === actual.version) { fin = document.createElement("span"); fin.className = "actual"; fin.textContent = "jugando"; }
+      else {
+        fin = document.createElement("button"); fin.type = "button"; fin.textContent = "Jugar esta";
+        fin.onclick = async () => {
+          const ver = v.version === 1 ? BASE : await leerVersion(v.version);
+          if (!ver) return;
+          if (db) { try { await db.doc("juego/actual").set({ version: ver.version, cambiada: ahoraISO(), vuelta: true }); } catch (e) {} }
+          $("historia").hidden = true; arrancar(ver);
+          avisar("Volviste a la v" + ver.version + ". Lo próximo que sueñe sale de acá.");
+        };
+      }
+      li.append(n, d, fin);
+      return li;
+    };
+    let versiones = [BASE];
+    if (db) {
+      try {
+        const q = await db.collection("versiones").orderBy("version", "desc").limit(200).get();
+        versiones = q.docs.map((d) => copiaJSON(d.data())).filter((v) => v.version !== 1).concat([BASE]);
+      } catch (e) {}
+    } else if (actual !== BASE) versiones = [actual, BASE];
+    const enLista = new Set(versiones.map((v) => v.version));
+    for (const k of copiasLocales()) if (!enLista.has(k)) { const c = leerCopia(k); if (c) { c.notas = { ...(c.notas || {}), cambios: ((c.notas && c.notas.cambios) || "") + " (sólo en este navegador)" }; versiones.push(c); } }
+    versiones.sort((a, b) => b.version - a.version);
+    for (const v of versiones) lista.append(fila(v));
+    $("diag-texto").textContent = diagnostico();
+    $("historia").hidden = false;
+    $("historia-cerrar").focus();
+  }
+  function diagnostico() {
+    let intentosLocales = 0; try { intentosLocales = Object.keys(localStorage).filter((k) => k.startsWith("punto:intento:")).length; } catch (e) {}
+    return JSON.stringify({ jugando: actual.version, base: !!db, claude: !!sample, estado, guardadoOk: dbOk, fallasAnteriores: (() => { try { return JSON.parse(localStorage.getItem("punto:fallas") || "[]").slice(-5); } catch (e) { return []; } })(), suenos: (() => { try { return Object.keys(localStorage).filter((k) => k.startsWith("punto:sueno:")).sort().slice(-3).map((k) => JSON.parse(localStorage.getItem(k))); } catch (e) { return []; } })(), pendientes: pendientes.map((v) => v.version), copiasEnNavegador: copiasLocales(), intentosEnNavegador: intentosLocales, fallasDeGuardado: fallasDb, errorDelJuego: errores, vuelta: vueltaId, pantalla: [innerWidth, innerHeight], cuando: ahoraISO() }, null, 1);
+  }
+  $("diag-copiar").addEventListener("click", () => {
+    const t = $("diag-texto");
+    const elegir = () => { const r = document.createRange(); r.selectNodeContents(t); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); };
+    try { navigator.clipboard.writeText(t.textContent).then(() => { $("diag-copiar").textContent = "Copiado"; }, elegir); } catch (e) { elegir(); }
+  });
+  function cerrarHistoria() {
+    $("historia").hidden = true;
+    if (estadoAntes === "cargando" && arranquePendiente) { ajustar(); if (ancho && alto) { arrancar(arranquePendiente); lienzo.focus(); return; } }
+    estado = estadoAntes === "historia" ? "jugando" : estadoAntes; lienzo.focus();
+  }
+  marca.addEventListener("click", abrirHistoria);
+  $("historia-cerrar").addEventListener("click", cerrarHistoria);
+
+  // ---------- el ciclo ----------
+  let ultPos = 0, posX = -1, posY = -1, estadoVisto = "", ultReintento = 0;
+  let previo = performance.now();
+  function cuadro(t) {
+    const dt = Math.min(0.05, (t - previo) / 1000); previo = t;
+    if (estado !== estadoVisto) { reg("estado: " + estadoVisto + " → " + estado + " (" + ancho + "×" + alto + ")"); estadoVisto = estado; }
+    if (estado === "cargando" && arranquePendiente && t - ultReintento > 1000) {
+      ultReintento = t; ajustar();
+      if (ancho && alto) arrancar(arranquePendiente);
+      else if (t - t0 > 4000) { ancho = 800; alto = 600; reg("sin tamaño: arranco con 800×600"); const v = arranquePendiente; arranquePendiente = null; actual = v; estado = "jugando"; arrancarSinMedir(v); }
+    }
+    if (estado === "jugando") {
+      if (oy.cuadro.length) llamar(oy.cuadro, dt, (t - t0) / 1000);
+      if (expuesto && t - ultPos > 100 && Number.isFinite(expuesto.x) && Number.isFinite(expuesto.y) && ancho) {
+        const x = r3(expuesto.x / ancho), y = r3(expuesto.y / alto);
+        if (Math.abs(x - posX) + Math.abs(y - posY) > 0.003) { anotar("pos", x, y); posX = x; posY = y; }
+        ultPos = t;
+      }
+    }
+    requestAnimationFrame(cuadro);
+  }
+
+  // ---------- arranque ----------
+  (async () => {
+    // Arranca enseguida con la base; si hay una versión guardada, pasa a esa.
+    arrancar(BASE);
+    requestAnimationFrame(cuadro);
+    lienzo.focus();
+    const usar = async (n) => { try { return window.claude && window.claude.use ? await window.claude.use(n) : null; } catch (e) { return null; } };
+    [db, sample] = await Promise.all([usar("db"), usar("sample")]);
+    reg("base: " + (db ? "sí" : "no") + " · Claude: " + (sample ? "sí" : "no") + " · pantalla " + innerWidth + "×" + innerHeight + " · visible: " + !document.hidden);
+    ponerMarca();
+    let n = 1;
+    if (db) {
+      try { const p = await db.doc("juego/actual").get(); n = (p.exists && (p.data() || {}).version) || 1; }
+      catch (e) { notarFallaDb("arranque", e); }
+    }
+    // ¿Hay en este navegador una versión más nueva que no llegó a la base?
+    const local = copiasLocales()[0] || 0;
+    let ver = null, recuperada = false;
+    if (local > n) { ver = leerCopia(local); recuperada = !!ver; }
+    if (!ver && n !== 1) ver = await leerVersion(n);
+    if (ver && (estado === "jugando" || estado === "cargando")) {
+      arrancar(ver);
+      if (recuperada) {
+        if (db) { pendientes.push(ver); ponerMarca(); reintentarPendientes(); }
+        avisar("Recuperé la v" + ver.version + ", que había quedado sólo en este navegador.", 7000);
+      }
+    }
+    const pend = await leerPendiente();
+    if (pend && pend.version === actual.version) {
+      pendAnterior = pend;
+      if (sample) sonarEnFondo(pend);
+      else reg("hay una vuelta guardada, pero este visor no puede llamar a Claude");
+    }
+    if (db && estado === "jugando") vaciar(false);
+  })();
+
+  // Para las pruebas automáticas.
+  window.__marco = {
+    get eventos() { return eventos; }, get estado() { return estado; }, get actual() { return actual; },
+    get expuesto() { return expuesto; }, errores: () => errores, diagnostico: () => diagnostico(), get fallasDb() { return fallasDb; }, get pendientes() { return pendientes; },
+    resumir: () => resumir(eventos), recorridos: () => recorridos(eventos), pedido: () => pedido(), separar, probar, revisar,
+    get sueno() { return sueno; }, get lista() { return lista; },
+    guardarYa: () => { acciones = Math.max(acciones, MIN_ACCIONES); guardarPendiente(); },
+    sonarYa: async () => { acciones = Math.max(acciones, MIN_ACCIONES); guardarPendiente(); const p = await leerPendiente(); pendAnterior = p; return sonarEnFondo(p); }
+  };
+})();
+</script>
+
+</body></html>

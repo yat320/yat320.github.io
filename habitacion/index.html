@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset=utf8>
+<!-- Copia del artifact https://claude.ai/artifact/FdZ1665svc9LdKrPLwQsLs (09/12/2026). Para actualizarla, ver el CLAUDE.md de la raíz. --><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Habitación</title>
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="estilo.css">
+<header>
+  <h1>Habitación <small>v5</small></h1>
+  <div id="cuarto-nombre"></div>
+</header>
+<main>
+  <section id="escena" class="escena" aria-label="Cuarto">
+    <div class="techo"></div>
+    <div class="pared-fondo"></div>
+    <div class="puerta-fondo" id="puerta" title="Puerta"><span id="candado">🔒</span></div>
+    <div class="suelo"></div>
+    <div id="piezas"></div>
+    <div id="yo" class="yo"><span class="cuerpo">🧍</span><span class="mira">▲</span></div>
+    <div id="luz" class="luz"></div>
+    <div id="prompt" class="prompt" hidden></div>
+  </section>
+  <p id="puerta-txt" class="puerta-txt"></p>
+  <p id="estado" class="estado"></p>
+
+  <div class="mando" aria-label="Controles">
+    <button class="giro" data-tecla="ArrowLeft">⟲</button>
+    <button data-tecla="ArrowUp" class="arriba">▲</button>
+    <button class="giro" data-tecla="ArrowRight">⟳</button>
+    <button data-tecla="ArrowDown" class="abajo">▼</button>
+    <button id="actuar" class="actuar">Actuar</button>
+    <button id="inv">Inventario</button>
+  </div>
+  <p class="nota">Teclado: ← → giran, ↑ ↓ avanzan y retroceden, Espacio actúa, I abre el inventario.</p>
+
+  <section id="inventario" class="inventario" hidden aria-label="Inventario">
+    <h2>Inventario</h2>
+    <div class="cuadricula">
+      <div class="etiqueta">Mano</div>
+      <div id="mano" class="casillero"></div>
+      <div class="etiqueta">Bolso <span id="cupo" class="nota"></span></div>
+      <div id="bolso" class="cuadricula"></div>
+    </div>
+    <div id="inv-acciones" class="botones"></div>
+    <p id="inv-guia" class="nota"></p>
+    <button id="cerrar-inv">Volver al cuarto</button>
+  </section>
+
+  <div class="controles">
+    <button id="queprobar">Qué probar</button>
+    <button id="reiniciar">Empezar de cero</button>
+  </div>
+  <details id="mas">
+    <summary>Más: historial y código del cuarto</summary>
+    <h3>Lo que pasó</h3>
+    <ol id="log" class="log"></ol>
+    <h3>Código del cuarto</h3>
+    <pre id="codigo" class="codigo"></pre>
+  </details>
+</main>
+<dialog id="dialogo">
+  <h2>Qué probar (v5)</h2>
+  <ol>
+    <li>Flechas ← →: giran a tu personaje. ↑ ↓: avanza y retrocede.</li>
+    <li>Acercate a una cosa, mirala y tocá "Actuar" (o Espacio): la tomás.</li>
+    <li>La luz es la lámpara: sin encenderla, sólo ves lo que está cerca.</li>
+    <li>Junto a la mesa, "Actuar" abre el inventario para combinar.</li>
+    <li>Mirá la puerta, acercate y "Actuar" para salir si tenés lo que pide.</li>
+  </ol>
+  <button id="cerrar">Cerrar</button>
+</dialog>
+<script type="module" src="src/main.js"></script>
+
+</body></html>
