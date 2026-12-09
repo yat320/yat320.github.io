@@ -1,0 +1,662 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/84QZmMCy9iU9QJR5xyZetj (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Lo festejo yo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&family=DM+Mono:wght@500&display=swap">
+<style>
+/* Layout: cancionero de una columna; la estructura de la canción como tira de colores arriba, cada parte como bloque con sus acordes al costado */
+:root {
+  --bg: #fdf6f9;
+  --surface: #ffffff;
+  --fg: #23122b;
+  --muted: #6e5a76;
+  --line: #ead9e6;
+  --hot: #d6176f;      /* estribillo */
+  --sun: #f2a516;      /* puente / energía */
+  --calm: #4b58c9;     /* estrofas */
+  --chip: #f6e6f0;
+  --display: "Shrikhand", "Georgia", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #170c1d; --surface: #22142a; --fg: #f7ecf4; --muted: #b7a2bf; --line: #3a2644;
+    --hot: #ff4f9b; --sun: #ffc04a; --calm: #8d97ff; --chip: #33203c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #170c1d; --surface: #22142a; --fg: #f7ecf4; --muted: #b7a2bf; --line: #3a2644;
+  --hot: #ff4f9b; --sun: #ffc04a; --calm: #8d97ff; --chip: #33203c; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 720px; margin: 0 auto; padding-block: 48px 150px; display: grid; gap: 48px; }
+
+/* reproductor */
+.player {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  background: var(--surface); border-top: 1px solid var(--line);
+  box-shadow: 0 -8px 24px rgba(20, 0, 20, .10);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 12px calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.player-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.play {
+  width: 52px; height: 52px; border-radius: 50%; border: 0; flex: none; cursor: pointer;
+  background: var(--hot); color: var(--surface); display: grid; place-items: center;
+}
+.play svg { width: 22px; height: 22px; fill: currentColor; }
+.play:focus-visible, .ghost:focus-visible { outline: 3px solid var(--fg); outline-offset: 2px; }
+.player-mid { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.now { font-weight: 600; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { height: 6px; border-radius: 3px; background: var(--chip); overflow: hidden; }
+.track div { height: 100%; width: 0; background: var(--hot); }
+.time { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+.ghost {
+  font: 600 13px var(--body); color: var(--fg); background: transparent; flex: none; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 12px;
+}
+.ghost[aria-pressed="true"] { border-color: var(--hot); color: var(--hot); }
+.ghost[aria-pressed="false"] { color: var(--muted); text-decoration: line-through; }
+.ghost:disabled { opacity: .5; cursor: not-allowed; }
+.hint { margin: 0; color: var(--muted); font-size: 15px; }
+.lyrics p { border-radius: 4px; transition: color .2s, background-color .2s; }
+.lyrics p.line-on { color: var(--hot); background: var(--chip); box-shadow: 0 0 0 4px var(--chip); }
+.part.playing { border-left-width: 8px; }
+@media (max-width: 480px) { .time { display: none; } .player-in { gap: 10px; } }
+
+header { display: grid; gap: 14px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+h1 {
+  font-family: var(--display); font-weight: 400; margin: 0;
+  font-size: clamp(48px, 13vw, 96px); line-height: .95; color: var(--hot);
+  text-wrap: balance; transform: rotate(-2deg); transform-origin: left;
+}
+h1 span { color: var(--sun); }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--chip); color: var(--fg); }
+
+h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.1; text-wrap: balance; }
+section { display: grid; gap: 20px; }
+
+/* tira de estructura */
+.strip { display: flex; gap: 4px; height: 44px; border-radius: 10px; overflow: hidden; }
+.strip a {
+  display: flex; align-items: center; justify-content: center; min-width: 0;
+  color: #fff; text-decoration: none; font-size: 12px; font-weight: 600; letter-spacing: .04em;
+  white-space: nowrap; overflow: hidden;
+}
+.strip a:focus-visible { outline: 3px solid var(--fg); outline-offset: -3px; }
+.s-verse { background: var(--calm); flex: 6; }
+.s-chorus { background: var(--hot); flex: 6; }
+.s-bridge { background: var(--sun); flex: 3; color: #2a1600 !important; }
+.s-final { background: var(--hot); flex: 7; }
+.legend { color: var(--muted); font-size: 14px; margin: 0; }
+
+.toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.toggle {
+  font: 600 14px var(--body); color: var(--fg); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 16px; cursor: pointer;
+}
+.toggle[aria-pressed="true"] { border-color: var(--hot); color: var(--hot); }
+.toggle:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+
+.part { display: grid; gap: 8px; padding-left: 18px; border-left: 4px solid var(--calm); scroll-margin-top: 16px; }
+.part.chorus { border-color: var(--hot); }
+.part.bridge { border-color: var(--sun); }
+.part-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.part-name { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--calm); }
+.chorus .part-name { color: var(--hot); }
+.bridge .part-name { color: var(--sun); }
+.part-note { font-size: 14px; color: var(--muted); font-style: italic; }
+.chords { display: flex; flex-wrap: wrap; gap: 6px; }
+.chords span { font-family: var(--mono); font-size: 13px; padding: 2px 9px; border-radius: 6px; background: var(--chip); }
+.no-chords .chords { display: none; }
+.lyrics { margin: 0; }
+.lyrics p { margin: 0; }
+.chorus .lyrics { font-weight: 600; }
+.big .lyrics { font-size: 19px; }
+.oh { color: var(--hot); }
+
+.lyrics-list { display: grid; gap: 32px; }
+
+/* guías */
+.guide { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+.guide dl { margin: 0; display: grid; gap: 14px; }
+.guide dt { font-weight: 600; }
+.guide dd { margin: 0; color: var(--muted); }
+.clap { font-family: var(--mono); color: var(--hot); letter-spacing: .08em; }
+.prog { font-family: var(--mono); font-size: 15px; color: var(--fg); background: var(--chip); padding: 1px 8px; border-radius: 6px; white-space: nowrap; }
+.tip { font-size: 15px; color: var(--muted); margin: 0; }
+
+footer { color: var(--muted); font-size: 14px; text-align: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  h1 { animation: pop .7s cubic-bezier(.2,1.6,.4,1) both; }
+  @keyframes pop { from { transform: rotate(-6deg) scale(.92); } to { transform: rotate(-2deg) scale(1); } }
+}
+@media (max-width: 480px) {
+  .strip a { font-size: 0; }
+  .guide { padding: 18px; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Mi canción · cumbia pop</div>
+    <h1>Lo festejo <span>yo</span></h1>
+    <div class="meta">
+      <span class="pill">Tono: Sol (G)</span>
+      <span class="pill">106 golpes por minuto</span>
+      <span class="pill">≈ 2 minutos</span>
+    </div>
+    <p class="hint">Tocá play abajo para escucharla. Una voz de computadora va diciendo la letra a tiempo, y la letra se va marcando mientras suena. Si querés cantarla vos, apagá la voz y la melodía.</p>
+  </header>
+
+  <section aria-labelledby="estructura">
+    <h2 id="estructura">Cómo va</h2>
+    <nav class="strip" aria-label="Partes de la canción">
+      <a class="s-verse" href="#estrofa1">Estrofa 1</a>
+      <a class="s-chorus" href="#estribillo">Estribillo</a>
+      <a class="s-verse" href="#estrofa2">Estrofa 2</a>
+      <a class="s-chorus" href="#estribillo2">Estribillo</a>
+      <a class="s-bridge" href="#puente">Puente</a>
+      <a class="s-final" href="#final">Final</a>
+    </nav>
+    <p class="legend">Azul: estrofas, se cuenta. Rosa: estribillo, se festeja. Amarillo: puente, se respira.</p>
+  </section>
+
+  <section aria-labelledby="letra">
+    <div class="toolbar">
+      <h2 id="letra">La letra</h2>
+      <button class="toggle" id="chords-toggle" type="button" aria-pressed="true">Mostrar acordes</button>
+    </div>
+
+    <div class="lyrics-list" id="lyrics">
+      <article class="part" id="estrofa1">
+        <div class="part-head"><span class="part-name">Estrofa 1</span><span class="part-note">voz tranquila, va subiendo</span></div>
+        <div class="chords"><span>Em</span><span>C</span><span>G</span><span>D</span><span>Em</span><span>C</span><span>D</span></div>
+        <div class="lyrics">
+          <p>Hubo noches largas mirando el techo,</p>
+          <p>con la duda en la cabeza y un nudo en el pecho.</p>
+          <p>Me caí mil veces, me volví a parar,</p>
+          <p>y aprendí solito a no aflojar.</p>
+          <p>Paso a paso, sin hacer ruido,</p>
+          <p>fui juntando fuerzas de lo que había perdido…</p>
+        </div>
+      </article>
+
+      <article class="part chorus" id="estribillo">
+        <div class="part-head"><span class="part-name">Estribillo</span><span class="part-note">a toda voz</span></div>
+        <div class="chords"><span>G</span><span>D</span><span>Em</span><span>C</span></div>
+        <div class="lyrics">
+          <p>Y hoy lo festejo yo, lo festejo yo,</p>
+          <p>con el pecho abierto y los pies en el sol.</p>
+          <p>Me costó, me costó, pero llegué,</p>
+          <p>y esta noche bailo por lo que logré.</p>
+          <p><span class="oh">¡Oh-oh-oh,</span> lo festejo yo!</p>
+          <p><span class="oh">¡Oh-oh-oh,</span> nadie me lo dio!</p>
+        </div>
+      </article>
+
+      <article class="part" id="estrofa2">
+        <div class="part-head"><span class="part-name">Estrofa 2</span><span class="part-note">voz tranquila, va subiendo</span></div>
+        <div class="chords"><span>Em</span><span>C</span><span>G</span><span>D</span><span>Em</span><span>C</span><span>D</span></div>
+        <div class="lyrics">
+          <p>Y un día cualquiera se abrió la puerta,</p>
+          <p>lo que parecía lejos ahora era cierto.</p>
+          <p>Me miré al espejo y me largué a reír,</p>
+          <p>¡mirá dónde estoy, mirá lo que fui!</p>
+          <p>Subí la música, prendí las luces,</p>
+          <p>que esta noche el cuerpo solo se luce…</p>
+        </div>
+      </article>
+
+      <article class="part chorus" id="estribillo2">
+        <div class="part-head"><span class="part-name">Estribillo</span><span class="part-note">a toda voz</span></div>
+        <div class="chords"><span>G</span><span>D</span><span>Em</span><span>C</span></div>
+        <div class="lyrics">
+          <p>Y hoy lo festejo yo, lo festejo yo,</p>
+          <p>con el pecho abierto y los pies en el sol.</p>
+          <p>Me costó, me costó, pero llegué,</p>
+          <p>y esta noche bailo por lo que logré.</p>
+          <p><span class="oh">¡Oh-oh-oh,</span> lo festejo yo!</p>
+          <p><span class="oh">¡Oh-oh-oh,</span> nadie me lo dio!</p>
+        </div>
+      </article>
+
+      <article class="part bridge" id="puente">
+        <div class="part-head"><span class="part-name">Puente</span><span class="part-note">más lento, casi hablado</span></div>
+        <div class="chords"><span>C …</span><span>D …</span><span>D · D · D</span></div>
+        <div class="lyrics">
+          <p>Nadie vio las noches, nadie vio el esfuerzo,</p>
+          <p>pero yo sí lo vi… y hoy me lo merezco.</p>
+          <p>Uno… dos… tres…</p>
+        </div>
+      </article>
+
+      <article class="part chorus big" id="final">
+        <div class="part-head"><span class="part-name">Estribillo final</span><span class="part-note">con todo</span></div>
+        <div class="chords"><span>G</span><span>D</span><span>Em</span><span>C</span><span>→ G</span></div>
+        <div class="lyrics">
+          <p>¡Y hoy lo festejo yo, lo festejo yo,</p>
+          <p>con el pecho abierto y los pies en el sol!</p>
+          <p>Me costó, me costó, pero llegué,</p>
+          <p>y esta noche bailo por lo que logré.</p>
+          <p><span class="oh">¡Oh-oh-oh,</span> lo festejo yo!</p>
+          <p><span class="oh">¡Oh-oh-oh,</span> nadie me lo dio!</p>
+          <p><span class="oh">¡Oh-oh-oh…</span> lo festejo yo!</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="cantar" class="guide">
+    <h2 id="cantar">Cómo se canta</h2>
+    <dl>
+      <div><dt>El ritmo</dt><dd>Cumbia pop, de las que suenan en un casamiento cuando todos salen a la pista. Va a la velocidad de un paso rápido y contento. Para practicar, aplaudí así: <span class="clap">pa… pa-pa · pa… pa-pa</span></dd></div>
+      <div><dt>Estrofas</dt><dd>Voz tranquila, casi contando. Va subiendo de a poco, y en la última línea ya estás a punto de explotar.</dd></div>
+      <div><dt>Estribillo</dt><dd>A toda voz. "Lo festejo yo" se canta subiendo, como un grito de alegría. "Me costó, me costó" va más cortado, casi golpeando cada palabra.</dd></div>
+      <div><dt>Oh-oh-oh</dt><dd>Para saltar con los brazos arriba, como en la cancha. El último se estira hasta que se acabe el aire.</dd></div>
+      <div><dt>Puente</dt><dd>Se corta casi toda la música y queda tu voz sola, hablando bajito. En el "tres" vuelve todo de golpe.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="musico" class="guide">
+    <h2 id="musico">Para el músico</h2>
+    <dl>
+      <div><dt>Estrofas</dt><dd><span class="prog">Em – C – G – D – Em – C – D</span>, un acorde por cada línea de la letra, de 4 tiempos cada uno. Al final se queda en D el doble de tiempo y se aguanta para crear tensión.</dd></div>
+      <div><dt>Estribillo</dt><dd><span class="prog">G – D – Em – C</span>. El "oh-oh-oh" usa la misma vuelta, pero con más fuerza.</dd></div>
+      <div><dt>Puente</dt><dd><span class="prog">C … D …</span>, cada acorde se toca una sola vez y se deja sonar. En el "uno… dos… tres…" van tres golpes secos en D, y en el "tres" entra todo junto en G.</dd></div>
+      <div><dt>Final</dt><dd>Vuelta del estribillo y cierre en G, dejándolo sonar hasta que se apague.</dd></div>
+    </dl>
+    <p class="tip">Si a tu voz le queda alto o bajo, el músico puede cambiar el tono sin tocar nada más de la canción.</p>
+  </section>
+
+  <footer>Una canción para festejar algo que logré, sin decir qué fue. Me costó, pero llegué.</footer>
+
+  <div class="player" role="region" aria-label="Reproductor">
+    <div class="player-in">
+      <button class="play" id="play" type="button" aria-label="Reproducir">
+        <svg id="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <svg id="ico-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+      </button>
+      <div class="player-mid">
+        <div class="now" id="now">Lo festejo yo · listo para sonar</div>
+        <div class="track"><div id="prog"></div></div>
+      </div>
+      <span class="time" id="time">0:00</span>
+      <button class="ghost" id="restart" type="button" aria-label="Volver al principio">↺</button>
+      <button class="ghost" id="voice" type="button" aria-pressed="true">Voz</button>
+      <button class="ghost" id="mel" type="button" aria-pressed="true">Melodía</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('chords-toggle');
+  var list = document.getElementById('lyrics');
+  function apply(on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? 'Ocultar acordes' : 'Mostrar acordes';
+    list.classList.toggle('no-chords', !on);
+  }
+  var on = true;
+  try { if (localStorage.getItem('chords') === 'off') on = false; } catch (e) {}
+  apply(on);
+  btn.addEventListener('click', function () {
+    on = !on; apply(on);
+    try { localStorage.setItem('chords', on ? 'on' : 'off'); } catch (e) {}
+  });
+})();
+</script>
+<script>
+(function () {
+  var BPM = 106, BEAT = 60 / BPM, BAR = BEAT * 4;
+  var E4 = 64, Fs4 = 66, G4 = 67, A4 = 69, B4 = 71, C5 = 72, D5 = 74, E5 = 76, Fs5 = 78, G5 = 79;
+  var CH = {
+    G: { v: [55, 59, 62], r: 43 }, D: { v: [54, 57, 62], r: 50 },
+    Em: { v: [55, 59, 64], r: 40 }, C: { v: [55, 60, 64], r: 48 }
+  };
+
+  // melodías: [nota, tiempos]; null = silencio
+  var HOOK = [
+    [[B4, 1], [D5, 1], [G5, 2]],
+    [[Fs5, .5], [E5, .5], [D5, .5], [E5, .5], [D5, 2]],
+    [[B4, 1], [E5, 1], [G5, 2]],
+    [[G5, .5], [Fs5, .5], [E5, .5], [D5, .5], [C5, .5], [D5, .5], [B4, 1]]
+  ];
+  var VERSE = [
+    [[B4, .5], [B4, .5], [B4, .5], [A4, .5], [G4, .5], [A4, .5], [B4, 1]],
+    [[C5, .5], [C5, .5], [B4, .5], [A4, .5], [G4, .5], [E4, .5], [G4, 1]],
+    [[B4, .5], [B4, .5], [D5, .5], [B4, .5], [A4, .5], [G4, .5], [A4, 1]],
+    [[A4, .5], [A4, .5], [Fs4, .5], [A4, .5], [B4, .5], [A4, .5], [Fs4, 1]],
+    [[G4, .5], [A4, .5], [B4, .5], [B4, .5], [A4, .5], [B4, .5], [E5, 1]],
+    [[E5, .5], [D5, .5], [C5, .5], [B4, .5], [C5, .5], [D5, .5], [E5, 1]],
+    [[D5, 4]],
+    []
+  ];
+  var CHORUS = [
+    [[D5, .5], [D5, .5], [G5, .5], [G5, .5], [Fs5, .5], [G5, .5], [D5, 1]],
+    [[D5, .5], [E5, .5], [Fs5, .5], [Fs5, .5], [E5, .5], [D5, .5], [A4, 1]],
+    [[E5, .5], [E5, .5], [G5, 1], [E5, .5], [E5, .5], [G5, 1]],
+    [[G5, .5], [Fs5, .5], [E5, .5], [D5, .5], [C5, .5], [D5, .5], [E5, 1]]
+  ].concat(HOOK);
+  var BRIDGE = [
+    [[E5, 1], [D5, 1], [C5, 1], [B4, 1]],
+    [[C5, 2], [null, 2]],
+    [[D5, 1], [C5, 1], [B4, 1], [A4, 1]],
+    [[A4, 2], [null, 2]],
+    []
+  ];
+
+  var bars = [];
+  function add(part, name, chords, mels, lines, styles) {
+    chords.forEach(function (c, i) {
+      bars.push({
+        part: part, name: name, ch: c, mel: mels[i] || [],
+        line: lines ? lines[i] : null,
+        st: Array.isArray(styles) ? styles[i] : styles,
+        crash: i === 0 && part && part.indexOf('estribillo') === 0
+      });
+    });
+  }
+  var CHORDS_CH = ['G', 'D', 'Em', 'C', 'G', 'D', 'Em', 'C'];
+  var LINES_CH = [0, 1, 2, 3, 4, 4, 5, 5];
+  var CHORDS_V = ['Em', 'C', 'G', 'D', 'Em', 'C', 'D', 'D'];
+  var LINES_V = [0, 1, 2, 3, 4, 5, 5, 5];
+  var ST_V = ['verse', 'verse', 'verse', 'verse', 'verse', 'verse', 'verse', 'build'];
+
+  add(null, 'Intro', ['G', 'D', 'Em', 'C'], HOOK, null, 'full');
+  add('estrofa1', 'Estrofa 1', CHORDS_V, VERSE, LINES_V, ST_V);
+  add('estribillo', 'Estribillo', CHORDS_CH, CHORUS, LINES_CH, 'full');
+  add('estrofa2', 'Estrofa 2', CHORDS_V, VERSE, LINES_V, ST_V);
+  add('estribillo2', 'Estribillo', CHORDS_CH, CHORUS, LINES_CH, 'full');
+  add('puente', 'Puente', ['C', 'C', 'D', 'D', 'D'], BRIDGE, [0, 0, 1, 1, 2], ['pad', 'pad', 'pad', 'pad', 'hits']);
+  add('final', 'Estribillo final', CHORDS_CH.concat(['G', 'D', 'G', 'G']),
+      CHORUS.concat([HOOK[0], HOOK[1], [[G5, 4]], []]),
+      LINES_CH.concat([6, 6, 6, 6]),
+      ['full', 'full', 'full', 'full', 'full', 'full', 'full', 'full', 'full', 'full', 'end', 'tail']);
+  bars[bars.length - 12].crash = true;
+
+  var TOTAL = bars.length * BAR + 1;
+
+  var ctx = null, noise = null, master = null, leadBus = null, verb = null;
+  var state = 'stopped', startTime = 0, nextBar = 0, timer = null, raf = null, melodyOn = true;
+
+  function freq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+  function env(g, t, peak, a, d) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(peak, t + a);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+  }
+  function osc(type, f, t, stop, dest) {
+    var o = ctx.createOscillator(); o.type = type; o.frequency.value = f;
+    o.connect(dest); o.start(t); o.stop(stop); return o;
+  }
+  function lp(f, dest) {
+    var x = ctx.createBiquadFilter(); x.type = 'lowpass'; x.frequency.value = f; x.connect(dest); return x;
+  }
+
+  // acordeón: tres lengüetas apenas desafinadas entre sí, como un acordeón de cumbia
+  function lead(t, m, d) {
+    var f = freq(m), g = ctx.createGain(); g.connect(leadBus);
+    var body = ctx.createBiquadFilter(); body.type = 'peaking'; body.frequency.value = 1300; body.gain.value = 5; body.Q.value = 1;
+    body.connect(g);
+    var filt = lp(3200, body);
+    var end = t + d + .15;
+    var os = [osc('sawtooth', f, t, end, filt), osc('sawtooth', f * 1.007, t, end, filt),
+              osc('sawtooth', f * .993, t, end, filt), osc('square', f / 2, t, end, filt)];
+    var lfo = ctx.createOscillator(), lg = ctx.createGain();
+    lfo.frequency.value = 5; lg.gain.value = f * .003;
+    lfo.connect(lg); os.forEach(function (o) { lg.connect(o.frequency); });
+    lfo.start(t); lfo.stop(end);
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(.034, t + .035);
+    g.gain.linearRampToValueAtTime(.028, t + Math.max(.04, d));
+    g.gain.linearRampToValueAtTime(0, t + d + .1);
+  }
+  // guitarra rasgueada: las notas entran apenas desfasadas
+  function chuck(t, notes, vol) {
+    var g = ctx.createGain(); g.connect(master); g.connect(verb);
+    env(g, t, .06 * vol, .004, .22);
+    var filt = ctx.createBiquadFilter(); filt.type = 'lowpass'; filt.connect(g);
+    filt.frequency.setValueAtTime(3200, t); filt.frequency.exponentialRampToValueAtTime(700, t + .2);
+    notes.concat([notes[0] + 12]).forEach(function (n, i) {
+      var s = t + i * .012;
+      osc('triangle', freq(n), s, s + .26, filt); osc('sawtooth', freq(n) * 1.002, s, s + .26, filt);
+    });
+  }
+  function pad(t, notes, d) {
+    var g = ctx.createGain(); g.connect(master); g.connect(verb);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + .4);
+    g.gain.setValueAtTime(.05, t + d); g.gain.linearRampToValueAtTime(0, t + d + .6);
+    var filt = lp(900, g);
+    notes.forEach(function (n) { osc('sawtooth', freq(n), t, t + d + .7, filt); osc('triangle', freq(n + 12), t, t + d + .7, filt); });
+  }
+  function bass(t, m, d, vol) {
+    vol = vol || 1;
+    var g = ctx.createGain(); g.connect(master);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.34 * vol, t + .01);
+    g.gain.linearRampToValueAtTime(.2 * vol, t + d); g.gain.linearRampToValueAtTime(0, t + d + .05);
+    var filt = lp(700, g);
+    osc('triangle', freq(m), t, t + d + .1, filt); osc('sine', freq(m), t, t + d + .1, filt);
+  }
+  function kick(t, vol) {
+    var g = ctx.createGain(); g.connect(master); env(g, t, .7 * (vol || 1), .002, .3);
+    var o = osc('sine', 130, t, t + .35, g);
+    o.frequency.setValueAtTime(130, t); o.frequency.exponentialRampToValueAtTime(45, t + .12);
+  }
+  function conga(t, f, v) {
+    var g = ctx.createGain(); g.connect(master); env(g, t, .45 * v, .003, .2);
+    var o = osc('sine', f, t, t + .25, g);
+    o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .8, t + .15);
+  }
+  function hiss(t, len, v, type, f) {
+    var s = ctx.createBufferSource(); s.buffer = noise;
+    var x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = 1.4;
+    var g = ctx.createGain(); s.connect(x); x.connect(g); g.connect(master);
+    env(g, t, v, .004, len);
+    s.start(t, Math.random()); s.stop(t + len + .05);
+  }
+  function guiro(t, len, v) { hiss(t, len, .09 * v, 'bandpass', 5200); }
+  function crash(t) { hiss(t, 1.6, .12, 'highpass', 5500); }
+
+  function playBar(b, T) {
+    var c = CH[b.ch], st = b.st, k;
+    if (st === 'full' || st === 'verse') {
+      var v = st === 'verse' ? .6 : 1;
+      bass(T, c.r, BEAT * .9, v); bass(T + 2 * BEAT, c.r + 7, BEAT * .9, v);
+      if (st === 'full') { kick(T); kick(T + 2 * BEAT); }
+      for (k = 0; k < 4; k++) {
+        chuck(T + (k + .5) * BEAT, c.v, v);
+        guiro(T + k * BEAT, .14, v);
+        guiro(T + (k + .5) * BEAT, .04, v);
+        guiro(T + (k + .75) * BEAT, .04, v);
+      }
+      conga(T + BEAT, 330, v); conga(T + 3 * BEAT, 330, v);
+      conga(T + 2.5 * BEAT, 220, .8 * v); conga(T + 3.5 * BEAT, 220, .8 * v);
+    } else if (st === 'build') {
+      bass(T, c.r, BAR * .9, .7);
+      for (k = 0; k < 16; k++) conga(T + k * BEAT / 4, 220 + k * 10, .15 + k * .05);
+    } else if (st === 'pad') {
+      pad(T, c.v, BAR); bass(T, c.r, BAR * .9, .5);
+    } else if (st === 'hits') {
+      for (k = 0; k < 3; k++) { chuck(T + k * BEAT, c.v, 2); bass(T + k * BEAT, c.r, .25); kick(T + k * BEAT); }
+    } else if (st === 'end') {
+      pad(T, c.v, BAR * 2); bass(T, c.r, BAR * 1.5); kick(T); crash(T);
+      chuck(T, c.v, 2);
+    }
+    if (b.crash) crash(T);
+    var t = T;
+    b.mel.forEach(function (m) { if (m[0]) lead(t, m[0], m[1] * BEAT * .92); t += m[1] * BEAT; });
+  }
+
+  var playBtn = document.getElementById('play');
+  var icoPlay = document.getElementById('ico-play'), icoPause = document.getElementById('ico-pause');
+  var nowEl = document.getElementById('now'), progEl = document.getElementById('prog'), timeEl = document.getElementById('time');
+  var melBtn = document.getElementById('mel');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function fmt(s) { s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  timeEl.textContent = '0:00 / ' + fmt(TOTAL);
+
+  function setIcon(playing) {
+    icoPlay.hidden = playing; icoPause.hidden = !playing;
+    playBtn.setAttribute('aria-label', playing ? 'Pausa' : 'Reproducir');
+  }
+
+  var curLine = null, curPart = null;
+  function highlight(i) {
+    var b = bars[i];
+    var partEl = b && b.part ? document.getElementById(b.part) : null;
+    var lineEl = partEl && b.line != null ? partEl.querySelectorAll('.lyrics p')[b.line] : null;
+    if (lineEl !== curLine) {
+      if (curLine) curLine.classList.remove('line-on');
+      if (lineEl) lineEl.classList.add('line-on');
+      curLine = lineEl;
+    }
+    if (partEl !== curPart) {
+      if (curPart) curPart.classList.remove('playing');
+      if (partEl) {
+        partEl.classList.add('playing');
+        var r = partEl.getBoundingClientRect();
+        if (r.top < 0 || r.bottom > window.innerHeight - 100) {
+          partEl.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+        }
+      }
+      curPart = partEl;
+    }
+    nowEl.textContent = b ? b.name + ' · ' + b.ch : 'Lo festejo yo · listo para sonar';
+  }
+
+  function tick() {
+    while (nextBar < bars.length && startTime + nextBar * BAR < ctx.currentTime + .3) {
+      playBar(bars[nextBar], startTime + nextBar * BAR); nextBar++;
+    }
+    if (ctx.currentTime - startTime > TOTAL) stop();
+  }
+  function ui() {
+    if (state === 'stopped') return;
+    var el = ctx.currentTime - startTime;
+    progEl.style.width = Math.min(100, el / TOTAL * 100) + '%';
+    timeEl.textContent = fmt(el) + ' / ' + fmt(TOTAL);
+    var idx = Math.min(bars.length - 1, Math.max(0, Math.floor(el / BAR)));
+    highlight(idx);
+    if (state === 'playing' && el >= 0) sayBar(idx);
+    raf = requestAnimationFrame(ui);
+  }
+
+  // voz de computadora que dice cada línea a tiempo
+  var synth = window.speechSynthesis || null, voiceOn = !!synth, esVoice = null, lastSaid = null;
+  function pickVoice() {
+    var vs = synth.getVoices().filter(function (v) { return /^es/i.test(v.lang); });
+    var pref = ['es-AR', 'es-419', 'es-US', 'es-MX', 'es-ES'];
+    esVoice = null;
+    for (var i = 0; i < pref.length && !esVoice; i++) {
+      esVoice = vs.filter(function (v) { return v.lang.replace('_', '-') === pref[i]; })[0] || null;
+    }
+    if (!esVoice) esVoice = vs[0] || null;
+  }
+  if (synth) { try { pickVoice(); synth.onvoiceschanged = pickVoice; } catch (e) { synth = null; voiceOn = false; } }
+  function sayBar(i) {
+    var b = bars[i];
+    if (!b || !b.part || b.line == null) return;
+    var key = b.part + ':' + b.line;
+    if (key === lastSaid) return;
+    lastSaid = key;
+    if (!synth || !voiceOn) return;
+    var span = 0;
+    while (bars[i + span] && bars[i + span].part === b.part && bars[i + span].line === b.line) span++;
+    var p = document.getElementById(b.part).querySelectorAll('.lyrics p')[b.line];
+    var u = new SpeechSynthesisUtterance(p.textContent.replace(/…/g, ',').trim());
+    var bridge = b.part === 'puente', chorus = b.part.indexOf('estribillo') === 0 || b.part === 'final';
+    u.rate = bridge ? .85 : span >= 2 ? 1.05 : 1.3;
+    u.pitch = bridge ? .8 : chorus ? 1.35 : 1.05;
+    u.lang = esVoice ? esVoice.lang : 'es-AR';
+    if (esVoice) u.voice = esVoice;
+    try { synth.cancel(); synth.speak(u); } catch (e) {}
+  }
+  function hush() { lastSaid = null; if (synth) try { synth.cancel(); } catch (e) {} }
+
+  function start() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { nowEl.textContent = 'Este navegador no puede reproducir sonido'; return; }
+      ctx = new AC();
+      noise = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      var d = noise.getChannelData(0);
+      for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    if (ctx.state === 'suspended') ctx.resume();
+    var comp = ctx.createDynamicsCompressor(); comp.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = .85; master.connect(comp);
+    // sala: un eco corto para que suene a banda en un lugar y no a juguete
+    var conv = ctx.createConvolver(), len = Math.floor(ctx.sampleRate * 1.6);
+    var ir = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (var ch = 0; ch < 2; ch++) {
+      var dd = ir.getChannelData(ch);
+      for (var j = 0; j < len; j++) dd[j] = (Math.random() * 2 - 1) * Math.pow(1 - j / len, 3);
+    }
+    conv.buffer = ir;
+    verb = ctx.createGain(); verb.gain.value = .3; verb.connect(conv); conv.connect(master);
+    leadBus = ctx.createGain(); leadBus.gain.value = melodyOn ? 1 : 0; leadBus.connect(master); leadBus.connect(verb);
+    startTime = ctx.currentTime + .1; nextBar = 0; state = 'playing';
+    timer = setInterval(tick, 50); tick();
+    setIcon(true); raf = requestAnimationFrame(ui);
+  }
+  function stop() {
+    if (timer) clearInterval(timer); timer = null;
+    if (raf) cancelAnimationFrame(raf);
+    if (master) {
+      var m = master;
+      if (ctx.state === 'suspended') ctx.resume();
+      m.gain.setValueAtTime(0, ctx.currentTime);
+      setTimeout(function () { m.disconnect(); }, 200);
+    }
+    hush(); state = 'stopped'; setIcon(false);
+    progEl.style.width = '0%'; timeEl.textContent = '0:00 / ' + fmt(TOTAL);
+    highlight(-1);
+  }
+
+  playBtn.addEventListener('click', function () {
+    if (synth && voiceOn && state === 'stopped') {
+      try { var w = new SpeechSynthesisUtterance(' '); w.volume = 0; synth.speak(w); } catch (e) {}
+    }
+    if (state === 'stopped') start();
+    else if (state === 'playing') { ctx.suspend(); state = 'paused'; setIcon(false); hush(); }
+    else { ctx.resume(); state = 'playing'; setIcon(true); raf = requestAnimationFrame(ui); }
+  });
+  document.getElementById('restart').addEventListener('click', function () {
+    var was = state; stop(); if (was !== 'stopped') start();
+  });
+  melBtn.addEventListener('click', function () {
+    melodyOn = !melodyOn;
+    melBtn.setAttribute('aria-pressed', melodyOn ? 'true' : 'false');
+    if (leadBus) leadBus.gain.setTargetAtTime(melodyOn ? 1 : 0, ctx.currentTime, .03);
+  });
+  var voiceBtn = document.getElementById('voice');
+  if (!synth) {
+    voiceBtn.disabled = true; voiceBtn.setAttribute('aria-pressed', 'false');
+    voiceBtn.title = 'Este navegador no tiene voz de computadora';
+  }
+  voiceBtn.addEventListener('click', function () {
+    voiceOn = !voiceOn;
+    voiceBtn.setAttribute('aria-pressed', voiceOn ? 'true' : 'false');
+    if (!voiceOn) hush();
+  });
+})();
+</script>
+
+</body></html>

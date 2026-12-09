@@ -1,0 +1,489 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/8S3FYXejowR7NphZxWu7JH (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Cuánto Cobro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: etiqueta de precio — formulario a la izquierda, ticket con el precio a la derecha; una columna en celular */
+:root{
+  --bg:#eef1ee; --surface:#ffffff; --ink:#18242b; --muted:#5b6a70; --line:#d3dad6;
+  --accent:#1f6f5c; --accent-ink:#ffffff; --tag:#f3d34a; --tag-ink:#1d1a08; --warn:#b4471f;
+  --ok-bg:#dcefe6; --ok:#1d6a4f; --wait-bg:#fbefc4; --wait:#7a5a00; --run-bg:#dde8f6; --run:#2a4f86; --lost-bg:#ececec; --lost:#666d70;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#111a1d; --surface:#18252a; --ink:#e6eeeb; --muted:#93a4a0; --line:#2b3b40;
+  --accent:#5cc4a6; --accent-ink:#0b1a16; --tag:#e9c93f; --tag-ink:#1d1a08; --warn:#f08a62;
+  --ok-bg:#183a2f; --ok:#7fd8b5; --wait-bg:#3a3214; --wait:#ecd27a; --run-bg:#1c2c44; --run:#9dbcf0; --lost-bg:#262c2f; --lost:#9aa3a6; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#111a1d; --surface:#18252a; --ink:#e6eeeb; --muted:#93a4a0; --line:#2b3b40;
+  --accent:#5cc4a6; --accent-ink:#0b1a16; --tag:#e9c93f; --tag-ink:#1d1a08; --warn:#f08a62;
+  --ok-bg:#183a2f; --ok:#7fd8b5; --wait-bg:#3a3214; --wait:#ecd27a; --run-bg:#1c2c44; --run:#9dbcf0; --lost-bg:#262c2f; --lost:#9aa3a6; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,46px);line-height:1;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:52ch}
+.modes{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+.modes button{font:600 14px var(--body);border:0;background:transparent;color:var(--muted);padding:8px 18px;border-radius:999px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.modes button:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+.form{display:flex;flex-direction:column;gap:18px}
+fieldset{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:16px 18px 18px;margin:0;min-width:0}
+legend{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:0 6px}
+.hint{color:var(--muted);font-size:13px;margin:-2px 0 12px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);min-width:0}
+input{font:500 16px var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;box-sizing:border-box;min-width:0}
+input[type=text]{font-family:var(--body)}
+.items{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 120px 36px;gap:8px;align-items:center}
+.item button{height:38px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:8px;cursor:pointer;font-size:18px;line-height:1}
+.add{font:600 14px var(--body);color:var(--accent);background:transparent;border:1px dashed var(--accent);border-radius:8px;padding:8px 12px;cursor:pointer}
+.ticket{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.price{background:var(--tag);color:var(--tag-ink);padding:20px 22px 18px;position:relative}
+.price::after{content:"";position:absolute;right:20px;top:20px;width:14px;height:14px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)}
+.price small{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.price .big{font:800 clamp(34px,7vw,48px)/1.05 var(--display);letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums;word-break:break-word}
+.price .per{font-size:14px;opacity:.8}
+.break{padding:16px 22px 20px;display:flex;flex-direction:column;gap:8px}
+.line{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.line span:last-child{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.line.total{border-top:1px dashed var(--line);padding-top:10px;margin-top:4px;font-weight:600}
+.line.gain span:last-child{color:var(--accent);font-weight:600}
+.note{margin:0;padding:12px 22px 18px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.note.warn{color:var(--warn)}
+.example{display:inline-block;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;background:var(--bg);border:1px solid var(--line);color:var(--muted);padding:3px 8px;border-radius:999px;margin-left:8px;vertical-align:middle}
+.item.task{grid-template-columns:minmax(0,1fr) 90px 36px}
+.copy{display:flex;flex-direction:column;gap:10px;padding:0 22px 20px}
+.copy button{font:600 14px var(--body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:11px 14px;cursor:pointer}
+.copy textarea{font:13px/1.5 var(--mono);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;width:100%;box-sizing:border-box}
+.copied{font-size:13px;color:var(--accent);min-height:1em}
+.savebox{display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:12px;margin-top:4px}
+.ghost{font:600 14px var(--body);background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:8px;padding:10px 14px;cursor:pointer}
+.ghost:disabled{opacity:.5;cursor:not-allowed}
+.primary{font:600 14px var(--body);background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 16px;cursor:pointer;align-self:flex-start}
+#cobros{display:flex;flex-direction:column;gap:20px}
+#cobros[hidden]{display:none}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.tile.lead{background:var(--tag);color:var(--tag-ink);border-color:transparent}
+.tile small{display:block;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.08em;opacity:.75}
+.tile b{display:block;font:800 clamp(20px,4vw,28px)/1.15 var(--display);font-variant-numeric:tabular-nums;margin-top:4px;word-break:break-word}
+.tile span{font-size:12px;opacity:.75}
+.cmsg{margin:0;color:var(--muted);font-size:14px}
+.cmsg:empty{display:none}
+.clist{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.clist:empty{display:none}
+.proj{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px 16px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.proj:first-child{border-top:0}
+@media (max-width:640px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj h3{margin:0;font:600 15px var(--body);overflow-wrap:anywhere}
+.proj .who{color:var(--muted);font-size:13px}
+.money{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:13px;display:flex;flex-direction:column;gap:2px}
+.bar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.chip{display:inline-block;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.06em;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.chip.wait{background:var(--wait-bg);color:var(--wait)} .chip.run{background:var(--run-bg);color:var(--run)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.lost{background:var(--lost-bg);color:var(--lost)}
+.acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end}
+@media (max-width:640px){.acts{justify-content:flex-start}}
+.acts button{font:600 13px var(--body);border-radius:8px;padding:7px 10px;cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.acts button.go{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+.acts button.del{color:var(--warn);border-color:transparent}
+.acts input{width:110px;padding:6px 8px;font-size:14px}
+.cadd{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px 18px;display:flex;flex-direction:column;gap:12px}
+.cadd h2{margin:0;font:600 12px var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+fieldset textarea{font:15px/1.45 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%;box-sizing:border-box;resize:vertical}
+.reset{font:500 13px var(--body);color:var(--muted);background:transparent;border:0;text-decoration:underline;cursor:pointer;padding:0}
+@media (prefers-reduced-motion:no-preference){.price .big{transition:color .2s}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Cuánto Cobro</h1>
+      <p class="sub">Cargá tus costos y tu tiempo, y te digo a cuánto vender para no perder plata y ganar lo que querés.</p>
+    </div>
+    <div class="modes" role="group" aria-label="Qué vendés">
+      <button id="m-prod" type="button" aria-pressed="true">Producto</button>
+      <button id="m-serv" type="button" aria-pressed="false">Servicio</button>
+      <button id="m-cob" type="button" aria-pressed="false">Cobros</button>
+    </div>
+  </header>
+
+  <section id="cobros" hidden>
+    <div class="tiles" id="c-tiles"></div>
+    <p class="cmsg" id="c-msg"></p>
+    <div class="clist" id="c-list"></div>
+    <form class="cadd" id="c-add">
+      <h2>Agregar un proyecto a mano</h2>
+      <div class="row">
+        <label>Proyecto<input id="ca-name" type="text" required></label>
+        <label>Cliente<input id="ca-client" type="text"></label>
+        <label>Total ($)<input id="ca-total" type="number" min="1" step="100" inputmode="decimal" required></label>
+        <label>Seña (%)<input id="ca-dep" type="number" min="0" max="100" step="5" inputmode="decimal" value="50"></label>
+      </div>
+      <button type="submit" class="primary">Agregar a Cobros</button>
+    </form>
+  </section>
+
+  <div class="grid" id="calc">
+    <form class="form" id="f" autocomplete="off">
+      <!-- PRODUCTO -->
+      <div id="prod" class="form">
+        <fieldset>
+          <legend>Qué vendés <span class="example" id="ex-prod">Ejemplo</span></legend>
+          <label>Nombre del producto<input id="p-name" type="text"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Materiales por unidad</legend>
+          <p class="hint">Lo que gastás en insumos para hacer una unidad.</p>
+          <div class="items" id="p-items"></div>
+          <button class="add" type="button" id="p-add">+ Agregar material</button>
+        </fieldset>
+        <fieldset>
+          <legend>Tu tiempo</legend>
+          <div class="row">
+            <label>Minutos por unidad<input id="p-min" type="number" min="0" step="1" inputmode="decimal"></label>
+            <label>Valor de tu hora ($)<input id="p-hour" type="number" min="0" step="100" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Gastos fijos y ganancia</legend>
+          <div class="row">
+            <label>Gastos fijos al mes ($)<input id="p-fixed" type="number" min="0" step="100" inputmode="decimal"></label>
+            <label>Unidades que vendés al mes<input id="p-units" type="number" min="1" step="1" inputmode="decimal"></label>
+            <label>Ganancia que querés (%)<input id="p-margin" type="number" min="0" step="1" inputmode="decimal"></label>
+            <label>Comisiones e impuestos (%)<input id="p-fee" type="number" min="0" max="90" step="0.5" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+      </div>
+
+      <!-- SERVICIO -->
+      <div id="serv" class="form" hidden>
+        <fieldset>
+          <legend>Qué ofrecés <span class="example" id="ex-serv">Ejemplo</span></legend>
+          <label>Nombre del trabajo<input id="s-name" type="text"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Tareas del proyecto</legend>
+          <p class="hint">Dividí el trabajo en etapas y estimá las horas de cada una. Contá también reuniones y correcciones.</p>
+          <div class="items" id="s-tasks"></div>
+          <button class="add" type="button" id="s-add">+ Agregar tarea</button>
+        </fieldset>
+        <fieldset>
+          <legend>Gastos del proyecto</legend>
+          <div class="row">
+            <label>Gastos del trabajo ($)<input id="s-direct" type="number" min="0" step="100" inputmode="decimal"></label>
+          </div>
+          <p class="hint" style="margin:10px 0 0">Viáticos, materiales o licencias que usás solo para este cliente.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Tu mes</legend>
+          <div class="row">
+            <label>Cuánto querés cobrarte al mes ($)<input id="s-salary" type="number" min="0" step="1000" inputmode="decimal"></label>
+            <label>Gastos fijos al mes ($)<input id="s-fixed" type="number" min="0" step="100" inputmode="decimal"></label>
+            <label>Horas facturables al mes<input id="s-billable" type="number" min="1" step="1" inputmode="decimal"></label>
+          </div>
+          <p class="hint" style="margin:10px 0 0">Horas facturables: las que le cobrás a clientes, sin contar mails, presupuestos ni trámites.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Ganancia</legend>
+          <div class="row">
+            <label>Ganancia que querés (%)<input id="s-margin" type="number" min="0" step="1" inputmode="decimal"></label>
+            <label>Comisiones e impuestos (%)<input id="s-fee" type="number" min="0" max="90" step="0.5" inputmode="decimal"></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Protegé tu plata</legend>
+          <div class="row">
+            <label>Colchón por imprevistos (%)<input id="s-buffer" type="number" min="0" max="100" step="5" inputmode="decimal"></label>
+            <label>Seña para arrancar (%)<input id="s-deposit" type="number" min="0" max="100" step="5" inputmode="decimal"></label>
+          </div>
+          <p class="hint" style="margin:10px 0 0">El colchón suma horas extra a cada tarea, porque casi todo lleva más de lo que estimás. La seña es lo que cobrás antes de empezar; el resto, a la entrega.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Tus datos en el presupuesto</legend>
+          <div class="row">
+            <label>Tu nombre o marca<input id="s-me" type="text" placeholder="Ej.: Estudio Norte"></label>
+            <label>Contacto<input id="s-contact" type="text" placeholder="Mail, WhatsApp o web"></label>
+            <label>Validez (días)<input id="s-valid" type="number" min="1" step="1" inputmode="decimal"></label>
+          </div>
+          <label style="margin-top:12px">Condiciones<textarea id="s-terms" rows="3"></textarea></label>
+          <p class="hint" style="margin:10px 0 0">Quedan guardados en este navegador y aparecen en cada presupuesto que copiás.</p>
+        </fieldset>
+      </div>
+      <div><button class="reset" type="button" id="reset">Volver a los datos de ejemplo</button></div>
+    </form>
+
+    <aside class="ticket" aria-live="polite">
+      <div class="price">
+        <small>Precio sugerido</small>
+        <div class="big" id="o-price">$0</div>
+        <div class="per" id="o-per">por unidad</div>
+      </div>
+      <div class="break" id="o-break"></div>
+      <p class="note" id="o-note"></p>
+      <div class="copy" id="o-copy-box" hidden>
+        <button type="button" id="o-copy">Copiar presupuesto para el cliente</button>
+        <textarea id="o-quote" readonly rows="8" aria-label="Texto del presupuesto"></textarea>
+        <span id="o-copied" class="copied" aria-live="polite"></span>
+        <div class="savebox">
+          <label>Cliente<input id="o-client" type="text" placeholder="Nombre del cliente"></label>
+          <button type="button" id="o-save" class="ghost">Guardar en Cobros</button>
+          <span id="o-saved" class="copied" aria-live="polite"></span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+const DEFAULTS = {
+  mode: "prod",
+  prod: { name:"Vela de soja 200 g", items:[["Cera de soja",1800],["Frasco de vidrio",1200],["Esencia y mecha",900],["Etiqueta y caja",600]],
+          min:20, hour:6000, fixed:45000, units:60, margin:35, fee:8 },
+  serv: { name:"Diseño de logo", tasks:[["Reunión inicial y brief",1.5],["Investigación y bocetos",4],["Dos propuestas digitales",4],["Correcciones (2 rondas)",2],["Archivos finales y manual",1.5]],
+          direct:5000, salary:900000, fixed:80000, billable:100, margin:20, fee:10, buffer:15, deposit:50,
+          me:"", contact:"", valid:15, terms:"Incluye 2 rondas de correcciones. Los cambios extra se cotizan aparte. Los archivos finales se entregan con el saldo cancelado." }
+};
+const KEY = "cuanto-cobro-v2";
+let state;
+try { state = JSON.parse(localStorage.getItem(KEY)) || null; } catch(e) { state = null; }
+if (!state || !state.prod || !state.serv) state = structuredClone(DEFAULTS);
+// Datos guardados en versiones anteriores: completar los campos nuevos con los valores sugeridos
+Object.keys(DEFAULTS.serv).forEach(k => { if (state.serv[k] === undefined) state.serv[k] = DEFAULTS.serv[k]; });
+
+const $ = id => document.getElementById(id);
+const num = v => { const n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; };
+const money = n => "$" + Math.round(n).toLocaleString("es-AR");
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} };
+const isExample = m => JSON.stringify(state[m]) === JSON.stringify(DEFAULTS[m]);
+
+const PF = ["min","hour","fixed","units","margin","fee"], SF = ["direct","salary","fixed","billable","margin","fee","buffer","deposit","valid"], ST = ["me","contact","terms"];
+
+function fill(){
+  $("p-name").value = state.prod.name; PF.forEach(k => $("p-"+k).value = state.prod[k]);
+  $("s-name").value = state.serv.name; SF.forEach(k => $("s-"+k).value = state.serv[k]); ST.forEach(k => $("s-"+k).value = state.serv[k]);
+  renderItems(); renderTasks(); setMode(state.mode);
+}
+// Lista editable de [nombre, número]: materiales con su costo o tareas con sus horas
+function renderList(box, list, prefix, what, numLabel, step, cls, rerender){
+  box.innerHTML = "";
+  list.forEach((it, i) => {
+    const row = document.createElement("div"); row.className = "item " + cls;
+    row.innerHTML = `<input type="text" id="${prefix}-n${i}" aria-label="${what} ${i+1}"><input type="number" id="${prefix}-c${i}" min="0" step="${step}" inputmode="decimal" aria-label="${numLabel} ${i+1}"><button type="button" aria-label="Quitar ${what.toLowerCase()} ${i+1}">×</button>`;
+    row.children[0].value = it[0]; row.children[1].value = it[1];
+    row.children[0].addEventListener("input", e => { it[0] = e.target.value; update(); });
+    row.children[1].addEventListener("input", e => { it[1] = num(e.target.value); update(); });
+    row.children[2].addEventListener("click", () => { list.splice(i,1); rerender(); update(); });
+    box.appendChild(row);
+  });
+}
+const renderItems = () => renderList($("p-items"), state.prod.items, "pi", "Material", "Costo de material", 10, "", renderItems);
+const renderTasks = () => renderList($("s-tasks"), state.serv.tasks, "st", "Tarea", "Horas de tarea", 0.5, "task", renderTasks);
+function setMode(m){
+  state.mode = m;
+  $("prod").hidden = m !== "prod"; $("serv").hidden = m !== "serv";
+  $("calc").hidden = m === "cob"; $("cobros").hidden = m !== "cob";
+  ["prod","serv","cob"].forEach(k => $("m-" + k).setAttribute("aria-pressed", m === k));
+  if (m === "cob") { renderCobros(); save(); } else update();
+}
+
+// Precio = costo total × (1 + ganancia) ÷ (1 − comisiones), así la comisión sale del precio final y no de tu ganancia
+function priceFrom(cost, margin, fee){
+  const f = Math.min(fee, 90) / 100;
+  const net = cost * (1 + margin / 100);
+  return { net, price: net / (1 - f), fees: net / (1 - f) - net, gain: net - cost };
+}
+
+function update(){
+  const m = state.mode; let rows = [], note = "", warn = false, r, per;
+  if (m === "prod"){
+    const p = state.prod;
+    const mat = p.items.reduce((a, it) => a + num(it[1]), 0);
+    const labor = num(p.min) / 60 * num(p.hour);
+    const fixed = num(p.fixed) / Math.max(num(p.units), 1);
+    const cost = mat + labor + fixed;
+    r = priceFrom(cost, num(p.margin), num(p.fee));
+    per = "por unidad" + (p.name ? " · " + p.name : "");
+    rows = [["Materiales", mat], ["Tu tiempo (" + num(p.min) + " min)", labor], ["Parte de gastos fijos", fixed], ["Costo total", cost, "total"], ["Ganancia", r.gain, "gain"], ["Comisiones e impuestos", r.fees]];
+    const monthly = r.gain * num(p.units);
+    note = `Vendiendo ${num(p.units)} por mes, además de pagarte tu hora te quedan ${money(monthly)} de ganancia.`;
+    if (!num(p.hour)) { note = "Pusiste tu hora en $0: el precio no te paga el tiempo que le dedicás."; warn = true; }
+    $("ex-prod").hidden = !isExample("prod");
+  } else {
+    const s = state.serv;
+    const hours = s.tasks.reduce((a, t) => a + num(t[1]), 0);
+    const hourCost = (num(s.salary) + num(s.fixed)) / Math.max(num(s.billable), 1);
+    const b = Math.min(num(s.buffer), 100) / 100, dep = Math.min(num(s.deposit), 100) / 100;
+    const time = hourCost * hours, cushion = time * b;
+    const cost = time + cushion + num(s.direct);
+    r = priceFrom(cost, num(s.margin), num(s.fee));
+    per = "por proyecto" + (s.name ? " · " + s.name : "");
+    rows = [["Tu tiempo (" + hours + " h × " + money(hourCost) + ")", time], ["Imprevistos (+" + Math.round(b * 100) + "%)", cushion], ["Gastos del trabajo", num(s.direct)], ["Costo total", cost, "total"], ["Ganancia", r.gain, "gain"], ["Comisiones e impuestos", r.fees]];
+    if (dep) rows.push(["Seña para arrancar (" + Math.round(dep * 100) + "%)", r.price * dep, "total"], ["Saldo a la entrega", r.price * (1 - dep)]);
+    const hourly = hours ? r.price / hours : 0;
+    note = `Tu valor hora mínimo para cubrir sueldo y gastos es ${money(hourCost)}. Con ganancia e impuestos, este proyecto sale ${money(hourly)} la hora.`;
+    if (num(s.billable) > 160) { note = "Más de 160 horas facturables al mes es mucho: casi nadie factura todo el tiempo que trabaja. Probá con menos."; warn = true; }
+    // Reparte el precio final en proporción a lo que cuesta cada parte; el colchón va dentro de cada tarea
+    const k = cost ? r.price / cost : 0;
+    const lines = s.tasks.filter(t => t[0] || num(t[1])).map(t => `• ${t[0] || "Tarea"}: ${money(k * hourCost * num(t[1]) * (1 + b))}`);
+    if (num(s.direct)) lines.push(`• Gastos del proyecto: ${money(k * num(s.direct))}`);
+    const pay = dep ? `\n\nForma de pago:\n• Seña para comenzar (${Math.round(dep * 100)}%): ${money(r.price * dep)}` + (dep < 1 ? `\n• Saldo a la entrega: ${money(r.price * (1 - dep))}` : "") : "";
+    const d = new Date(), until = new Date(d.getTime() + num(s.valid) * 864e5);
+    const fmt = x => x.toLocaleDateString("es-AR", { day: "2-digit", month: "2-digit", year: "numeric" });
+    const client = $("o-client").value.trim();
+    const head = [`PRESUPUESTO · ${s.name || "Proyecto"}`, client && `Para: ${client}`, s.me && `De: ${s.me}${s.contact ? " · " + s.contact : ""}`,
+      `Fecha: ${fmt(d)}` + (num(s.valid) ? ` · Válido hasta el ${fmt(until)}` : "")].filter(Boolean).join("\n");
+    const terms = s.terms.trim() ? `\n\nCondiciones:\n${s.terms.trim()}` : "";
+    const sign = s.me ? `\n\nQuedo a disposición por cualquier consulta.\n${s.me}${s.contact ? "\n" + s.contact : ""}` : "";
+    $("o-quote").value = `${head}\n\nDetalle:\n${lines.join("\n")}\n\nTotal: ${money(r.price)}${pay}${terms}${sign}`;
+    lastQuote = { name: s.name || "Proyecto", total: Math.round(r.price), deposit: Math.round(r.price * dep) };
+    $("ex-serv").hidden = !isExample("serv");
+  }
+  $("o-copy-box").hidden = m !== "serv"; $("o-copied").textContent = "";
+  $("o-price").textContent = money(r.price);
+  $("o-per").textContent = per;
+  $("o-break").innerHTML = rows.map(([k, v, c]) => `<div class="line ${c || ""}"><span>${k}</span><span>${money(v)}</span></div>`).join("");
+  $("o-note").textContent = note; $("o-note").className = "note" + (warn ? " warn" : "");
+  save();
+}
+
+$("m-prod").onclick = () => setMode("prod");
+$("m-serv").onclick = () => setMode("serv");
+$("m-cob").onclick = () => setMode("cob");
+$("p-add").onclick = () => { state.prod.items.push(["", 0]); renderItems(); update(); $("pi-n" + (state.prod.items.length - 1)).focus(); };
+$("s-add").onclick = () => { state.serv.tasks.push(["", 0]); renderTasks(); update(); $("st-n" + (state.serv.tasks.length - 1)).focus(); };
+$("o-copy").onclick = () => {
+  const t = $("o-quote");
+  navigator.clipboard.writeText(t.value).then(() => { $("o-copied").textContent = "Copiado. Pegalo en tu mail o WhatsApp."; })
+    .catch(() => { t.focus(); t.select(); $("o-copied").textContent = "Seleccioné el texto: copialo con Ctrl+C o mantené apretado."; });
+};
+$("p-name").oninput =e => { state.prod.name = e.target.value; update(); };
+$("s-name").oninput = e => { state.serv.name = e.target.value; update(); };
+PF.forEach(k => $("p-"+k).addEventListener("input", e => { state.prod[k] = num(e.target.value); update(); }));
+SF.forEach(k => $("s-"+k).addEventListener("input", e => { state.serv[k] = num(e.target.value); update(); }));
+ST.forEach(k => $("s-"+k).addEventListener("input", e => { state.serv[k] = e.target.value; update(); }));
+$("o-client").addEventListener("input", update);
+$("reset").onclick = () => { state = structuredClone(DEFAULTS); fill(); };
+$("f").addEventListener("submit", e => e.preventDefault());
+
+/* ---------- Cobros: proyectos guardados en la base privada de cada persona ---------- */
+// Cada proyecto es un documento en data/users/<id>: {kind, name, client, total, deposit, accepted, lost, payments:[{amount, date}], created}
+let lastQuote = null, col = null, projects = [], dbState = "loading", confirmDel = null;
+const today = () => new Date().toISOString().slice(0, 10);
+const thisMonth = () => today().slice(0, 7);
+const paidOf = p => (p.payments || []).reduce((a, x) => a + num(x.amount), 0);
+const statusOf = p => p.lost ? ["lost", "No salió"] : paidOf(p) >= num(p.total) ? ["ok", "Cobrado"] : p.accepted ? ["run", "En curso"] : ["wait", "Esperando respuesta"];
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+function renderCobros(){
+  const live = projects.filter(p => !p.lost), month = thisMonth();
+  const cobradoMes = projects.reduce((a, p) => a + (p.payments || []).filter(x => (x.date || "").startsWith(month)).reduce((b, x) => b + num(x.amount), 0), 0);
+  const running = live.filter(p => p.accepted && paidOf(p) < num(p.total));
+  const waiting = live.filter(p => !p.accepted);
+  const porCobrar = running.reduce((a, p) => a + num(p.total) - paidOf(p), 0);
+  const presMes = projects.filter(p => (p.created || "").startsWith(month)).reduce((a, p) => a + num(p.total), 0);
+  const monthName = new Date().toLocaleDateString("es-AR", { month: "long" });
+  $("c-tiles").innerHTML = [
+    ["lead", "Cobrado en " + monthName, money(cobradoMes), "lo que ya entró"],
+    ["", "Por cobrar", money(porCobrar), running.length + (running.length === 1 ? " proyecto en curso" : " proyectos en curso")],
+    ["", "Esperando respuesta", money(waiting.reduce((a, p) => a + num(p.total), 0)), waiting.length + (waiting.length === 1 ? " presupuesto" : " presupuestos")],
+    ["", "Presupuestado en " + monthName, money(presMes), "todo lo que cotizaste"]
+  ].map(([c, k, v, s]) => `<div class="tile ${c}"><small>${k}</small><b>${v}</b><span>${s}</span></div>`).join("");
+
+  const msg = dbState === "off" ? "Para guardar tus cobros abrí esta página desde tu cuenta de Claude. Desde acá podés ver cómo funciona, pero no se guarda nada."
+    : dbState === "loading" ? "Cargando tus proyectos…"
+    : projects.length ? "" : "Todavía no guardaste proyectos. Armá un presupuesto en la pestaña Servicio y tocá \"Guardar en Cobros\", o agregalo a mano acá abajo.";
+  $("c-msg").textContent = msg;
+
+  const order = { wait: 1, run: 0, ok: 2, lost: 3 };
+  const list = [...projects].sort((a, b) => order[statusOf(a)[0]] - order[statusOf(b)[0]] || (b.created || "").localeCompare(a.created || ""));
+  $("c-list").innerHTML = list.map(p => {
+    const [st, label] = statusOf(p), paid = paidOf(p), total = num(p.total), pend = Math.max(total - paid, 0);
+    let acts = "";
+    if (st === "wait") acts = `<button class="go" data-a="accept" data-id="${p.id}">${num(p.deposit) ? "Aceptó y cobré la seña (" + money(p.deposit) + ")" : "Lo aceptó"}</button><button data-a="lose" data-id="${p.id}">No salió</button>`;
+    if (st === "run") acts = `<input type="number" min="1" step="100" inputmode="decimal" id="pay-${p.id}" value="${Math.round(pend)}" aria-label="Monto cobrado"><button class="go" data-a="pay" data-id="${p.id}">Registrar cobro</button>`;
+    if (st === "lost") acts = `<button data-a="revive" data-id="${p.id}">Reactivar</button>`;
+    acts += `<button class="del" data-a="del" data-id="${p.id}">${confirmDel === p.id ? "¿Borrar? Tocá de nuevo" : "Borrar"}</button>`;
+    return `<div class="proj"><div><h3>${esc(p.name)}<span class="chip ${st}">${label}</span></h3><div class="who">${esc(p.client || "Sin cliente")} · ${esc((p.created || "").split("-").reverse().join("/"))}</div></div>
+      <div class="money"><span>Total ${money(total)}</span><span>Cobrado ${money(paid)}${pend && st !== "lost" ? " · faltan " + money(pend) : ""}</span><div class="bar"><i style="width:${total ? Math.min(paid / total * 100, 100) : 0}%"></i></div></div>
+      <div class="acts">${acts}</div></div>`;
+  }).join("");
+  $("c-add").querySelector("button").disabled = dbState !== "on";
+}
+
+async function write(id, patch){
+  try { await col.doc(id).update(patch); }
+  catch (e) { $("c-msg").textContent = "No se pudo guardar el cambio. Revisá tu conexión y probá de nuevo."; }
+}
+$("c-list").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b || !col) return;
+  const p = projects.find(x => x.id === b.dataset.id); if (!p) return;
+  const a = b.dataset.a, pays = [...(p.payments || [])];
+  if (a !== "del") confirmDel = null;
+  if (a === "accept") write(p.id, { accepted: true, payments: num(p.deposit) ? [...pays, { amount: num(p.deposit), date: today() }] : pays });
+  if (a === "lose") write(p.id, { lost: true });
+  if (a === "revive") write(p.id, { lost: false });
+  if (a === "pay") { const v = num($("pay-" + p.id).value); if (v) write(p.id, { payments: [...pays, { amount: v, date: today() }] }); }
+  if (a === "del") {
+    if (confirmDel === p.id) { confirmDel = null; col.doc(p.id).delete().catch(() => { $("c-msg").textContent = "No se pudo borrar. Probá de nuevo."; }); }
+    else { confirmDel = p.id; renderCobros(); }
+  }
+});
+
+async function addProject(name, client, total, deposit){
+  if (!col) return false;
+  try { await col.add({ kind: "proyecto", name, client, total, deposit, accepted: false, lost: false, payments: [], created: today() }); return true; }
+  catch (e) { return e && e.code === "quota_exceeded" ? "full" : false; }
+}
+$("o-save").onclick = async () => {
+  if (!lastQuote) return;
+  const r = await addProject(lastQuote.name, $("o-client").value.trim(), lastQuote.total, lastQuote.deposit);
+  $("o-saved").textContent = r === true ? "Guardado. Lo ves en la pestaña Cobros." : r === "full" ? "Llegaste al límite de proyectos guardados. Borrá algunos viejos en Cobros." : "No se pudo guardar. Probá de nuevo.";
+  if (r === true) { $("o-client").value = ""; update(); }
+};
+$("c-add").addEventListener("submit", async e => {
+  e.preventDefault();
+  const total = Math.round(num($("ca-total").value)), dep = Math.min(num($("ca-dep").value), 100) / 100;
+  if (!$("ca-name").value.trim() || !total) return;
+  const r = await addProject($("ca-name").value.trim(), $("ca-client").value.trim(), total, Math.round(total * dep));
+  if (r === true) { $("ca-name").value = ""; $("ca-client").value = ""; $("ca-total").value = ""; }
+  else $("c-msg").textContent = r === "full" ? "Llegaste al límite de proyectos guardados. Borrá algunos viejos." : "No se pudo agregar. Probá de nuevo.";
+});
+
+function dbOff(){
+  dbState = "off"; col = null;
+  $("o-save").disabled = true; $("o-saved").textContent = "Para guardar, abrí la página desde tu cuenta de Claude.";
+  if (state.mode === "cob") renderCobros();
+}
+(async () => {
+  try {
+    if (!window.claude?.use) return dbOff();
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    const id = user ? await user.id() : null;
+    if (!db || !id) return dbOff();
+    col = db.collection("data/users/" + id); dbState = "on";
+    col.onSnapshot(s => {
+      projects = s.docs.filter(d => d.data()?.kind === "proyecto").map(d => ({ id: d.id, ...d.data() }));
+      if (state.mode === "cob") renderCobros();
+    }, () => dbOff());
+    if (state.mode === "cob") renderCobros();
+  } catch (e) { dbOff(); }
+})();
+
+fill();
+</script>
+
+</body></html>

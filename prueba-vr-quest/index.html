@@ -1,0 +1,363 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/VzRjHVpXVwWH5mribirTSC (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Prueba de VR en Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Comprueba si Pericia 3D puede entrar en realidad virtual desde el navegador del Meta Quest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Una sola columna de banco de pruebas: veredicto arriba, botones grandes (se apuntan con el rayo del Quest), detalle técnico abajo.
+   Paleta de Pericia 3D: señalética de seguridad sobre gris acero. */
+:root {
+  --bg: #e7eaed;
+  --panel: #f7f8f9;
+  --ink: #141d26;
+  --muted: #56616c;
+  --line: #c9d0d7;
+  --signal: #f2b705;
+  --on-signal: #141d26;
+  --ok: #16794a; --ok-bg: #dcf0e4;
+  --bad: #bd3326; --bad-bg: #f8e0dc;
+  --wait: #5b6671; --wait-bg: #e3e7eb;
+  --f-display: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e141a; --panel: #17202a; --ink: #e6ebef; --muted: #9aa7b3; --line: #2a3744;
+    --signal: #f5c02b; --ok: #46c588; --ok-bg: #11301f; --bad: #f0695c; --bad-bg: #3a1713; --wait: #9aa7b3; --wait-bg: #1f2a35;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e141a; --panel: #17202a; --ink: #e6ebef; --muted: #9aa7b3; --line: #2a3744;
+  --signal: #f5c02b; --ok: #46c588; --ok-bg: #11301f; --bad: #f0695c; --bad-bg: #3a1713; --wait: #9aa7b3; --wait-bg: #1f2a35;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 40px;
+}
+main { max-width: 720px; margin: 0 auto; display: grid; gap: 20px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--f-display); font-stretch: 125%; font-weight: 800; font-size: 18px; }
+.mark { width: 24px; height: 24px; border-radius: 5px; background: repeating-linear-gradient(-45deg, var(--signal) 0 6px, #141d26 6px 12px); }
+h1 { font-family: var(--f-display); font-stretch: 112%; font-weight: 760; font-size: clamp(26px, 5vw, 34px); line-height: 1.1; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 62ch; }
+.verdict { border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; border: 1px solid var(--line); background: var(--wait-bg); }
+.verdict b { font-family: var(--f-display); font-stretch: 112%; font-size: 20px; font-weight: 750; }
+.verdict[data-state="ok"] { background: var(--ok-bg); border-color: var(--ok); }
+.verdict[data-state="ok"] b { color: var(--ok); }
+.verdict[data-state="bad"] { background: var(--bad-bg); border-color: var(--bad); }
+.verdict[data-state="bad"] b { color: var(--bad); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 10px; padding: 14px 20px; font-weight: 600; font-size: 17px; min-height: 56px; }
+.btn.primary { background: var(--signal); color: var(--on-signal); border-color: transparent; font-family: var(--f-display); font-stretch: 112%; font-weight: 760; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.btn:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+.checks { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.checks li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 11px 14px; border-bottom: 1px solid var(--line); align-items: start; }
+.checks li:last-child { border-bottom: 0; }
+.pill { font-family: var(--f-mono); font-size: 12px; font-weight: 600; text-align: center; padding: 2px 0; border-radius: 999px; background: var(--wait-bg); color: var(--wait); }
+.pill[data-state="ok"] { background: var(--ok-bg); color: var(--ok); }
+.pill[data-state="bad"] { background: var(--bad-bg); color: var(--bad); }
+.checks small { display: block; color: var(--muted); font-size: 13.5px; overflow-wrap: anywhere; }
+h2 { font-family: var(--f-display); font-stretch: 108%; font-size: 17px; margin: 0; }
+pre { margin: 0; font-family: var(--f-mono); font-size: 12.5px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.note { color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main>
+  <div class="brand"><span class="mark" aria-hidden="true"></span>Pericia 3D</div>
+  <div style="display:grid;gap:8px">
+    <h1>¿Pericia 3D puede entrar en VR desde acá?</h1>
+    <p class="lede">Abrí esta página con el navegador del Quest 3 y tocá «Entrar en VR». Adentro vas a ver un tablero con tres botones: apuntalos con el rayo del control y apretá el gatillo. Para salir, tocá «Salir» en el panel o apretá el botón Meta.</p>
+  </div>
+
+  <div class="verdict" id="verdict" data-state="wait" aria-live="polite">
+    <b id="verdict-title">Revisando el navegador…</b>
+    <span id="verdict-text">Tarda un segundo.</span>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="btn-vr" type="button" disabled>Entrar en VR</button>
+    <button class="btn" id="btn-ar" type="button" disabled>Probar realidad mixta</button>
+  </div>
+
+  <ul class="checks" id="checks"></ul>
+
+  <div style="display:grid;gap:8px">
+    <div class="row">
+      <h2>Informe para pasarle a Claude</h2>
+      <button class="btn" id="btn-copy" type="button" style="min-height:44px;padding:8px 14px;font-size:15px">Copiar informe</button>
+    </div>
+    <pre id="report">Todavía no hay datos.</pre>
+    <p class="note" id="copy-note">Copialo y pegalo en el chat después de probar.</p>
+  </div>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+const $ = (s) => document.querySelector(s);
+const R = {
+  pagina: location.href.split('#')[0].slice(0, 60),
+  navegador: navigator.userAgent,
+  esQuest: /OculusBrowser|Quest/i.test(navigator.userAgent),
+  contextoSeguro: window.isSecureContext,
+  enMarco: window.top !== window.self,
+  webxr: 'xr' in navigator,
+  permisoXR: null,
+  vr: null,
+  ar: null,
+  intentoVR: null,
+  intentoAR: null,
+};
+
+function permissionAllows(feature) {
+  const p = document.permissionsPolicy || document.featurePolicy;
+  try { return p ? p.allowsFeature(feature) : null; } catch { return null; }
+}
+
+const CHECKS = [
+  ['quest', 'Navegador del Quest', () => [R.esQuest ? 'ok' : 'wait', R.esQuest ? 'Detectado.' : 'No parece el navegador del Quest. La prueba que vale es desde el visor.']],
+  ['webxr', 'WebXR en el navegador', () => [R.webxr ? 'ok' : 'bad', R.webxr ? 'navigator.xr está disponible.' : 'Este navegador no tiene WebXR.']],
+  ['permiso', 'Permiso de la página para usar VR', () => R.permisoXR == null ? ['wait', 'El navegador no informa el permiso; lo dice el intento de entrar.'] : [R.permisoXR ? 'ok' : 'bad', R.permisoXR ? 'El marco de claude.ai deja usar xr-spatial-tracking.' : 'El marco de claude.ai no deja usar xr-spatial-tracking.']],
+  ['vr', 'Modo VR inmersivo', () => R.vr == null ? ['wait', 'Sin dato.'] : [R.vr ? 'ok' : 'bad', R.vr ? 'El navegador ofrece immersive-vr.' : 'El navegador no ofrece immersive-vr en esta página.']],
+  ['ar', 'Realidad mixta (passthrough)', () => R.ar == null ? ['wait', 'Sin dato.'] : [R.ar ? 'ok' : 'bad', R.ar ? 'El navegador ofrece immersive-ar.' : 'No disponible en esta página.']],
+  ['intento', 'Intento de entrar', () => {
+    const t = R.intentoVR || R.intentoAR;
+    if (!t) return ['wait', 'Todavía no se intentó.'];
+    if (t.error) return ['bad', `${t.error}`];
+    const parts = [`Entró (${t.modo}).`, `Gatillo: ${t.gatillo ? 'sí' : 'no'}.`, `Controles vistos: ${t.controles}.`, `Manos: ${t.manos ? 'sí' : 'no'}.`];
+    if (t.fps) parts.push(`Cuadros por segundo medidos: ${t.fps}.`);
+    return [t.gatillo ? 'ok' : 'wait', parts.join(' ')];
+  }],
+];
+
+function render() {
+  $('#checks').replaceChildren(...CHECKS.map(([id, name, fn]) => {
+    const [state, text] = fn();
+    const li = document.createElement('li');
+    const pill = document.createElement('span');
+    pill.className = 'pill';
+    pill.dataset.state = state;
+    pill.textContent = state === 'ok' ? 'SÍ' : state === 'bad' ? 'NO' : '…';
+    const body = document.createElement('div');
+    const strong = document.createElement('strong');
+    strong.textContent = name;
+    const small = document.createElement('small');
+    small.textContent = text;
+    body.append(strong, small);
+    li.append(pill, body);
+    return li;
+  }));
+  const v = $('#verdict');
+  const entered = (R.intentoVR && !R.intentoVR.error) || (R.intentoAR && !R.intentoAR.error);
+  const failed = R.intentoVR?.error;
+  if (entered) {
+    v.dataset.state = 'ok';
+    $('#verdict-title').textContent = 'Se puede: Pericia 3D puede seguir en este link';
+    $('#verdict-text').textContent = 'Entraste en VR desde el artifact. Copiá el informe y pegalo en el chat.';
+  } else if (!R.webxr || R.vr === false || failed) {
+    v.dataset.state = 'bad';
+    $('#verdict-title').textContent = 'No se puede desde este link';
+    $('#verdict-text').textContent = R.esQuest
+      ? 'Para la versión de VR hay que publicar la página en otro lado. Copiá el informe y pegalo en el chat.'
+      : 'Esto no es concluyente fuera del Quest: abrí este mismo link desde el navegador del visor.';
+  } else if (R.vr) {
+    v.dataset.state = 'wait';
+    $('#verdict-title').textContent = 'Parece que sí: falta entrar';
+    $('#verdict-text').textContent = 'El navegador ofrece VR. Tocá «Entrar en VR» para confirmarlo.';
+  } else {
+    v.dataset.state = 'wait';
+    $('#verdict-title').textContent = 'Revisando el navegador…';
+    $('#verdict-text').textContent = 'Tarda un segundo.';
+  }
+  $('#report').textContent = JSON.stringify(R, null, 2);
+  $('#btn-vr').disabled = !R.vr;
+  $('#btn-ar').disabled = !R.ar;
+}
+
+async function probe() {
+  R.permisoXR = permissionAllows('xr-spatial-tracking');
+  if (R.webxr) {
+    try { R.vr = await navigator.xr.isSessionSupported('immersive-vr'); } catch (e) { R.vr = false; R.errorVR = `${e.name}: ${e.message}`; }
+    try { R.ar = await navigator.xr.isSessionSupported('immersive-ar'); } catch (e) { R.ar = false; R.errorAR = `${e.name}: ${e.message}`; }
+  } else { R.vr = false; R.ar = false; }
+  render();
+}
+
+/* ---------- escena de prueba ---------- */
+let THREE = null;
+async function loadThree() {
+  if (!THREE) THREE = await import('three');
+  return THREE;
+}
+
+function panelTexture(T, lines, color = '#141d26') {
+  const c = document.createElement('canvas');
+  c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  g.fillStyle = color; g.fillRect(0, 0, 1024, 512);
+  g.fillStyle = '#f2b705'; g.fillRect(0, 0, 1024, 18);
+  g.fillStyle = '#e6ebef';
+  g.textBaseline = 'top';
+  lines.forEach((ln, i) => {
+    g.font = i === 0 ? '700 64px Archivo, system-ui, sans-serif' : '500 42px "IBM Plex Sans", system-ui, sans-serif';
+    g.fillText(ln, 48, 60 + (i === 0 ? 0 : 40 + i * 62));
+  });
+  const t = new T.CanvasTexture(c);
+  t.colorSpace = T.SRGBColorSpace;
+  return t;
+}
+
+async function enter(mode) {
+  const btn = mode === 'immersive-vr' ? $('#btn-vr') : $('#btn-ar');
+  const key = mode === 'immersive-vr' ? 'intentoVR' : 'intentoAR';
+  const result = { modo: mode, gatillo: false, controles: 0, manos: false, fps: null };
+  R[key] = null;
+  btn.disabled = true;
+  let session;
+  try {
+    // Se pide la sesión primero, dentro del gesto del clic: si se espera a cargar three.js antes, el navegador puede negarla.
+    session = await navigator.xr.requestSession(mode, { optionalFeatures: ['local-floor', 'hand-tracking'] });
+  } catch (e) {
+    result.error = `${e.name}: ${e.message}`;
+    R[key] = result;
+    render();
+    return;
+  }
+  try {
+    const T = await loadThree();
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: mode === 'immersive-ar' });
+    renderer.xr.enabled = true;
+    renderer.xr.setReferenceSpaceType('local-floor');
+    renderer.domElement.hidden = true;
+    document.body.append(renderer.domElement);
+    const scene = new T.Scene();
+    if (mode === 'immersive-vr') scene.background = new T.Color(0x2a3038);
+    const camera = new T.PerspectiveCamera(70, 1, 0.05, 50);
+    scene.add(new T.HemisphereLight(0xf4f6f8, 0x5d564b, 1.4));
+    const sun = new T.DirectionalLight(0xffffff, 1.6);
+    sun.position.set(1, 3, 2);
+    scene.add(sun);
+    if (mode === 'immersive-vr') {
+      const floor = new T.Mesh(new T.PlaneGeometry(10, 10), new T.MeshStandardMaterial({ color: 0x8b9298, roughness: 0.95 }));
+      floor.rotation.x = -Math.PI / 2;
+      scene.add(floor);
+      scene.add(new T.GridHelper(10, 20, 0x5b6671, 0x5b6671));
+    }
+    // Tablero: tres «interruptores» para apuntar con el rayo y el gatillo.
+    const board = new T.Group();
+    board.position.set(0, 1.3, -1.2);
+    scene.add(board);
+    board.add(new T.Mesh(new T.BoxGeometry(0.9, 0.5, 0.04), new T.MeshStandardMaterial({ color: 0xe2e4e5, roughness: 0.5, metalness: 0.3 })));
+    const targets = [-0.27, 0, 0.27].map((x) => {
+      const m = new T.Mesh(new T.BoxGeometry(0.16, 0.22, 0.08), new T.MeshStandardMaterial({ color: 0x2b2f33, roughness: 0.4 }));
+      m.position.set(x, 0, 0.05);
+      m.userData.on = false;
+      board.add(m);
+      return m;
+    });
+    const exitBtn = new T.Mesh(new T.BoxGeometry(0.3, 0.1, 0.03), new T.MeshStandardMaterial({ color: 0xbd3326, roughness: 0.5 }));
+    exitBtn.position.set(0, -0.33, 0.02);
+    board.add(exitBtn);
+    const exitLabel = new T.Mesh(new T.PlaneGeometry(0.28, 0.08), new T.MeshBasicMaterial({ map: (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 72; const g = c.getContext('2d'); g.fillStyle = '#bd3326'; g.fillRect(0, 0, 256, 72); g.fillStyle = '#fff'; g.font = '700 40px Archivo, system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Salir', 128, 38); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return t; })() }));
+    exitLabel.position.set(0, -0.33, 0.037);
+    board.add(exitLabel);
+    const info = new T.Mesh(new T.PlaneGeometry(0.9, 0.45), new T.MeshBasicMaterial({ map: panelTexture(T, ['Entraste en VR', 'Apuntá a un interruptor con el rayo', 'y apretá el gatillo.']) }));
+    info.position.set(0, 1.92, -1.25);
+    scene.add(info);
+    const setInfo = (lines, color) => { info.material.map.dispose(); info.material.map = panelTexture(T, lines, color); };
+
+    // Controles: un rayo por mano. No se cargan los modelos de Meta (los bloquea la página): alcanza con el rayo.
+    const ray = new T.Raycaster();
+    const tmp = new T.Matrix4();
+    const seen = new Set();
+    let presses = 0;
+    for (let i = 0; i < 2; i++) {
+      const ctl = renderer.xr.getController(i);
+      const line = new T.Line(new T.BufferGeometry().setFromPoints([new T.Vector3(0, 0, 0), new T.Vector3(0, 0, -1)]), new T.LineBasicMaterial({ color: 0xf2b705 }));
+      line.scale.z = 3;
+      ctl.add(line);
+      ctl.addEventListener('connected', (e) => {
+        seen.add(e.data.handedness + (e.data.hand ? '-mano' : ''));
+        if (e.data.hand) result.manos = true;
+        result.controles = seen.size;
+      });
+      ctl.addEventListener('selectstart', () => {
+        result.gatillo = true;
+        tmp.identity().extractRotation(ctl.matrixWorld);
+        ray.ray.origin.setFromMatrixPosition(ctl.matrixWorld);
+        ray.ray.direction.set(0, 0, -1).applyMatrix4(tmp);
+        const hit = ray.intersectObjects([...targets, exitBtn, exitLabel], false)[0];
+        if (!hit) return;
+        if (hit.object === exitBtn || hit.object === exitLabel) { session.end(); return; }
+        const m = hit.object;
+        m.userData.on = !m.userData.on;
+        m.material.color.setHex(m.userData.on ? 0x16794a : 0x2b2f33);
+        presses++;
+        setInfo(['Funciona', `Gatillo y rayo: ${presses} ${presses === 1 ? 'toque' : 'toques'}.`, 'Tocá «Salir» para volver a la página.'], '#11301f');
+      });
+      scene.add(ctl);
+    }
+
+    // Cuadros por segundo reales del visor (promedio de los últimos 2 s).
+    const stamps = [];
+    renderer.setAnimationLoop((t) => {
+      stamps.push(t);
+      while (stamps.length && stamps[0] < t - 2000) stamps.shift();
+      if (stamps.length > 10) result.fps = Math.round(((stamps.length - 1) * 1000) / (stamps.at(-1) - stamps[0]));
+      renderer.render(scene, camera);
+    });
+    session.addEventListener('end', () => {
+      renderer.setAnimationLoop(null);
+      renderer.dispose();
+      renderer.domElement.remove();
+      if (session.supportedFrameRates) result.frecuencias = [...session.supportedFrameRates];
+      R[key] = result;
+      btn.disabled = false;
+      render();
+    });
+    await renderer.xr.setSession(session);
+    R[key] = result;
+    render();
+  } catch (e) {
+    result.error = `Entró pero falló la escena: ${e.name}: ${e.message}`;
+    R[key] = result;
+    try { await session.end(); } catch { /* ya terminada */ }
+    btn.disabled = false;
+    render();
+  }
+}
+
+$('#btn-vr').addEventListener('click', () => enter('immersive-vr'));
+$('#btn-ar').addEventListener('click', () => enter('immersive-ar'));
+$('#btn-copy').addEventListener('click', async () => {
+  const text = $('#report').textContent;
+  try {
+    await navigator.clipboard.writeText(text);
+    $('#copy-note').textContent = 'Informe copiado. Pegalo en el chat.';
+  } catch {
+    const sel = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents($('#report'));
+    sel.removeAllRanges();
+    sel.addRange(range);
+    $('#copy-note').textContent = 'No se pudo copiar solo: el texto quedó seleccionado, copialo a mano.';
+  }
+});
+
+render();
+probe();
+</script>
+
+</body></html>

@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<!-- Copia del artifact https://claude.ai/artifact/AKWNQhJepN52wTBqiZxpt7 (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+
+<html lang="es">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pruebas Hub VR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool, used with the headset on: big targets, high legibility
+   IDEA a pre-flight test card: each check signed off as OK or FALLA
+   PICTURE the live progress strip, one segment per game, filling as you test
+   COLOUR graphite/white ground, signal green OK, red FALLA, one blue for controls
+   TYPE Archivo 800 display + Atkinson Hyperlegible text (readable in VR)
+   LAYOUT title + counter + strip on top, chips row, then one column of checks; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--bg2:light-dark(#f2f3f5,#1b1d22);--ink:light-dark(#121316,#eef0f3);--mut:light-dark(#5b606b,#a3a8b3);--line:light-dark(#dfe2e7,#2c2f36);--ok:light-dark(#0f9d58,#2fd27f);--fail:light-dark(#d93025,#ff5a4e);--acc:light-dark(#2549f5,#7f98ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1000px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,48px)/1.05 Archivo,system-ui,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font:800 26px/1.1 Archivo,system-ui,sans-serif;margin:0}
+h3{font:700 17px/1.3 inherit;margin:22px 0 8px;color:var(--mut)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end}
+.lead{color:var(--mut);margin:8px 0 0;max-width:60ch}
+.count{text-align:right;white-space:nowrap}
+.count b{font:800 clamp(40px,7vw,64px)/1 Archivo,sans-serif;font-variant-numeric:tabular-nums}
+.count span{display:block;color:var(--mut);font-size:15px}
+.strip{display:flex;gap:4px;height:34px;margin:22px 0 10px}
+.seg{position:relative;background:var(--bg2);border-radius:6px;overflow:hidden;display:flex;cursor:pointer;border:0;padding:0}
+.seg i{display:block;height:100%}
+.seg .o{background:var(--ok)}.seg .f{background:var(--fail)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mut);font-size:14px}
+.legend em{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.legend em::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--c)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 100%;padding-bottom:2px}
+.chip{flex:none;text-decoration:none;color:var(--ink);background:var(--bg2);border-radius:999px;padding:8px 14px;font-size:15px;white-space:nowrap}
+.chip small{color:var(--mut);margin-left:6px;font-variant-numeric:tabular-nums}
+.chip.done{background:color-mix(in srgb,var(--ok) 22%,var(--bg))}
+.chip.bad small{color:var(--fail);font-weight:700}
+button,select{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.btn:hover{border-color:var(--mut)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.filt{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.filt button{min-height:44px;border:0;background:none;padding:8px 14px;cursor:pointer;font-size:15px}
+.filt button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sp{flex:1}
+.save{font-size:14px;color:var(--mut);white-space:nowrap}
+.save.ok::before{content:"● ";color:var(--ok)}.save.loc::before{content:"● ";color:var(--mut)}
+section{border-top:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sh p{margin:0;color:var(--mut);font-size:15px}
+.sh .n{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--mut);white-space:nowrap}
+.note{background:var(--bg2);border-radius:10px;padding:12px 16px;margin:14px 0 0;font-size:15px;color:var(--mut)}
+ul{list-style:none;margin:0;padding:0}
+li.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+li.sub{padding-left:28px}
+li.sub .tx::before{content:"↳ ";color:var(--mut)}
+.tx{padding-top:9px}
+li.ok .tx{color:var(--mut)}
+li.ok .tx b{color:var(--mut)}
+.st{display:flex;gap:6px}
+.st button{min-width:64px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px;font-weight:700}
+.st .bo[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.st .bf[aria-pressed=true]{background:var(--fail);border-color:var(--fail);color:#fff}
+li.fail{background:color-mix(in srgb,var(--fail) 8%,transparent)}
+.fn{grid-column:1/-1;display:none}
+li.fail .fn{display:block}
+input.in,textarea{width:100%;font:16px/1.4 inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+li.fail input.in{border-color:var(--fail)}
+textarea{min-height:76px;resize:vertical}
+label.fb{display:block;margin-top:18px;font-weight:700}
+code{font:14px/1.3 ui-monospace,Menlo,monospace;background:var(--bg2);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.hide{display:none!important}
+.empty{color:var(--mut);padding:14px 0}
+dialog{border:0;border-radius:14px;padding:22px;max-width:520px;width:calc(100% - 32px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+pre{white-space:pre-wrap;background:var(--bg2);border-radius:8px;padding:12px;max-height:50vh;overflow:auto;font-size:13px}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){.bar{position:static}html{scroll-padding-top:8px}.top{grid-template-columns:1fr}.count{text-align:left}li.it{grid-template-columns:1fr}li.sub{padding-left:16px}.tx{padding-top:0}.st button{flex:1}.legend{display:none}}
+@media(min-width:900px){.chips{flex:1 1 auto;order:0}}
+@media(prefers-reduced-motion:no-preference){.seg i{transition:width .3s}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Pruebas Hub VR</h1>
+    <p class="lead">Checklist de la guía de pruebas del Hub (Meta Quest 3, PC y celular). Marcá cada punto como <b>OK</b> o <b>Falla</b> y anotá qué pasó; al final copiá el informe.</p>
+   </div>
+   <div class="count"><b id="cnt">0</b><span id="cntl">de 0 revisados</span></div>
+  </div>
+  <div class="strip" id="strip" aria-label="Progreso por sección"></div>
+  <div class="legend"><em style="--c:var(--ok)">OK</em><em style="--c:var(--fail)">Falla</em><em style="--c:var(--bg2)">Pendiente</em><span>Cada tramo es una sección, a escala de su cantidad de puntos.</span></div>
+ </div>
+</header>
+<div class="bar">
+ <div class="wrap">
+  <div class="filt" role="group" aria-label="Filtro">
+   <button data-f="all" aria-pressed="true">Todo</button><button data-f="pend" aria-pressed="false">Pendientes</button><button data-f="fail" aria-pressed="false">Fallas</button>
+  </div>
+  <button class="btn pri" id="rep">Copiar informe</button>
+  <button class="btn" id="new">Nueva ronda</button>
+  <span class="sp"></span>
+  <span class="save loc" id="save">Guardado en este dispositivo</span>
+  <nav class="chips" id="chips" aria-label="Secciones"></nav>
+ </div>
+</div>
+<main id="main"></main>
+<footer class="band"><div class="wrap">Basado en GUIA_PRUEBAS.md. Lo que marcás se guarda solo; con sesión iniciada en claude.ai se sincroniza entre PC, celu y Quest.</div></footer>
+
+<dialog id="dlg">
+ <h2 id="dt">Informe</h2>
+ <p id="dm" style="color:var(--mut)"></p>
+ <pre id="dp"></pre>
+ <div class="row"><button class="btn" id="dc">Cerrar</button><button class="btn pri" id="dok">Copiar</button></div>
+</dialog>
+
+<script>
+{
+const S=[
+{id:'smoke',t:'Smoke test rápido',sh:'Smoke',p:'5 minutos, para confirmar que nada se rompió tras un cambio o build.',g:[['',[
+'**Hub Local + Seguridad:** abrir `http://localhost:8080/` en PC → se ve **🟢 Hub Local**, el botón **🌐 Prender túnel Quest (HTTPS)** está visible y el túnel inicia apagado.',
+'**Túnel + Quest/Celu:** prender túnel → pasa a **✅ Túnel HTTPS listo**, abrir el QR (o **🥽 Enviar a Meta Quest**) desde Quest 3 o celular y confirmar que desde la URL pública **no** aparece el botón de prender/apagar túnel.',
+'**Navegación sticky + salida XR:** abrir `/la-lleca/`, `/palomas/`, `/bloques-mr/`, `/ventana-roja/` y `/sueno/` → el botón **← Volver al índice** queda fijo arriba sin scrollear, y en XR podés salir limpio (`🚪 Salir` / botón `Y` izq.).',
+'**Piso fijo al agacharse (`local-floor`):** en **La Lleca** (VR/MR), agacharse físicamente y confirmar que el piso, el balcón/calle y el HUD se quedan fijos a su altura (no bajan con tu cabeza).',
+'**Análisis de luminosidad compartido:** tocar **☀️ Medir luz** en un juego (por ej. La Lleca), navegar a otro (¡Fuera palomas! o Ventana Roja) y verificar que hereda la medición reciente (`Medición reciente`) sin pedir cámara otra vez.',
+'**La Lleca:** probar **🥽 VR Inmersivo** con **🌉 Puente Illia**, **⚾ Bate Callejero** (alineación natural con el mando, sin giro de 90°), **🍅 Tomates** y que los autos rápidos frenen sin atravesar a los lentos.',
+'**¡Fuera palomas!:** 1 partida VR/MR, etiqueta **`🎯 Pistola`** (ya no "Lanzador"), mira óptica del mando al ojo, zoom analógico suave **`×1 → ×12`** con stick derecho (`A` alterna zoom), ciclar con `B` a **🍅 Tomates** y **⚾ Bate**, y lanzar **💣 Granada** con Agarre + movimiento de brazo + soltar.',
+'**Bloques MR:** entrar en MR, `A` (crear), `B` (forma), `Grip/Gatillo` + joystick (agarrar/mover/rotar), `X` (borrar) e `Y` (salir) con **cero congelamiento**.',
+'**Ventana Roja:** entrar a **Ciudad virtual en VR**, confirmar que **arranca con música y sonido de una**, cubrirse tras los pilares o agacharse para bloquear disparos y espiar por los **espejos tácticos**.',
+'**El inconsciente:** entrar con el visor, confirmar que **ves tus manos + brújula de muñeca izq.**, que aparece la **viñeta de confort** al caminar/volar con stick, la guía inicial (onboarding) y salida con `Y`.'
+]]]},
+{id:'hub',t:'Hub local, QR y túnel HTTPS',sh:'Hub',p:'PC en http://localhost:8080/ · túnel bajo demanda.',g:[['',[
+'Abrir `http://localhost:8080/` en la PC y verificar **🟢 Hub Local** y estado inicial **🔒 Túnel apagado (solo tu PC)**.',
+'Tocar **🌐 Prender túnel Quest (HTTPS)** → cambia a **⏳ Conectando túnel…** y luego a **✅ Túnel HTTPS listo** con botón **⏹️ Apagar túnel**.',
+'Tocar **🔍 Ampliar QR**, ponerse el Quest 3 en passthrough mirando el monitor y escanearlo.',
+'>Con el escáner QR nativo de Horizon OS (**Ajustes rápidos / Cámara** o *"Hey Meta, open QR code scanner"*), o con **OpenQR**.',
+'>Abre la URL HTTPS directamente en Meta Quest Browser.',
+'Probar **🥽 Enviar a Meta Quest** (abre `oculus.com/open_url` con la URL activa, desde el panel principal y desde el modal ampliado).',
+'Selector de destino (los 5 juegos activos) y selector de origen (**Automático / Túnel / Red local / Localhost / GitHub Pages**) + botón **📋 Copiar**.',
+'Desplegable **📦 Otros juegos (archivo / pausa)**: los archivados (`Garage VR`, `¡Arrancalo!`, `Sospechoso de Siempre`) cargan si se necesitan.',
+'Al terminar, **⏹️ Apagar túnel** y confirmar que vuelve a `🔒 Túnel apagado`.'
+]]]},
+{id:'luz',t:'Análisis de luminosidad',sh:'Luz',p:'Prueba transversal en los 5 juegos.',g:[['',[
+'Al abrir el menú sin medir aún, muestra **Estimación horaria** coherente con la hora (día / atardecer / noche).',
+'**☀️ Medir luz** (o **☀ Revisar luz** en El inconsciente) pide cámara, mide 3 frames y actualiza barra (`0–100%`), etiqueta (`Muy oscuro`, `Poca luz`, `Contraluz`, `Exceso de luz`, `Luz moderada`, `Luz óptima`) y consejos.',
+'Si se deniega la cámara, mensaje claro sin romper el menú ni bloquear el juego.',
+'Con **poca luz / noche**, recomienda **VR virtual** y resalta el botón sugerido (el CTA directo funciona).',
+'Con **buena luz**, recomienda **MR / Cámara IA**.',
+'La medición se comparte entre juegos de la misma pestaña (`sessionStorage`, TTL 5 min) como **Medición reciente**.',
+'Dentro de **MR / Cámara IA en vivo**, el aviso se actualiza si cambia mucho la luz (tapar la cámara o apuntar a una lámpara).'
+]]]},
+{id:'lleca',t:'La Lleca',sh:'La Lleca',p:'Autos reales con Cámara IA, balcón 3D y Puente Illia.',g:[
+['A. Cámara IA, vista 2D (Quest en ventana, celular y PC)',[
+'Elegir **🔥 Rondas Combinadas** o **🎯 Solo Autos Rojos** y tocar **📷 Cámara IA · Vista 2D**.',
+'Aceptar cámara (en Quest 3: *"Cámaras del visor"*). En celular elige la **cámara trasera principal** (no ultra-wide ni frontal).',
+'Apuntar a la calle desde la ventana/balcón (o **🎬 Probar Cámara IA con un video local (PC)**).',
+'>¿Detecta bien autos, camiones, colectivos y motos? Revisar contador `IA: X vehículos · XXms`.',
+'>¿Clasifica bien **autos rojos** (`🎯 AUTO ROJO`) vs. otros colores (`(NO)`) de día / sombra / noche?',
+'>¿Se siente cómoda la tolerancia para acertar el disparo?',
+'**🔭 Mira ×1 → ×2 → ×4** y el botón **🎯 DISPARAR** (cambia a **🍅 ARROJAR** en Tomates y **⚾ BATEAR** en Bate).',
+'**🔄 Cámara** si el dispositivo tiene más de una.',
+'**🛡️ Agacharse** (en pantalla o `C`/`Espacio`) con la sirena del patrullero: `+150 pts` al esconderte y te saca vida si disparás o quedás parado.',
+'Modos en 2D: **💥 Caos / Combos**, **🍅 Arrojar Tomates** (`5`) y **⚾ Bate Callejero** (`6`, elevar tomate / `F` + batear).'
+]],
+['B. Cámara IA, vista inmersiva MR (Quest 3)',[
+'Tocar **🪟 Cámara IA · Vista Inmersiva MR**.',
+'**Prueba clave de Horizon OS:** mirar la calle unos 5 segundos.',
+'>¿Siguen apareciendo los aros 3D sobre los autos reales, o el Quest congela la cámara al entrar a `immersive-ar`?',
+'>Si congela: a los ~2,5 s aparece el aviso en el panel 3D y **📷 Vista 2D** te cambia en un clic.',
+'Si la cámara sigue viva en MR:',
+'>**Stick izquierdo** alinea los aros 3D sobre los autos reales (yaw/pitch) y se guarda al reiniciar.',
+'>Disparar con gatillo (háptica + explosión 3D + puntaje flotante) y agacharse físicamente (6DoF) ante el patrullero.',
+'>**🍅 Tomates** y **⚾ Bate Callejero** sobre autos reales en MR.'
+]],
+['C. Autos 3D: Balcón Urbano y Puente Illia (PC, celular, VR y MR)',[
+'**Selector de mapa 3D:** probar ambos mapas.',
+'>**🏙️ Balcón Urbano:** avenida clásica frente al balcón.',
+'>**🌉 Puente Dr. Arturo Illia (MdP):** vista 360° a ambos lados de Av. Peralta Ramos + **peatones**; en PC/celular **🔄 Otro lado** (`Q` o `E`) gira 180°.',
+'**Modo 5 · 🍅 Arrojar Tomates:**',
+'>**Quest 3:** agarrar tomate y hacer el gesto real (preview de arco, háptica al cargar, fuerza según el gesto, mancha roja + semillas al impactar autos/peatones/asfalto).',
+'>**PC / celular:** mantener clic o toque para cargar (`🍅 Fuerza XX%`) y soltar para arrojar.',
+'**Modo 6 · ⚾ Bate Callejero:**',
+'>**Quest 3:** una mano con el bate y la otra eleva tomates; **cambiar mano del bate** (`A`/`B`/`X`/`Y`); batear tomates y **palomas urbanas** (reacción: *Asustada*, *Mareada*, *¡K.O.!*, *¡Pleno!*).',
+'>**PC / celular:** elevar tomate con `Espacio` / clic derecho / `F` / **🍅 Elevar**, mantener clic izq. para cargar y soltar para golpear.',
+'**MR (balcón real):** **🪟 Realidad Mixta 3D**, **📏 Calibrar** (extremos izq. y der. de la calle), caminar de punta a punta y agacharse detrás de la baranda real.',
+'**VR (mapa virtual):** **🥽 VR**, caminar con **stick izquierdo** + 6DoF, verificar límites del balcón/puente.',
+'**Celular 3D:** vertical y horizontal, arrastrar para girar, tocar para disparar, cruceta (`▲ ◀ ▶ ▼`), **🛡️ Agacharse**, **🍅 Elevar** (Bate) y **🔄 Otro lado** (Puente Illia).',
+'**PC 3D:** `WASD`/flechas, mouse, clic, `C`/`Espacio` (agacharse), `Q`/`E` (girar en Puente Illia), `1–6` para los 6 modos.'
+]]]},
+{id:'palomas',t:'¡Fuera palomas!',sh:'Palomas',p:'Versión Vite modular.',g:[
+['A. Menú, luz y perfiles',[
+'Tarjeta **Análisis de luminosidad** (`☀️ Medir luz`) y que el CTA lance el modo recomendado (VR si está oscuro, MR o Cámara IA con buena luz).',
+'Cambiar o agregar jugador: guarda récord, nivel y total de palomas en `localStorage`.'
+]],
+['B. Palomas de mentira (MR / VR / ventana)',[
+'Entrar en **Realidad Mixta (MR)** con buena luz y también **VR virtual** (ideal de noche).',
+'>En MR: ¿bajan palomas al piso y a superficies detectadas (`plane-detection`)?',
+'>¿Funcionan rayo/láser rojo (`Y` prende/apaga) y hand-tracking (pellizco)?',
+'>¿Los pajaritos de colores (benteveo, cardenal, celeste) te sacan vida al dispararles?',
+'>Mira óptica montada en el arma nítida al acercarla al ojo; **joystick derecho ↑↓** cambia zoom suave `×1` a `×12` (click háptico en enteros, `A` alterna `×1` ↔ último zoom).',
+'>A las 10 / 20 / 35 palomas: ¿desbloquea **Escopeta** (`B`), **Granadas** (agarre) y **Ametralladora**?',
+'>Pausa, Acomodar, Reiniciar y sonidos (cucú, pío, plumas, confeti, fuegos).',
+'**Jugar en una ventana (PC / celu):** disparo con clic/toque.'
+]],
+['C. Palomas de verdad (Cámara IA)',[
+'**1. Prender la cámara** → carga los modelos de `./vision/` sin errores (EfficientDet + iNaturalist aves) y en celular elige la **cámara trasera principal**.',
+'**🔄 Cambiar cámara** (si hay más de una) en el menú y dentro del modo 2D.',
+'**2. Jugar en la ventana (2D):**',
+'>Mira verde en palomas, roja en otros pájaros.',
+'>Zoom `Mira ×1 → ×2 → ×4`: la IA analiza el recorte para detectar palomas más lejos.',
+'>Aviso en vivo con luz muy baja o contraluz.',
+'**Probar adentro del visor (MR):**',
+'>Mira óptica al ojo hacia techos/balcones/cables: el lente muestra la **imagen real ampliada** + aros 3D IA.',
+'>**Stick derecho ↑↓** zoom `×1` a `×12`; la IA recorta y busca palomas donde apunta la mira (el **stick izquierdo** calibra la alineación).',
+'>Salta el cartel de aviso si Horizon OS frena la cámara.'
+]]]},
+{id:'bloques',t:'Bloques MR',sh:'Bloques',p:'Base Meta WebXR + IWER.',g:[
+['A. Realidad mixta en tu habitación (Quest 3)',[
+'Abrir `/bloques-mr/` y probar **☀️ Luz** (mostrar/ocultar banner), **☀️ Medir luz** y el CTA sugerido.',
+'**🪟 Entrar en MR (Tu habitación):** passthrough real, desaparece la mesa virtual y aviso de luz en el panel 3D si está muy oscuro (`light-estimation`).',
+'>**A (der.):** crea un bloque delante tuyo.',
+'>**B (der.):** cambia forma (`Cubo`, `Viga`, `Columna`, `Cilindro`, `Pirámide`).',
+'>**Grip o gatillo:** agarrar un bloque apuntándolo, moverlo y soltarlo.',
+'>**Joystick con bloque agarrado:** arriba/abajo acerca y aleja; izquierda/derecha rota.',
+'>**X (izq.):** borra el bloque al que apuntás.',
+'**Superficies reales:** soltar bloques sobre escritorio/mesa real y piso (`plane-detection`) y apilar 3–4 verificando el contador 3D de altura.'
+]],
+['B. VR y PC / celular',[
+'**🥽 Entrar en VR** (habitación virtual con mesa).',
+'PC: **➕ Nuevo bloque**, **🔷 Forma**, **🧹 Limpiar**, doble clic para apilar y panel **IWER DevUI** abajo a la derecha.'
+]]]},
+{id:'ventana',t:'Ventana Roja',sh:'Ventana Roja',p:'Francotirador táctico MR / VR / pantalla.',g:[
+['A. Menú, operaciones especiales, campaña y luz',[
+'Alternar **🎬 Operaciones Especiales** (`❄️ Stalingrado 1942`, `🌲 La Muerte Blanca 1939`, `🏜️ Tormenta de Arena 2006`, `🌧️ Protocolo Noir`, `🕌 Puente de Mostar 1993`) y **🏙️ Campaña Urbana** (`🪟 Edificio Mirador`, `🏢 Terraza Central`, `🏗️ Obra en Altura`, `⚓ Puerto y Fábrica`, `🌉 Autopista Cortada`, `🕌 Mostar 1993`): los **6 niveles** y medallas debajo de cada uno.',
+'**🔓 Probar todo el arsenal** y tarjeta de **Análisis de luminosidad** (`☀ Medir luz`).'
+]],
+['B. Duelo en Stalingrado 1942 y mecánicas especiales',[
+'**❄️ Duelo en Stalingrado:** nieve 3D, almacén Univermag en ruinas, plaza con **Krasny Oktyabr bombardeada**, tiradores de la **Wehrmacht**, barra del As (**MAYOR ERWIN KÖNIG**), subtítulos **📻 Radio**, **Mosin-Nagant PU** con retícula de 3 postes, estrellas (`★`) y medallas.',
+'**Casco señuelo** (`T` en PC / clic de stick en VR / `SEÑUELO` táctil): los francotiradores disparan al casco (`clang`) revelando humo en su ventana.',
+'**Aguantar respiración** (`Shift` en PC / ambas manos al guardamanos en VR): menos vaivén, zoom extra y latido.',
+'Otras operaciones: **Carelia 1939** (pinos nevados, M/28-30), **Tormenta de Arena 2006**, **Protocolo Noir** (lluvia, relámpagos, láseres) y **🕌 Mostar 1993** (Stari Most, río Neretva, torres Tara y Halebija, mezquitas, ruinas).'
+]],
+['C. Balcón real (MR · Quest 3)',[
+'**1. Prender la cámara** (trasera principal) → **2. Entrar al balcón**.',
+'Escaneo de edificios: detección automática de ventanas o marcado manual con **gatillo**, alineación con **stick izq.**, **A** (empezar) y **B** (borrar).',
+'En partida MR: HUD en la muñeca libre, zoom al acercar la mira al ojo, disparo con **gatillo**, recarga **A** y cambio de arma **B**.'
+]],
+['D. Escenarios 3D en VR y pantalla (PC / celular)',[
+'**HUD sin parpadeo:** `❓ AYUDA` y contador de enemigos fijos arriba a la izquierda (se ocultan al abrir la mira). Disparar a `❓ AYUDA` (sin gastar balas), clic o `F1` abre la guía con **`🔄 Giro vista`** y mostrar/ocultar HUD (`H`) o FPS (`P`).',
+'**Nivel 1 `🪟 Edificio Mirador`:** 4 ventanas hacia una avenida, espalda y costados cerrados; enemigos en la calle y edificios de enfrente, cada uno fijo en su posición.',
+'**Especialistas:** desde Nivel 3 **`🔭 Observador`** (destello cian, acelera la puntería de su edificio) y desde Nivel 4 **`🔥 Ametrallador`** (destello ámbar, ráfagas de 5 y queda expuesto recargando).',
+'**Cristales rompibles, marcas de impacto, bullet-time y medallas** (**Sin daño**, **100% precisión**, **Señuelo táctico**, **Ronda rápida**).',
+'**Mini ayudas `i`** contextuales por dispositivo (Quest 3, PC o táctil) al apuntar o acercarte; se ocultan con la mira y se desactivan en **`❓ AYUDA` → `💡 Mini ayudas (i)`**.',
+'**Inicio bajo resguardo** a nivel de piso (`y = 0`) dentro de caseta/búnker/contenedor, sin línea de tiro, mirando a la salida y a un espejo táctico.',
+'**Línea de visión real:** agacharse o acostarse **no** da inmunidad si el enemigo te ve; solo bloquean coberturas 3D reales. Probar **troneras bajas** y huecos bajo vigas/camioneta.',
+'**Locomoción VR (`🥽 Jugar en VR`):**',
+'>**Joysticks:** stick izq. desplaza, stick der. rota la vista (360° y arriba/abajo, sin torcer el horizonte); **🔄 GIRO** `0.7×`–`3.0×`; **Grip der. + stick der. ↑↓** zoom de la mira.',
+'>**Subir bloques y escaleras** con `X` (o clic de stick) o apoyando ambas manos e impulsándote: torre de tanque (`+2.4 m`), andamios (`+2.8 m`), contenedores (`+2.6 m`), pórtico (`+3.0 m`).',
+'**Espejos tácticos en la mira:** nítidos a simple vista y con la mira (VR y pantalla).',
+'**Carteles centrados (VR):** girar 90°–180° al superar o fallar un nivel; **Nivel Superado / Misión Fallida** aparece en el centro de tu vista (arma `A`, mapa `B`).',
+'**Arsenal:**',
+'>**🔥 Ametralladora:** fuego continuo manteniendo gatillo/clic.',
+'>**🚀 Bazooka RPG:** anillo de radio explosivo, cohete con humo, la onda elimina varios tiradores pero **también hiere civiles** cercanos.',
+'**Pantalla (`🖥️ Jugar en pantalla`):** `WASD`, `C` agacharse, `Z` cuerpo a tierra, `F` subir, `Q` o `1–4` arma, clic der./`E` mira, clic/`Espacio` fuego, `R` recargar; táctil: joystick izq. + `POSTURA`, `SUBIR`, `ARMA`, `MIRA`, `FUEGO`.'
+]]]},
+{id:'sueno',t:'El inconsciente',sh:'Inconsciente',p:'/sueno/ · VR, PC y celular.',g:[
+['',[
+'Abrir `/sueno/`: tarjeta **Luminosidad del ambiente** (`☀ Revisar luz`, recomienda luz suave indirecta) y botón **Qué probar**.',
+'Aparecen los **4 sueños** seleccionables y el elegido queda resaltado.'
+]],
+['Meta Quest 3 (Entrar con el visor)',[
+'Con auriculares: audio espacial (**campanita** guiando a los recuerdos).',
+'Caminar o volar, **darse vuelta físicamente** 180°/360°: la escena cambia a tus espaldas.',
+'Juntar los 3 recuerdos de la capa y cruzar la puerta con luz a la siguiente.'
+]],
+['PC / celular (Entrar al sueño)',[
+'PC: moverse/volar con `WASD` y girar con mouse.',
+'Celular: joystick táctil flotante (`#palanca`) y giro arrastrando.',
+'Pausa (**El sueño espera → Seguir soñando**) y final (**Despertás. → Volver a soñar / Otro sueño**).'
+]]]}
+];
+
+const ITEMS=[];
+S.forEach(s=>{s.ids=[];s.g.forEach((g,gi)=>g[1].forEach((t,i)=>{const id=s.id+'-'+gi+'-'+i;const sub=t[0]==='>';ITEMS.push({id,s,h:g[0],t:sub?t.slice(1):t,sub});s.ids.push(id)}))});
+const BY=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=t=>esc(t).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\*([^*]+)\*/g,'<i>$1</i>');
+const plain=t=>t.replace(/[`*]/g,'');
+const LK='hubvr-pruebas-v1';
+const blank=()=>({st:{},nt:{},fb:{},round:1,started:new Date().toLocaleDateString('es-AR')});
+let state=blank();
+try{const v=JSON.parse(localStorage.getItem(LK));if(v&&v.st)state=v}catch(e){}
+let filter='all',db=null,ref=null,timer=null,pending=false;
+
+const main=document.getElementById('main');
+main.innerHTML=S.map(s=>`<section class="band" id="${s.id}"><div class="wrap">
+<div class="sh"><h2>${esc(s.t)}</h2><p>${md(s.p)}</p><span class="n" data-n="${s.id}"></span></div>
+${s.g.map((g,gi)=>`${g[0]?`<h3>${esc(g[0])}</h3>`:''}<ul>${g[1].map((_,i)=>{const it=BY[s.id+'-'+gi+'-'+i];return `<li class="it${it.sub?' sub':''}" data-id="${it.id}"><div class="tx">${md(it.t)}</div><div class="st"><button class="bo" aria-pressed="false">OK</button><button class="bf" aria-pressed="false">Falla</button></div><div class="fn"><input class="in" id="n-${it.id}" placeholder="¿Qué pasó? (dispositivo, qué viste)" aria-label="Nota de la falla"></div></li>`}).join('')}</ul>`).join('')}
+<div class="empty hide">Nada para mostrar con este filtro.</div>
+<label class="fb" for="fb-${s.id}">Notas de ${esc(s.sh)}</label>
+<textarea id="fb-${s.id}" data-fb="${s.id}" placeholder="Impresiones generales, ideas, cosas a mejorar"></textarea>
+</div></section>`).join('');
+
+function render(){
+ let done=0,fails=0;
+ ITEMS.forEach(it=>{const li=main.querySelector(`li[data-id="${it.id}"]`);const v=state.st[it.id]||'';
+  li.classList.toggle('ok',v==='ok');li.classList.toggle('fail',v==='fail');
+  li.querySelector('.bo').setAttribute('aria-pressed',v==='ok');li.querySelector('.bf').setAttribute('aria-pressed',v==='fail');
+  const inp=li.querySelector('input');if(document.activeElement!==inp)inp.value=state.nt[it.id]||'';
+  if(v)done++;if(v==='fail')fails++;
+  li.classList.toggle('hide',filter==='pend'?!!v:filter==='fail'?v!=='fail':false)});
+ main.querySelectorAll('textarea').forEach(t=>{if(document.activeElement!==t)t.value=state.fb[t.dataset.fb]||''});
+ document.getElementById('cnt').textContent=done;
+ document.getElementById('cntl').textContent=`de ${ITEMS.length} revisados · ${fails} ${fails===1?'falla':'fallas'}`;
+ const strip=[],chips=[];
+ S.forEach(s=>{const n=s.ids.length,o=s.ids.filter(i=>state.st[i]==='ok').length,f=s.ids.filter(i=>state.st[i]==='fail').length;
+  strip.push(`<button class="seg" style="flex:${n}" data-go="${s.id}" title="${esc(s.t)}: ${o} OK, ${f} fallas, ${n-o-f} pendientes" aria-label="${esc(s.t)}"><i class="o" style="width:${o/n*100}%"></i><i class="f" style="width:${f/n*100}%"></i></button>`);
+  chips.push(`<a class="chip${o+f===n?(f?' bad':' done'):(f?' bad':'')}" href="#${s.id}">${esc(s.sh)}<small>${o+f}/${n}${f?' · '+f+'✗':''}</small></a>`);
+  main.querySelector(`[data-n="${s.id}"]`).textContent=`${o+f}/${n}`+(f?` · ${f} ${f===1?'falla':'fallas'}`:'');
+  const sec=document.getElementById(s.id),vis=sec.querySelectorAll('li.it:not(.hide)').length;
+  sec.querySelector('.empty').classList.toggle('hide',vis>0);
+  sec.querySelectorAll('h3').forEach(h=>{const ul=h.nextElementSibling;h.classList.toggle('hide',!ul.querySelector('li:not(.hide)'))})});
+ document.getElementById('strip').innerHTML=strip.join('');
+ document.getElementById('chips').innerHTML=chips.join('');
+}
+
+const saveEl=document.getElementById('save');
+function setSave(cloud,msg){saveEl.className='save '+(cloud?'ok':'loc');saveEl.textContent=msg}
+function persist(){
+ state.updated=Date.now();
+ try{localStorage.setItem(LK,JSON.stringify(state))}catch(e){}
+ if(!ref)return;
+ pending=true;clearTimeout(timer);
+ timer=setTimeout(async()=>{try{await ref.set(state);setSave(true,'Guardado y sincronizado')}catch(e){setSave(false,'Sin conexión: guardado en este dispositivo')}pending=false},700);
+}
+
+main.addEventListener('click',e=>{const b=e.target.closest('.st button');if(!b)return;const id=b.closest('li').dataset.id,v=b.classList.contains('bo')?'ok':'fail';
+ if(state.st[id]===v)delete state.st[id];else state.st[id]=v;
+ render();persist();
+ if(v==='fail'&&state.st[id]==='fail')document.getElementById('n-'+id).focus()});
+main.addEventListener('input',e=>{const t=e.target;
+ if(t.matches('input.in')){const id=t.closest('li').dataset.id;state.nt[id]=t.value}
+ else if(t.dataset.fb)state.fb[t.dataset.fb]=t.value;else return;
+ persist()});
+document.getElementById('strip').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)document.getElementById(b.dataset.go).scrollIntoView({behavior:'smooth'})});
+document.querySelector('.filt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;
+ document.querySelectorAll('.filt button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+
+function report(){
+ const ok=ITEMS.filter(i=>state.st[i.id]==='ok').length,fl=ITEMS.filter(i=>state.st[i.id]==='fail');
+ const L=[`Pruebas Hub VR · ronda ${state.round} (desde ${state.started})`,`Resultado: ${ok} OK, ${fl.length} fallas, ${ITEMS.length-ok-fl.length} pendientes de ${ITEMS.length}.`,''];
+ if(fl.length){L.push('FALLAS');fl.forEach(i=>{L.push(`- [${i.s.sh}${i.h?' › '+i.h.split(' ')[0].replace('.',''):''}] ${plain(i.t)}`);if(state.nt[i.id])L.push(`  Nota: ${state.nt[i.id]}`)});L.push('')}
+ const fbs=S.filter(s=>(state.fb[s.id]||'').trim());
+ if(fbs.length){L.push('NOTAS POR JUEGO');fbs.forEach(s=>L.push(`- ${s.sh}: ${state.fb[s.id].trim()}`));L.push('')}
+ const pend=S.map(s=>[s.sh,s.ids.filter(i=>!state.st[i]).length]).filter(x=>x[1]);
+ if(pend.length)L.push('Sin probar: '+pend.map(x=>`${x[0]} (${x[1]})`).join(', '));
+ return L.join('\n');
+}
+const dlg=document.getElementById('dlg');let mode='rep';
+function openDlg(m){mode=m;
+ document.getElementById('dt').textContent=m==='rep'?'Informe para pegar':'¿Empezar una ronda nueva?';
+ document.getElementById('dm').textContent=m==='rep'?'Copialo y pegalo en el chat con Claude para pasar las fallas a una lista de arreglos.':'Se borran todas las marcas y notas de esta ronda. Antes podés copiar el informe.';
+ document.getElementById('dp').textContent=report();
+ document.getElementById('dok').textContent=m==='rep'?'Copiar':'Borrar y empezar';
+ dlg.showModal()}
+document.getElementById('rep').onclick=()=>openDlg('rep');
+document.getElementById('new').onclick=()=>openDlg('new');
+document.getElementById('dc').onclick=()=>dlg.close();
+document.getElementById('dok').onclick=async()=>{const b=document.getElementById('dok');
+ if(mode==='rep'){try{await navigator.clipboard.writeText(report());b.textContent='¡Copiado!'}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('dp'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent='Seleccionado: copiá con Ctrl+C'}}
+ else{const r=state.round+1;state=blank();state.round=r;render();persist();dlg.close()}};
+
+render();
+(async()=>{try{
+ if(!window.claude?.use)return;
+ db=await window.claude.use('db');if(!db)return;
+ ref=db.doc('pruebas/actual');
+ const to=setTimeout(()=>setSave(false,'Sin nube: guardado en este dispositivo'),10000);
+ ref.onSnapshot(snap=>{clearTimeout(to);
+  const d=snap&&(typeof snap.data==='function'?snap.data():snap);
+  if(d&&d.st){if(pending)return;if(!state.updated||(d.updated||0)>=state.updated){state=d;try{localStorage.setItem(LK,JSON.stringify(state))}catch(e){}render()}else persist()}
+  else if(Object.keys(state.st).length)persist();
+  setSave(true,'Sincronizado entre dispositivos')},()=>{clearTimeout(to);setSave(false,'Sin nube: guardado en este dispositivo')});
+}catch(e){setSave(false,'Guardado en este dispositivo')}})();
+}
+</script>
+</body>
+</html>

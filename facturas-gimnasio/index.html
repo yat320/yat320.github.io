@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/EKfYiLnF52GiPjtvSvzLup (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Facturas del gimnasio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Lista de comprobantes: encabezado con totales, buscador y una fila por Factura C, como un talonario. */
+  :root {
+    --bg: #f4f6f5; --panel: #ffffff; --ink: #18211f; --muted: #5b6a66; --line: #dde3e1;
+    --accent: #0f6b5c; --accent-ink: #ffffff; --warn-bg: #fff3d9; --warn-ink: #7a5200; --bad: #b42318;
+    --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101615; --panel: #182120; --ink: #e6eeeb; --muted: #9fb0ab; --line: #2a3533;
+      --accent: #5fc9b2; --accent-ink: #0b1513; --warn-bg: #3b2f14; --warn-ink: #ffd27a; --bad: #ff8a80;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101615; --panel: #182120; --ink: #e6eeeb; --muted: #9fb0ab; --line: #2a3533;
+    --accent: #5fc9b2; --accent-ink: #0b1513; --warn-bg: #3b2f14; --warn-ink: #ffd27a; --bad: #ff8a80;
+    color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); }
+  .wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 48px;
+          padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+          display: grid; gap: 16px; }
+  h1 { font: 700 1.6rem/1.15 var(--display); margin: 0; text-wrap: balance; }
+  h2 { font: 600 .78rem/1 var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 8px 0 0; }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: .9rem; }
+  .prueba { background: var(--warn-bg); color: var(--warn-ink); border-radius: 10px; padding: 10px 12px; font-size: .9rem; }
+  .totales { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .total { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0; }
+  .total b { display: block; font: 700 1.35rem/1.2 var(--display); font-variant-numeric: tabular-nums; }
+  .total span { color: var(--muted); font-size: .82rem; }
+  input[type="search"] { font: inherit; width: 100%; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--line);
+                          background: var(--panel); color: var(--ink); }
+  input:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .lista { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; }
+  .fila { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 14px; border-top: 1px solid var(--line); align-items: center; }
+  .fila:first-child { border-top: 0; }
+  .monto { font: 600 1.05rem/1.3 var(--display); font-variant-numeric: tabular-nums; }
+  .meta { color: var(--muted); font-size: .85rem; min-width: 0; overflow-wrap: anywhere; }
+  .nro { font-variant-numeric: tabular-nums; }
+  button { font: 500 .9rem var(--body); border: 0; border-radius: 9px; padding: 10px 14px; min-height: 42px;
+           background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button.secundario { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  button:disabled { opacity: .55; cursor: default; }
+  .fila button { grid-row: span 3; }
+  .vacio { color: var(--muted); padding: 22px 14px; text-align: center; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+  summary { cursor: pointer; font-weight: 600; }
+  .otro { border-top: 1px solid var(--line); padding: 8px 0; font-size: .9rem; }
+  .otro:first-of-type { border-top: 0; margin-top: 6px; }
+  .duenio { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .estado { color: var(--muted); font-size: .85rem; flex: 1 1 200px; min-width: 0; }
+  .estado.error, .aviso-error { color: var(--bad); }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 id="titulo">Facturas</h1>
+    <p class="sub" id="subtitulo">Factura C · se revisa Mercado Pago cada 30 minutos</p>
+  </header>
+  <div class="prueba" id="prueba" hidden><b>Modo prueba.</b> Estas facturas son del ARCA de prueba y no tienen valor fiscal.</div>
+  <div class="duenio" id="duenio" hidden>
+    <button id="traer" type="button">Traer facturas nuevas</button>
+    <span class="estado" id="estado-sync">Copia a esta página las facturas que hizo el facturador en GitHub.</span>
+  </div>
+  <section class="totales" aria-label="Totales">
+    <div class="total"><b id="t-cant">0</b><span>facturas</span></div>
+    <div class="total"><b id="t-mes">$ 0,00</b><span>facturado este mes</span></div>
+    <div class="total"><b id="t-todo">$ 0,00</b><span>facturado en total</span></div>
+  </section>
+  <input id="buscar" type="search" placeholder="Buscar monto, fecha o quién pagó" aria-label="Buscar facturas">
+  <h2>Facturas</h2>
+  <div class="lista" id="lista"><p class="vacio" id="cargando">Cargando las facturas…</p></div>
+  <div id="otros-caja"></div>
+  <p class="aviso-error" id="aviso" hidden></p>
+</div>
+
+<script>
+"use strict";
+// Dónde deja los datos el facturador (rama facturador-datos del repo privado).
+const REPO = { owner: "yat320", repo: "libros", ref: "refs/heads/facturador-datos" };
+const CARPETA = "homologacion-20348515021";
+
+const $ = id => document.getElementById(id);
+const plataNum = t => Number(String(t).replace(/[^\d,]/g, "").replace(",", ".")) || 0;
+const plata = n => n.toLocaleString("es-AR", { style: "currency", currency: "ARS" });
+let facturas = [], info = null, db = null;
+
+function pintar() {
+  const q = $("buscar").value.trim().toLowerCase();
+  const fs = facturas.filter(f => !q || [f.monto, f.fecha, f.nro, f.pagador, f.cae].join(" ").toLowerCase().includes(q));
+  const lista = $("lista");
+  lista.textContent = "";
+  if (!fs.length) {
+    const p = document.createElement("p");
+    p.className = "vacio";
+    p.textContent = facturas.length ? "Ninguna factura coincide con la búsqueda." : "Todavía no hay facturas. Aparecen acá cuando el facturador cobra y factura.";
+    lista.append(p);
+  }
+  for (const f of fs) {
+    const fila = document.createElement("div");
+    fila.className = "fila";
+    const monto = document.createElement("div"); monto.className = "monto"; monto.textContent = f.monto;
+    const b = document.createElement("button"); b.type = "button"; b.className = "secundario"; b.textContent = "Guardar PDF";
+    b.addEventListener("click", () => guardar(f, b));
+    const m1 = document.createElement("div"); m1.className = "meta";
+    m1.innerHTML = '<span class="nro"></span> · cobrado el <span></span>';
+    m1.children[0].textContent = f.nro; m1.children[1].textContent = f.fecha;
+    const m2 = document.createElement("div"); m2.className = "meta";
+    m2.textContent = (f.pagador ? f.pagador + " · " : "") + "CAE " + f.cae + " (vence " + f.cae_vto + ")";
+    fila.append(monto, b, m1, m2);
+    lista.append(fila);
+  }
+  const mes = new Date().toLocaleDateString("es-AR", { month: "2-digit", year: "numeric" });
+  $("t-cant").textContent = facturas.length;
+  $("t-todo").textContent = plata(facturas.reduce((s, f) => s + plataNum(f.monto), 0));
+  $("t-mes").textContent = plata(facturas.filter(f => (f.fecha || "").slice(3, 10) === mes).reduce((s, f) => s + plataNum(f.monto), 0));
+}
+
+function pintarInfo() {
+  if (!info) return;
+  if (info.razon_social) $("titulo").textContent = info.razon_social;
+  $("subtitulo").textContent = "CUIT " + info.cuit + " · Factura C · punto de venta " + info.pto + " · se revisa Mercado Pago cada 30 minutos";
+  $("prueba").hidden = info.ambiente === "produccion";
+  const caja = $("otros-caja");
+  caja.textContent = "";
+  const otros = info.otros || [];
+  if (!otros.length) return;
+  const h = document.createElement("h2"); h.textContent = "Cobros sin factura";
+  const d = document.createElement("details");
+  const s = document.createElement("summary"); s.textContent = otros.length + " cobro(s) que no se facturaron, con el motivo";
+  d.append(s);
+  for (const o of otros) {
+    const div = document.createElement("div"); div.className = "otro";
+    const b = document.createElement("b"); b.textContent = o.monto;
+    const sp = document.createElement("span"); sp.className = "meta";
+    sp.textContent = (o.pagador ? o.pagador + " · " : "") + (o.motivo || o.estado);
+    div.append(b, document.createTextNode(" · " + o.fecha), document.createElement("br"), sp);
+    d.append(div);
+  }
+  caja.append(h, d);
+}
+
+async function guardar(f, boton) {
+  const downloads = await claude.use("downloads");
+  if (!downloads || !db) { boton.textContent = "No disponible"; boton.disabled = true; return; }
+  boton.disabled = true; boton.textContent = "Preparando…";
+  try {
+    const snap = await db.doc("pdfs/" + f.id).get();
+    const b64 = snap.exists ? snap.data().b64 : "";
+    if (!b64) throw new Error("sin pdf");
+    const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    await downloads.save({ filename: f.archivo || "factura.pdf", data: new Blob([bytes], { type: "application/pdf" }) });
+    boton.textContent = "Guardado";
+  } catch (e) {
+    boton.textContent = e && e.code === "dismissed" ? "Guardar PDF" : "No se pudo";
+  }
+  boton.disabled = false;
+  setTimeout(() => { boton.textContent = "Guardar PDF"; }, 3000);
+}
+
+// El texto o el archivo que devuelve la herramienta de GitHub viene como un recurso embebido.
+function contenido(res, binario) {
+  for (const c of res.content || []) {
+    const r = c.resource || c;
+    if (binario && typeof r.blob === "string") return r.blob;
+    if (!binario && typeof r.text === "string" && r.text.trim().startsWith("{")) return r.text;
+  }
+  if (!binario && res.payload && typeof res.payload === "object") return JSON.stringify(res.payload);
+  throw new Error("La respuesta de GitHub no trae el archivo.");
+}
+
+async function traer() {
+  const est = $("estado-sync"), boton = $("traer");
+  est.className = "estado"; boton.disabled = true;
+  try {
+    const mcp = await claude.use("mcp");
+    if (!mcp) throw new Error("Esta vista no puede usar tu conexión de GitHub.");
+    const leer = (path) => mcp.callTool("GitHub", "get_file_contents", { ...REPO, path });
+    est.textContent = "Leyendo el índice…";
+    const ind = JSON.parse(contenido(await leer(CARPETA + "/indice.json"), false));
+    const ya = new Set(facturas.map(f => f.id));
+    let nuevas = 0;
+    for (const f of ind.facturas || []) {
+      const id = f.nro.replace(/\s+/g, "-");
+      if (ya.has(id) || !f.pdf) continue;
+      est.textContent = "Copiando " + f.nro + "…";
+      const b64 = contenido(await leer(CARPETA + "/" + f.pdf), true).replace(/\s+/g, "");
+      await db.doc("pdfs/" + id).set({ b64 });
+      await db.doc("facturas/" + id).set({ id, nro: f.nro, fecha: f.fecha, monto: f.monto, pagador: f.pagador || "",
+        cae: f.cae, cae_vto: f.cae_vto, archivo: f.archivo || ("Factura-" + id + ".pdf"), orden: Number(f.nro.slice(-8)) || 0 });
+      nuevas++;
+    }
+    await db.doc("meta/info").set({ razon_social: ind.razon_social || "", cuit: ind.cuit || "", pto: ind.pto || 1,
+      ambiente: ind.ambiente || "homologacion", otros: (ind.otros || []).slice(0, 100), actualizado: new Date().toISOString() });
+    est.textContent = nuevas ? nuevas + " factura(s) nueva(s) copiadas." : "Ya estaba todo al día.";
+  } catch (e) {
+    est.className = "estado error";
+    est.textContent = "No se pudo traer: " + (e && (e.message || e.code) || "error desconocido");
+  }
+  boton.disabled = false;
+}
+
+$("buscar").addEventListener("input", pintar);
+$("traer").addEventListener("click", traer);
+
+(async () => {
+  const espera = setTimeout(() => { $("cargando").textContent = "No se pudo cargar. Probá recargar la página."; }, 10000);
+  db = await claude.use("db");
+  if (!db) {
+    clearTimeout(espera);
+    $("cargando").textContent = "Para ver las facturas tenés que entrar con tu cuenta de Claude.";
+    return;
+  }
+  db.doc("meta/info").onSnapshot(s => { info = s.exists ? s.data() : null; pintarInfo(); });
+  db.collection("facturas").orderBy("orden", "desc").onSnapshot(s => {
+    clearTimeout(espera);
+    facturas = s.docs.map(d => d.data());
+    pintar();
+  }, () => { clearTimeout(espera); $("cargando").textContent = "No se pudieron leer las facturas."; });
+  const user = await claude.use("user");
+  if (user && user.isOwner()) $("duenio").hidden = false;
+})();
+</script>
+
+</body></html>

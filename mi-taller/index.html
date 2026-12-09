@@ -1,0 +1,461 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/Q8Y87ANoRs1ksKr8WWHTFq (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mi taller</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=Archivo+Narrow:wght@700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: app de una columna para celular; barra de pestañas fija abajo, contenido arriba */
+:root{--bg:#eef1f4;--panel:#fff;--ink:#18212b;--muted:#5d6b78;--line:#d3dae1;--accent:#1d5fb8;--accent-ink:#fff;--tape:#f2c230;--tape-ink:#2a2200;--warn:#b4471b;--ok:#2f7d4a;
+--display:"Archivo Narrow","Arial Narrow",system-ui,sans-serif;--body:"Archivo",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11161c;--panel:#19212a;--ink:#e4eaf0;--muted:#93a1ae;--line:#2c3743;--accent:#6aa5f0;--accent-ink:#0b1320;--tape:#e0b52a;--tape-ink:#1e1800;--warn:#f08a5d;--ok:#6cc58b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11161c;--panel:#19212a;--ink:#e4eaf0;--muted:#93a1ae;--line:#2c3743;--accent:#6aa5f0;--accent-ink:#0b1320;--tape:#e0b52a;--tape-ink:#1e1800;--warn:#f08a5d;--ok:#6cc58b;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 96px}
+.wrap{max-width:640px;margin:0 auto;display:grid;gap:16px}
+h1{font:700 26px/1 var(--display);margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+h1 small{font:500 12px var(--mono);color:var(--muted)}
+h2{font:700 19px/1.2 var(--display);margin:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;display:grid;gap:12px;min-width:0}
+form{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{display:grid;gap:3px;font-size:13px;color:var(--muted)}
+input,select,textarea{font:16px var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px;width:100%;min-width:0}
+textarea{min-height:64px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg label{display:block}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:20px;color:var(--ink);font-size:14px;cursor:pointer}
+.seg input:checked+span{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.seg input:focus-visible+span{outline:2px solid var(--accent)}
+button{font:700 15px var(--display);letter-spacing:.03em;border:0;border-radius:6px;padding:12px 16px;cursor:pointer;background:var(--accent);color:var(--accent-ink)}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);padding:8px 12px}
+button.link{background:none;color:var(--muted);padding:4px 6px;font:14px var(--body)}
+.list{display:grid;gap:0}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{font-weight:600;overflow-wrap:anywhere}
+.item .s{color:var(--muted);font-size:13px;overflow-wrap:anywhere;grid-column:1}
+.item .n{font:500 14px var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font:600 11px var(--body);letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:10px;border:1px solid var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
+.pill.abono{background:var(--tape);color:var(--tape-ink);border-color:var(--tape)}
+.pill.late{color:var(--warn);border-color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{display:grid;gap:2px}.stat b{font:800 22px var(--body);font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;margin:0}
+.msg{font:13px var(--mono);color:var(--ok);min-height:1em}
+.msg.err{color:var(--warn)}
+pre{white-space:pre-wrap;font:13px/1.5 var(--mono);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;margin:0;overflow-wrap:anywhere}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav button{flex:1;max-width:160px;font-size:13px;background:none;color:var(--muted);border-radius:0;padding:14px 4px;border-top:3px solid transparent}
+nav button[aria-selected="true"]{color:var(--ink);border-top-color:var(--accent)}
+.fotos{display:flex;flex-wrap:wrap;gap:6px;grid-column:1/-1}.fotos a{display:block;width:64px;height:64px;border-radius:6px;overflow:hidden;border:1px solid var(--line);position:relative}.fotos img{width:100%;height:100%;object-fit:cover}.fotos small{position:absolute;left:0;right:0;bottom:0;background:var(--panel);font:10px var(--body);text-align:center;color:var(--ink)}
+.bit{display:grid;gap:8px}.bit div{border-left:3px solid var(--line);padding:4px 10px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}.bit div.c{border-left-color:var(--tape)}.bit b{font:600 12px var(--body);color:var(--muted);display:block}
+.ans{white-space:pre-wrap;font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:12px;min-height:3em;overflow-wrap:anywhere}
+.off{background:var(--panel);border:2px dashed var(--line);border-radius:8px;padding:16px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+<h1>Taller <small id="estado">conectando…</small></h1>
+<div class="off" id="offline" hidden>No se pudo conectar con el guardado. Abrí la página estando logueado en claude.ai.</div>
+
+<!-- HOY -->
+<section id="v-hoy" class="wrap" style="padding:0">
+  <div class="card">
+    <h2>Anotar trabajo</h2>
+    <form id="f-trabajo">
+      <div class="row">
+        <label>Cliente<select id="t-cliente" required></select></label>
+        <label>Fecha<input id="t-fecha" type="date" required></label>
+      </div>
+      <label>Qué hiciste<textarea id="t-desc" required placeholder="Ej.: cambio de SSD en PC de recepción"></textarea></label>
+      <div class="seg" role="radiogroup" aria-label="Tipo">
+        <label><input type="radio" name="t-tipo" id="tipo-cupo" value="Cupo" checked><span>Soporte del abono</span></label>
+        <label><input type="radio" name="t-tipo" id="tipo-prev" value="Preventivo"><span>Visita preventiva</span></label>
+        <label><input type="radio" name="t-tipo" id="tipo-aparte" value="Aparte"><span>Se cobra aparte</span></label>
+      </div>
+      <div class="row">
+        <label>Horas<input id="t-horas" type="number" inputmode="decimal" step="0.25" min="0" value="1"></label>
+        <label>Cobrado ($)<input id="t-monto" type="number" inputmode="numeric" min="0" placeholder="0"></label>
+      </div>
+      <label>Fotos del caso (antes, durante, después)<input id="t-fotos" type="file" accept="image/*" multiple></label>
+      <div class="seg" role="radiogroup" aria-label="Etapa de las fotos">
+        <label><input type="radio" name="t-etapa" id="et-antes" value="antes" checked><span>Antes</span></label>
+        <label><input type="radio" name="t-etapa" id="et-durante" value="durante"><span>Durante</span></label>
+        <label><input type="radio" name="t-etapa" id="et-despues" value="después"><span>Después</span></label>
+      </div>
+      <button type="submit">Guardar trabajo</button>
+      <div class="msg" id="m-trabajo"></div>
+    </form>
+    <input type="file" id="mas-fotos" accept="image/*" multiple hidden>
+  </div>
+  <div class="card">
+    <h2>Pendientes</h2>
+    <form id="f-pend" class="row" style="grid-template-columns:minmax(0,1fr) auto">
+      <input id="p-txt" placeholder="Ej.: llamar a Laura por presupuesto" aria-label="Nuevo pendiente" required>
+      <button type="submit">Agregar</button>
+    </form>
+    <div class="list" id="l-pend"></div>
+  </div>
+  <div class="card">
+    <h2>Últimos trabajos</h2>
+    <div class="list" id="l-trabajos"></div>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section id="v-clientes" class="wrap" style="padding:0" hidden>
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b id="s-abonos">0</b><span>abonos</span></div>
+      <div class="stat"><b id="s-rec">$0</b><span>ingreso fijo/mes</span></div>
+      <div class="stat"><b id="s-mes">$0</b><span>cobrado aparte este mes</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 id="c-titulo">Nuevo cliente</h2>
+    <form id="f-cliente">
+      <label>Nombre o comercio<input id="c-nombre" required></label>
+      <div class="row">
+        <label>Contacto<input id="c-contacto"></label>
+        <label>Teléfono<input id="c-tel" type="tel"></label>
+      </div>
+      <label>Dirección<input id="c-dir"></label>
+      <div class="row">
+        <label>Tipo<select id="c-tipo"><option>Eventual</option><option>Abono</option></select></label>
+        <label>Cuota mensual ($)<input id="c-cuota" type="number" inputmode="numeric" min="0"></label>
+        <label>Horas incluidas/mes<input id="c-cupo" type="number" inputmode="decimal" step="0.5" min="0"></label>
+      </div>
+      <label>Notas (equipos, red, etc. Contraseñas no)<textarea id="c-notas"></textarea></label>
+      <div class="row" style="grid-template-columns:auto auto 1fr;align-items:center">
+        <button type="submit">Guardar cliente</button>
+        <button type="button" class="ghost" id="c-cancel" hidden>Cancelar</button>
+        <div class="msg" id="m-cliente"></div>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Clientes</h2>
+    <div class="list" id="l-clientes"></div>
+  </div>
+</section>
+
+<!-- CASO -->
+<section id="v-caso" class="wrap" style="padding:0" hidden>
+  <div class="card">
+    <button type="button" class="link" id="k-volver" style="justify-self:start">← Volver</button>
+    <h2 id="k-titulo">Caso</h2>
+    <div class="s" id="k-sub" style="color:var(--muted);font-size:13px"></div>
+    <div class="fotos" id="k-fotos"></div>
+    <button type="button" class="ghost" id="k-masfotos" style="justify-self:start">+ fotos</button>
+    <form id="f-caso">
+      <label>Síntoma (lo que dijo o vio el cliente)<textarea id="k-falla"></textarea></label>
+      <label>Diagnóstico (qué era en realidad)<textarea id="k-diag"></textarea></label>
+      <label>Solución (qué hiciste)<textarea id="k-sol"></textarea></label>
+      <label>Aprendizaje (qué harías distinto o qué conviene recordar)<textarea id="k-apr"></textarea></label>
+      <div class="row"><label>Estado<select id="k-estado"><option>En curso</option><option>Resuelto</option><option>Sin solución</option></select></label></div>
+      <div class="row" style="grid-template-columns:auto 1fr;align-items:center"><button type="submit">Guardar caso</button><div class="msg" id="m-caso"></div></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Bitácora del proceso</h2>
+    <div class="bit" id="k-bit"></div>
+    <form id="f-nota" class="row" style="grid-template-columns:minmax(0,1fr) auto">
+      <input id="k-nota" placeholder="Ej.: medí 12 V en la fuente, el disco no gira" aria-label="Nueva nota" required>
+      <button type="submit">Anotar</button>
+    </form>
+  </div>
+  <div class="card" id="k-claude">
+    <h2>Consultar a Claude</h2>
+    <p class="empty">Le mando este caso, sus fotos, casos parecidos de tu historial y tus metodologías.</p>
+    <textarea id="k-preg" placeholder="Ej.: ¿qué mido ahora? ¿puede ser la placa?"></textarea>
+    <div class="row" style="grid-template-columns:auto auto auto;justify-content:start">
+      <button type="button" id="k-ask">Preguntar</button>
+      <button type="button" class="ghost" id="k-stop" hidden>Parar</button>
+      <button type="button" class="ghost" id="k-metodo">Convertir en metodología</button>
+    </div>
+    <div class="ans" id="k-ans" hidden></div>
+    <button type="button" class="ghost" id="k-guardarans" hidden style="justify-self:start">Guardar respuesta en la bitácora</button>
+  </div>
+</section>
+
+<!-- BIBLIOTECA -->
+<section id="v-biblio" class="wrap" style="padding:0" hidden>
+  <div class="card">
+    <h2 id="b-titulo-h">Nueva metodología</h2>
+    <form id="f-metodo">
+      <label>Título<input id="b-titulo" required placeholder="Ej.: PC que no enciende"></label>
+      <label>Cuándo usarla<input id="b-cuando" placeholder="Síntomas que la disparan"></label>
+      <label>Pasos<textarea id="b-pasos" style="min-height:140px" placeholder="1. ...&#10;2. ..."></textarea></label>
+      <div class="row" style="grid-template-columns:auto auto 1fr;align-items:center"><button type="submit">Guardar</button><button type="button" class="ghost" id="b-cancel" hidden>Cancelar</button><div class="msg" id="m-metodo"></div></div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Metodologías</h2>
+    <input id="b-buscar" placeholder="Buscar en metodologías y casos" aria-label="Buscar">
+    <div class="list" id="l-metodos"></div>
+    <h2>Casos del historial</h2>
+    <div class="list" id="l-casos"></div>
+  </div>
+</section>
+
+<!-- STOCK -->
+<section id="v-stock" class="wrap" style="padding:0" hidden>
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b id="st-rep">0</b><span>para reparar</span></div>
+      <div class="stat"><b id="st-listo">0</b><span>listos para vender</span></div>
+      <div class="stat"><b id="st-gan">$0</b><span>ganancia de lo vendido</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2 id="s-titulo-h">Equipo nuevo en stock</h2>
+    <form id="f-stock">
+      <div class="row">
+        <label>Código<input id="s-cod" required placeholder="PC-03" style="text-transform:uppercase"></label>
+        <label>Tipo<select id="s-tipo"><option>PC armada</option><option>Mother</option><option>Fuente</option><option>Gabinete</option><option>Componente</option><option>Monitor</option><option>Disco</option><option>RAM</option></select></label>
+        <label>Ubicación<input id="s-ubi" list="ubis" placeholder="Estante 1, Caja A…"></label>
+      </div>
+      <datalist id="ubis"></datalist>
+      <label>Equipo<input id="s-desc" required placeholder="Ej.: PC AMD Gigabyte, gabinete negro"></label>
+      <label>Especificaciones<input id="s-spec" placeholder="Procesador, RAM, disco, video"></label>
+      <div class="row">
+        <label>Estado<select id="s-estado"><option>Para reparar</option><option>Listo para vender</option><option>Reservado</option><option>Vendido</option><option>Para repuestos</option><option>Herramienta del taller</option></select></label>
+        <label>Origen<input id="s-origen" placeholder="Parte de pago, compra…"></label>
+      </div>
+      <div class="row">
+        <label>Lo que te costó ($)<input id="s-costo" type="number" inputmode="numeric" min="0"></label>
+        <label>Repuestos puestos ($)<input id="s-rep" type="number" inputmode="numeric" min="0"></label>
+        <label>Precio de venta ($)<input id="s-precio" type="number" inputmode="numeric" min="0"></label>
+      </div>
+      <label>Caso de reparación<select id="s-caso"></select></label>
+      <label>Notas<textarea id="s-notas" placeholder="Qué falta, qué incluye (teclado, monitor…)"></textarea></label>
+      <div class="row" style="grid-template-columns:auto auto 1fr;align-items:center"><button type="submit">Guardar</button><button type="button" class="ghost" id="s-cancel" hidden>Cancelar</button><div class="msg" id="m-stock"></div></div>
+    </form>
+  </div>
+  <div class="card"><h2>Equipos</h2><div class="seg" id="s-chips" role="radiogroup" aria-label="Filtrar por componente"></div><input id="s-filtro" placeholder="Buscar por código, ubicación o modelo" aria-label="Buscar en stock"><div class="list" id="l-stock"></div></div>
+</section>
+
+<!-- INFORME -->
+<section id="v-informe" class="wrap" style="padding:0" hidden>
+  <div class="card">
+    <h2>Informe del mes</h2>
+    <div class="row">
+      <label>Cliente<select id="i-cliente"></select></label>
+      <label>Mes<input id="i-mes" type="month"></label>
+    </div>
+    <label>Valor de tu hora para excedentes ($)<input id="i-hora" type="number" inputmode="numeric" min="0"></label>
+    <div class="stats">
+      <div class="stat"><b id="i-usadas">0</b><span>horas del cupo usadas</span></div>
+      <div class="stat"><b id="i-exc">0</b><span>horas excedentes</span></div>
+      <div class="stat"><b id="i-cobrar">$0</b><span>excedente a cobrar</span></div>
+    </div>
+    <pre id="i-texto"></pre>
+    <div class="row" style="grid-template-columns:auto 1fr;align-items:center"><button type="button" id="i-copiar">Copiar para WhatsApp</button><div class="msg" id="m-inf"></div></div>
+  </div>
+</section>
+</div>
+
+<nav role="tablist" aria-label="Secciones">
+  <button role="tab" aria-selected="true" data-v="hoy" id="tab-hoy">Hoy</button>
+  <button role="tab" aria-selected="false" data-v="clientes" id="tab-clientes">Clientes</button>
+  <button role="tab" aria-selected="false" data-v="stock" id="tab-stock">Stock</button>
+  <button role="tab" aria-selected="false" data-v="biblio" id="tab-biblio">Saber</button>
+  <button role="tab" aria-selected="false" data-v="informe" id="tab-informe">Informe</button>
+</nav>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const ars=v=>'$'+Math.round(v||0).toLocaleString('es-AR');
+const hoy=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
+const fmtF=s=>s?s.split('-').reverse().join('/'):'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let stock=[], editSt=null, fTipo='';
+let metodos=[], casoId=null, editMet=null, sample=null, lastAns='', ctl=null;
+let db=null, clientes=[], trabajos=[], pend=[], ajustes={}, editando=null;
+$('t-fecha').value=hoy(); $('i-mes').value=hoy().slice(0,7);
+function flash(id,t,err){const m=$(id);m.textContent=t;m.classList.toggle('err',!!err);setTimeout(()=>{if(m.textContent===t)m.textContent=''},3500)}
+
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['hoy','clientes','informe','biblio','caso','stock'].forEach(v=>$('v-'+v).hidden=v!==b.dataset.v);
+  window.scrollTo(0,0); if(b.dataset.v==='informe')informe();
+}));
+
+function nombre(id){return (clientes.find(c=>c.id===id)||{}).nombre||'(cliente borrado)'}
+function render(){
+  const opts=clientes.length?clientes.map(c=>`<option value="${c.id}">${esc(c.nombre)}</option>`).join(''):'<option value="">Primero cargá un cliente</option>';
+  for(const s of ['t-cliente','i-cliente']){const v=$(s).value;$(s).innerHTML=opts;if(clientes.some(c=>c.id===v))$(s).value=v}
+  $('l-clientes').innerHTML=clientes.length?clientes.map(c=>`<div class="item"><div class="t">${esc(c.nombre)}${c.tipo==='Abono'?'<span class="pill abono">abono</span>':''}</div>
+    <div class="n">${c.tipo==='Abono'?ars(c.cuota):''}</div>
+    <div class="s">${esc([c.contacto,c.tel,c.dir].filter(Boolean).join(' · '))}${c.notas?'<br>'+esc(c.notas):''}</div>
+    <div><button class="link" data-edit="${c.id}">Editar</button></div></div>`).join(''):'<p class="empty">Todavía no hay clientes. Cargá el primero arriba.</p>';
+  const ult=[...trabajos].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')).slice(0,15);
+  $('l-trabajos').innerHTML=ult.length?ult.map(t=>`<div class="item"><div class="t"><button class="link" style="padding:0;color:var(--ink);font-weight:600" data-caso="${t.id}">${esc(nombre(t.cliente))} ›</button><span class="pill">${esc(t.tipo)}</span>${t.estado==='En curso'?'<span class="pill late">en curso</span>':''}</div>
+    <div class="n">${t.monto?ars(t.monto):(t.horas||0)+' h'}</div><div class="s">${fmtF(t.fecha)} · ${esc(t.desc)}</div>
+    <div><button class="link" data-masfoto="${t.id}">+ fotos</button><button class="link" data-deltrab="${t.id}">Borrar</button></div>
+    ${(t.fotos||[]).length?'<div class="fotos">'+t.fotos.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="Foto ${esc(f.etapa)}" loading="lazy"><small>${esc(f.etapa)}</small></a>`).join('')+'</div>':''}</div>`).join(''):'<p class="empty">Acá van a aparecer los trabajos que anotes.</p>';
+  const hoyS=hoy();
+  const ps=pend.filter(p=>!p.hecho).sort((a,b)=>(a.creado||'').localeCompare(b.creado||''));
+  $('l-pend').innerHTML=ps.length?ps.map(p=>`<div class="item"><div class="t" style="font-weight:400">${esc(p.txt)}</div>
+    <div><button class="ghost" data-hecho="${p.id}">Hecho</button></div><div class="s">${fmtF((p.creado||'').slice(0,10))}</div></div>`).join(''):'<p class="empty">Sin pendientes.</p>';
+  const ab=clientes.filter(c=>c.tipo==='Abono');
+  $('s-abonos').textContent=ab.length; $('s-rec').textContent=ars(ab.reduce((a,c)=>a+(+c.cuota||0),0));
+  $('s-mes').textContent=ars(trabajos.filter(t=>(t.fecha||'').startsWith(hoyS.slice(0,7))).reduce((a,t)=>a+(+t.monto||0),0));
+  if($('i-hora').value==='' && ajustes.hora) $('i-hora').value=ajustes.hora;
+  renderStock(); renderBiblio(); if(casoId) renderCaso();
+  informe();
+}
+function informe(){
+  const c=clientes.find(x=>x.id===$('i-cliente').value), mes=$('i-mes').value;
+  if(!c){$('i-texto').textContent='Elegí un cliente.';return}
+  const ts=trabajos.filter(t=>t.cliente===c.id&&(t.fecha||'').startsWith(mes)).sort((a,b)=>a.fecha.localeCompare(b.fecha));
+  const usadas=ts.filter(t=>t.tipo==='Cupo').reduce((a,t)=>a+(+t.horas||0),0), cupo=+c.cupo||0;
+  const exc=Math.max(0,usadas-cupo), cobrar=exc*(+$('i-hora').value||0);
+  $('i-usadas').textContent=usadas+(cupo?' / '+cupo:''); $('i-exc').textContent=exc; $('i-cobrar').textContent=ars(cobrar);
+  const [y,m]=mes.split('-'); const nm=new Date(+y,+m-1,1).toLocaleDateString('es-AR',{month:'long',year:'numeric'});
+  $('i-texto').textContent=`Informe de mantenimiento — ${c.nombre} — ${nm}\n\n`+
+   (ts.length?'Lo que hicimos este mes:\n'+ts.map(t=>`• ${fmtF(t.fecha)}: ${t.desc}${t.tipo==='Preventivo'?' (visita preventiva)':''}`).join('\n'):'Este mes no hubo intervenciones.')+
+   (c.tipo==='Abono'?`\n\nHoras de soporte usadas: ${usadas} de ${cupo} incluidas.`+(exc?` Excedente: ${exc} h (${ars(cobrar)}).`:''):'')+
+   `\n\nRecomendaciones:\n• `;
+}
+['i-cliente','i-mes'].forEach(id=>$(id).addEventListener('change',informe));
+$('i-hora').addEventListener('input',()=>{informe();clearTimeout(window._h);window._h=setTimeout(()=>db&&db.doc('ajustes/general').set({hora:+$('i-hora').value||0}).catch(()=>{}),800)});
+$('i-copiar').addEventListener('click',()=>{const t=$('i-texto').textContent;navigator.clipboard.writeText(t).then(()=>flash('m-inf','Copiado.'),()=>{const r=document.createRange();r.selectNodeContents($('i-texto'));getSelection().removeAllRanges();getSelection().addRange(r);flash('m-inf','Seleccionado: copialo a mano.')})});
+
+function caso(){return trabajos.find(t=>t.id===casoId)}
+function abrirCaso(id){casoId=id;const t=caso();if(!t)return;
+  $('k-falla').value=t.falla||'';$('k-diag').value=t.diag||'';$('k-sol').value=t.sol||'';$('k-apr').value=t.apr||'';$('k-estado').value=t.estado||'Resuelto';
+  $('k-ans').hidden=true;$('k-guardarans').hidden=true;$('k-preg').value='';
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected','false'));
+  ['hoy','clientes','informe','biblio','caso','stock'].forEach(v=>$('v-'+v).hidden=v!=='caso');window.scrollTo(0,0);renderCaso()}
+function renderCaso(){const t=caso();if(!t)return;
+  $('k-titulo').textContent=nombre(t.cliente);$('k-sub').textContent=fmtF(t.fecha)+' · '+t.desc+' · '+t.tipo;
+  $('k-fotos').innerHTML=(t.fotos||[]).map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="Foto ${esc(f.etapa)}" loading="lazy"><small>${esc(f.etapa)}</small></a>`).join('');
+  const ns=t.notas||[];$('k-bit').innerHTML=ns.length?ns.map(n=>`<div class="${n.autor==='Claude'?'c':''}"><b>${esc(n.autor)} · ${fmtF((n.fecha||'').slice(0,10))} ${(n.fecha||'').slice(11,16)}</b>${esc(n.texto)}</div>`).join(''):'<p class="empty">Anotá cada paso: qué mediste, qué probaste, qué pasó.</p>'}
+$('k-volver').addEventListener('click',()=>{casoId=null;$('tab-hoy').click()});
+$('k-masfotos').addEventListener('click',()=>{$('mas-fotos').dataset.t=casoId;$('mas-fotos').click()});
+$('f-caso').addEventListener('submit',e=>{e.preventDefault();guardar(()=>db.doc('trabajos/'+casoId).update({falla:$('k-falla').value.trim(),diag:$('k-diag').value.trim(),sol:$('k-sol').value.trim(),apr:$('k-apr').value.trim(),estado:$('k-estado').value}),'m-caso','Caso guardado.')});
+function agregarNota(texto,autor){const t=caso();return guardar(()=>db.doc('trabajos/'+casoId).update({notas:[...(t.notas||[]),{texto,autor,fecha:new Date().toISOString()}]}),'m-caso','Anotado.')}
+$('f-nota').addEventListener('submit',async e=>{e.preventDefault();const v=$('k-nota').value.trim();if(v&&await agregarNota(v,'Yo'))$('k-nota').value=''});
+function textoCaso(t){return [`Cliente: ${nombre(t.cliente)}`,`Fecha: ${t.fecha}`,`Trabajo: ${t.desc}`,t.falla&&`Síntoma: ${t.falla}`,t.diag&&`Diagnóstico: ${t.diag}`,t.sol&&`Solución: ${t.sol}`,t.apr&&`Aprendizaje: ${t.apr}`,(t.notas||[]).length&&'Bitácora:\n'+t.notas.map(n=>`- [${n.autor}] ${n.texto}`).join('\n')].filter(Boolean).join('\n')}
+function parecidos(t){const pal=new Set((t.desc+' '+(t.falla||'')).toLowerCase().split(/\W+/).filter(w=>w.length>3));
+  return trabajos.filter(x=>x.id!==t.id&&(x.diag||x.sol||x.apr)).map(x=>({x,p:(x.desc+' '+(x.falla||'')+' '+(x.diag||'')).toLowerCase().split(/\W+/).filter(w=>pal.has(w)).length+(x.cliente===t.cliente?1:0)})).filter(o=>o.p>0).sort((a,b)=>b.p-a.p).slice(0,5).map(o=>o.x)}
+async function fotosBlob(t){const out=[];for(const f of (t.fotos||[]).slice(-4)){try{out.push(await (await fetch(f.url)).blob())}catch(e){}}return out}
+const errTxt=c=>({not_granted:'No diste permiso para usar Claude desde la app.',rate_limited:'Muchas consultas seguidas: esperá un minuto.',cancelled:'Consulta parada.'}[c]||'No se pudo consultar a Claude ('+c+').');
+async function preguntar(prompt,onDone){
+  if(!sample){$('k-ans').hidden=false;$('k-ans').textContent='Claude no está disponible acá. Abrí la app logueado en claude.ai.';return}
+  const t=caso();ctl=new AbortController();$('k-ans').hidden=false;$('k-ans').textContent='Pensando…';$('k-guardarans').hidden=true;$('k-stop').hidden=false;$('k-ask').disabled=$('k-metodo').disabled=true;
+  try{let images=[];try{const lim=await sample.limits();if(lim&&lim.images)images=await fotosBlob(t)}catch(e){}
+    const {text}=await sample(prompt,{signal:ctl.signal,images,cache:false,onText:({text})=>{$('k-ans').textContent=text}});
+    lastAns=text;$('k-ans').textContent=text;onDone&&onDone(text)}
+  catch(e){$('k-ans').textContent=(e.text?e.text+'\n\n':'')+errTxt(e.code)}
+  finally{$('k-stop').hidden=true;$('k-ask').disabled=$('k-metodo').disabled=false}}
+$('k-stop').addEventListener('click',()=>ctl&&ctl.abort());
+$('k-ask').addEventListener('click',()=>{const t=caso();const q=$('k-preg').value.trim()||'¿Qué harías ahora con este caso?';
+  const prev=parecidos(t);const met=metodos.map(m=>`## ${m.titulo}\nCuándo: ${m.cuando||''}\n${m.pasos||''}`).join('\n\n');
+  preguntar(`Sos un técnico de reparación de PCs, redes y electrónica con mucha experiencia, ayudando a otro técnico en Argentina. Respondé en español rioplatense, directo y práctico. Si falta una medición o un dato para concluir, pedilo en vez de suponer. Advertí riesgos eléctricos o de pérdida de datos cuando corresponda.\n\nCASO ACTUAL:\n${textoCaso(t)}\n${(t.fotos||[]).length?'(Te adjunto las fotos más recientes del caso.)':''}\n\nCASOS PARECIDOS DEL HISTORIAL:\n${prev.map(textoCaso).join('\n---\n')||'(ninguno todavía)'}\n\nMETODOLOGÍAS PROPIAS:\n${met||'(ninguna todavía)'}\n\nPREGUNTA: ${q}`,()=>{$('k-guardarans').hidden=false})});
+$('k-guardarans').addEventListener('click',async()=>{if(lastAns&&await agregarNota(lastAns,'Claude'))$('k-guardarans').hidden=true});
+$('k-metodo').addEventListener('click',()=>{const t=caso();
+  preguntar(`A partir de este caso de reparación, escribí una metodología reutilizable para casos parecidos. Español rioplatense. Respondé EXACTAMENTE en este formato, sin nada más:\nTITULO: <título corto>\nCUANDO: <síntomas que la disparan>\nPASOS:\n1. ...\n\nCASO:\n${textoCaso(t)}`,txt=>{
+    const ti=(txt.match(/TITULO:\s*(.*)/)||[])[1]||'',cu=(txt.match(/CUANDO:\s*(.*)/)||[])[1]||'',pa=(txt.split(/PASOS:\s*/)[1]||txt).trim();
+    editMet=null;$('b-titulo').value=ti.trim();$('b-cuando').value=cu.trim();$('b-pasos').value=pa;$('b-titulo-h').textContent='Nueva metodología (revisala antes de guardar)';$('tab-biblio').click()})});
+function renderBiblio(){const q=($('b-buscar').value||'').toLowerCase();const hit=x=>!q||JSON.stringify(x).toLowerCase().includes(q);
+  const ms=metodos.filter(hit);$('l-metodos').innerHTML=ms.length?ms.map(m=>`<div class="item"><div class="t">${esc(m.titulo)}</div><div><button class="link" data-editmet="${m.id}">Editar</button></div><div class="s">${esc(m.cuando||'')}<br>${esc(m.pasos||'').replace(/\n/g,'<br>')}</div></div>`).join(''):'<p class="empty">Todavía no hay metodologías. Se arman desde un caso con "Convertir en metodología".</p>';
+  const cs=trabajos.filter(t=>(t.diag||t.sol||t.apr||(t.notas||[]).length)&&hit(t)).sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||''));
+  $('l-casos').innerHTML=cs.length?cs.map(t=>`<div class="item"><div class="t"><button class="link" style="padding:0;color:var(--ink);font-weight:600" data-caso="${t.id}">${esc(t.desc)} ›</button></div><div class="n">${fmtF(t.fecha)}</div><div class="s">${esc(nombre(t.cliente))}${t.diag?' · '+esc(t.diag):''}</div></div>`).join(''):'<p class="empty">Los casos documentados (con diagnóstico, solución o bitácora) aparecen acá.</p>'}
+$('b-buscar').addEventListener('input',renderBiblio);
+$('s-filtro').addEventListener('input',renderStock);$('s-chips').addEventListener('change',e=>{fTipo=e.target.value;renderStock()});$('s-tipo').addEventListener('change',renderStock);
+$('f-metodo').addEventListener('submit',async e=>{e.preventDefault();const d={titulo:$('b-titulo').value.trim(),cuando:$('b-cuando').value.trim(),pasos:$('b-pasos').value.trim()};
+  if(await guardar(()=>editMet?db.doc('metodos/'+editMet).set(d):db.collection('metodos').add(d),'m-metodo','Guardada.')){editMet=null;$('f-metodo').reset();$('b-titulo-h').textContent='Nueva metodología';$('b-cancel').hidden=true}});
+$('b-cancel').addEventListener('click',()=>{editMet=null;$('f-metodo').reset();$('b-titulo-h').textContent='Nueva metodología';$('b-cancel').hidden=true});
+function renderStock(){
+  const v=$('s-caso').value;$('s-caso').innerHTML='<option value="">(ninguno)</option>'+[...trabajos].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')).map(t=>`<option value="${t.id}">${esc(fmtF(t.fecha)+' · '+t.desc)}</option>`).join('');$('s-caso').value=v;
+  const orden={'Para reparar':0,'Reservado':1,'Listo para vender':2,'Para repuestos':3,'Herramienta del taller':4,'Vendido':5};
+  const ubis=[...new Set(stock.map(x=>x.ubi).filter(Boolean))].sort();$('ubis').innerHTML=ubis.map(u=>`<option value="${esc(u)}">`).join('');
+  if(!editSt&&!$('s-cod').value){const tp=$('s-tipo').value;const pre=tp==='Mother'?'MB':tp==='PC armada'?'PC':tp==='Disco'?'HD':tp==='RAM'?'RM':'CO';const n=stock.filter(x=>(x.cod||'').startsWith(pre+'-')).map(x=>+x.cod.split('-')[1]||0);$('s-cod').placeholder=pre+'-'+String((n.length?Math.max(...n):0)+1).padStart(2,'0')}
+  const TIPOS=['PC armada','Mother','Disco','RAM','Fuente','Gabinete','Componente','Monitor'];
+  const cuenta=t=>stock.filter(x=>(x.tipo||'')===t).length;
+  $('s-chips').innerHTML=[['','Todos ('+stock.length+')'],...TIPOS.filter(t=>cuenta(t)>0||t===fTipo).map(t=>[t,t+' ('+cuenta(t)+')'])].map(([v,l])=>`<label><input type="radio" name="fchip" value="${v}"${fTipo===v?' checked':''}><span>${l}</span></label>`).join('');
+  const fq=($('s-filtro').value||'').toLowerCase();
+  const ls=[...stock].filter(x=>(!fTipo||x.tipo===fTipo)&&(!fq||JSON.stringify(x).toLowerCase().includes(fq))).sort((a,b)=>(orden[a.estado]??9)-(orden[b.estado]??9)||(a.cod||'').localeCompare(b.cod||''));
+  $('st-rep').textContent=stock.filter(x=>x.estado==='Para reparar').length;$('st-listo').textContent=stock.filter(x=>x.estado==='Listo para vender').length;
+  $('st-gan').textContent=ars(stock.filter(x=>x.estado==='Vendido').reduce((a,x)=>a+(+x.precio||0)-(+x.costo||0)-(+x.rep||0),0));
+  $('l-stock').innerHTML=ls.length?ls.map(x=>{const m=(+x.precio||0)-(+x.costo||0)-(+x.rep||0);return `<div class="item"><div class="t"><span style="font-family:var(--mono)">${esc(x.cod||'')}</span> ${esc(x.desc)}<span class="pill ${x.estado==='Listo para vender'?'abono':x.estado==='Para reparar'?'late':''}">${esc(x.estado)}</span></div>
+   <div class="n">${x.precio?ars(x.precio):''}</div><div class="s">📍 ${esc(x.ubi||'sin ubicación')} · ${esc(x.tipo||'')}<br>${esc([x.spec,x.origen].filter(Boolean).join(' · '))}${x.precio?'<br>Margen: '+ars(m):''}${x.notas?'<br>'+esc(x.notas):''}</div>
+   <div>${x.caso?`<button class="link" data-caso="${x.caso}">Caso</button>`:''}<button class="link" data-editst="${x.id}">Editar</button></div>${(x.fotos||[]).length?'<div class="fotos">'+x.fotos.map(f=>`<a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="Foto" loading="lazy"></a>`).join('')+'</div>':''}</div>`}).join(''):'<p class="empty">Cargá los equipos que tenés para reparar o vender.</p>'}
+$('f-stock').addEventListener('submit',async e=>{e.preventDefault();const prev=editSt?stock.find(y=>y.id===editSt):{};const d={fotos:prev.fotos||[],cod:($('s-cod').value||$('s-cod').placeholder).trim().toUpperCase(),tipo:$('s-tipo').value,ubi:$('s-ubi').value.trim(),desc:$('s-desc').value.trim(),spec:$('s-spec').value.trim(),estado:$('s-estado').value,origen:$('s-origen').value.trim(),costo:+$('s-costo').value||0,rep:+$('s-rep').value||0,precio:+$('s-precio').value||0,caso:$('s-caso').value,notas:$('s-notas').value.trim()};
+  if(await guardar(()=>editSt?db.doc('stock/'+editSt).set(d):db.collection('stock').add(d),'m-stock','Guardado.')){editSt=null;$('f-stock').reset();$('s-titulo-h').textContent='Equipo nuevo en stock';$('s-cancel').hidden=true}});
+$('s-cancel').addEventListener('click',()=>{editSt=null;$('f-stock').reset();$('s-titulo-h').textContent='Equipo nuevo en stock';$('s-cancel').hidden=true});
+let assets=null;
+async function achicar(file){
+  try{const bm=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bm.width,bm.height));
+    const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.82));}catch(e){return file}
+}
+async function subirFotos(files,etapa,msgId){
+  if(!files.length)return [];
+  if(!assets){flash(msgId,'No se pueden subir fotos desde acá: abrí la app logueado.',true);return []}
+  const out=[];let i=0;
+  for(const f of files){i++;flash(msgId,`Subiendo foto ${i} de ${files.length}…`);
+    try{const r=await assets.upload(await achicar(f),{type:'image/jpeg'});out.push({id:r.id,url:r.url,etapa,fecha:new Date().toISOString()})}
+    catch(e){flash(msgId,'Una foto no se subió: '+(e.message||e.code),true)}}
+  return out;
+}
+async function guardar(fn,msgId,okTxt){
+  if(!db){flash(msgId,'Sin conexión con el guardado.',true);return false}
+  try{await fn();flash(msgId,okTxt);return true}catch(e){flash(msgId,'No se guardó: '+(e.message||e.code||'error'),true);return false}
+}
+$('f-trabajo').addEventListener('submit',async e=>{e.preventDefault();
+  if(!$('t-cliente').value){flash('m-trabajo','Primero cargá un cliente en la pestaña Clientes.',true);return}
+  const fotos=await subirFotos([...$('t-fotos').files],document.querySelector('[name=t-etapa]:checked').value,'m-trabajo');
+  const d={estado:'En curso',fotos,cliente:$('t-cliente').value,fecha:$('t-fecha').value,desc:$('t-desc').value.trim(),tipo:document.querySelector('[name=t-tipo]:checked').value,horas:+$('t-horas').value||0,monto:+$('t-monto').value||0,creado:new Date().toISOString()};
+  if(await guardar(()=>db.collection('trabajos').add(d),'m-trabajo','Guardado.')){$('t-desc').value='';$('t-fotos').value='';$('t-monto').value='';$('t-horas').value=1}
+});
+$('f-pend').addEventListener('submit',async e=>{e.preventDefault();const txt=$('p-txt').value.trim();if(!txt)return;
+  if(await guardar(()=>db.collection('pendientes').add({txt,hecho:false,creado:new Date().toISOString()}),'m-trabajo','Pendiente agregado.'))$('p-txt').value=''});
+$('f-cliente').addEventListener('submit',async e=>{e.preventDefault();
+  const d={nombre:$('c-nombre').value.trim(),contacto:$('c-contacto').value.trim(),tel:$('c-tel').value.trim(),dir:$('c-dir').value.trim(),tipo:$('c-tipo').value,cuota:+$('c-cuota').value||0,cupo:+$('c-cupo').value||0,notas:$('c-notas').value.trim()};
+  const ok=await guardar(()=>editando?db.doc('clientes/'+editando).set(d):db.collection('clientes').add(d),'m-cliente',editando?'Cliente actualizado.':'Cliente guardado.');
+  if(ok)limpiarCliente();
+});
+function limpiarCliente(){editando=null;$('f-cliente').reset();$('c-titulo').textContent='Nuevo cliente';$('c-cancel').hidden=true}
+$('c-cancel').addEventListener('click',limpiarCliente);
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.edit){const c=clientes.find(x=>x.id===b.dataset.edit);editando=c.id;
+    $('c-nombre').value=c.nombre||'';$('c-contacto').value=c.contacto||'';$('c-tel').value=c.tel||'';$('c-dir').value=c.dir||'';$('c-tipo').value=c.tipo||'Eventual';$('c-cuota').value=c.cuota||'';$('c-cupo').value=c.cupo||'';$('c-notas').value=c.notas||'';
+    $('c-titulo').textContent='Editar cliente';$('c-cancel').hidden=false;$('f-cliente').scrollIntoView({behavior:'smooth'})}
+  if(b.dataset.editst){const x=stock.find(y=>y.id===b.dataset.editst);editSt=x.id;$('s-cod').value=x.cod||'';$('s-tipo').value=x.tipo||'PC armada';$('s-ubi').value=x.ubi||'';$('s-desc').value=x.desc||'';$('s-spec').value=x.spec||'';$('s-estado').value=x.estado||'Para reparar';$('s-origen').value=x.origen||'';$('s-costo').value=x.costo||'';$('s-rep').value=x.rep||'';$('s-precio').value=x.precio||'';$('s-caso').value=x.caso||'';$('s-notas').value=x.notas||'';$('s-titulo-h').textContent='Editar equipo';$('s-cancel').hidden=false;window.scrollTo(0,0)}
+  if(b.dataset.caso)abrirCaso(b.dataset.caso);
+  if(b.dataset.editmet){const m=metodos.find(x=>x.id===b.dataset.editmet);editMet=m.id;$('b-titulo').value=m.titulo||'';$('b-cuando').value=m.cuando||'';$('b-pasos').value=m.pasos||'';$('b-titulo-h').textContent='Editar metodología';$('b-cancel').hidden=false;window.scrollTo(0,0)}
+  if(b.dataset.masfoto){$('mas-fotos').dataset.t=b.dataset.masfoto;$('mas-fotos').click()}
+  if(b.dataset.hecho) guardar(()=>db.doc('pendientes/'+b.dataset.hecho).update({hecho:true}),'m-trabajo','Listo.');
+  if(b.dataset.deltrab){ if(b.dataset.confirm){guardar(()=>db.doc('trabajos/'+b.dataset.deltrab).delete(),'m-trabajo','Borrado.')} else {b.dataset.confirm=1;b.textContent='¿Seguro?';setTimeout(()=>{b.textContent='Borrar';delete b.dataset.confirm},3000)} }
+});
+
+$('mas-fotos').addEventListener('change',async e=>{const id=e.target.dataset.t,t=trabajos.find(x=>x.id===id);if(!t)return;
+  const nuevas=await subirFotos([...e.target.files],'después','m-trabajo');e.target.value='';
+  if(nuevas.length)guardar(()=>db.doc('trabajos/'+id).update({fotos:[...(t.fotos||[]),...nuevas]}),'m-trabajo','Fotos agregadas.')});
+render();
+(async()=>{
+  try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db){$('estado').textContent='sin conexión';$('offline').hidden=false;return}
+  $('estado').textContent='guardado en la nube';
+  try{assets=await window.claude.use('assets')}catch(e){assets=null}
+  try{sample=await window.claude.use('sample')}catch(e){sample=null}
+  db.collection('stock').onSnapshot(s=>{stock=s.docs.map(d=>({id:d.id,...d.data()}));render()},()=>{});
+  db.collection('metodos').onSnapshot(s=>{metodos=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.titulo||'').localeCompare(b.titulo||''));render()},()=>{});
+  const err=()=>{$('estado').textContent='error al leer'};
+  db.collection('clientes').onSnapshot(s=>{clientes=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.nombre||'').localeCompare(b.nombre||''));render()},err);
+  db.collection('trabajos').onSnapshot(s=>{trabajos=s.docs.map(d=>({id:d.id,...d.data()}));render()},err);
+  db.collection('pendientes').onSnapshot(s=>{pend=s.docs.map(d=>({id:d.id,...d.data()}));render()},err);
+  db.doc('ajustes/general').onSnapshot(s=>{ajustes=s.data()||{};render()},err);
+})();
+})();
+</script>
+
+</body></html>

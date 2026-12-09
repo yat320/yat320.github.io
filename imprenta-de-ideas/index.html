@@ -1,0 +1,1235 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/JvRxdwquGB5yhWPyqeHP1f (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Imprenta de ideas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Instrument+Sans:wght@400;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: hoja de imprenta risográfica. Arriba una mesa de trabajo con cuatro modos (tu idea, traer de Claude, idea de Claude, fusionar); abajo el lienzo grande y, al costado, la lectura del dibujo y tus láminas. En teléfono todo se apila. */
+:root{
+  --paper:#F3F2EE; --paper-2:#E5E4DF;
+  --ink:#1D2A3A; --ink-soft:#56616E;
+  --pink:#FF48B0; --yellow:#FFD200; --blue:#0078BF; --green:#00A95C; --orange:#FF6C2F;
+  --f-display:"Bagel Fat One", "Arial Black", Impact, system-ui, sans-serif;
+  --f-body:"Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --canvas-h:clamp(340px, 62vh, 660px);
+  color-scheme: light;
+}
+html,body{background:var(--paper);color:var(--ink)}
+body{font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:20px 32px}
+.wrap{max-width:1240px;margin:0 auto;display:grid;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-family:var(--f-display);font-weight:400;font-size:clamp(2.4rem, 7vw, 5rem);line-height:.88;margin:0;letter-spacing:-.01em}
+h1 .a{color:var(--blue);mix-blend-mode:multiply}
+h1 .b{color:var(--pink);mix-blend-mode:multiply;display:inline-block;transform:translate(-.04em,.03em)}
+.lede{max-width:48ch;margin:0;color:var(--ink-soft)}
+
+/* Mesa de trabajo con pestañas */
+.desk{border:2px solid var(--ink);background:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;border-bottom:2px solid var(--ink)}
+.tab{font:600 14px/1 var(--f-body);color:var(--ink);background:transparent;border:0;border-right:2px solid var(--ink);border-radius:0;padding:13px 16px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:none}
+.tab:hover{background:var(--paper-2);transform:none;box-shadow:none}
+.tab i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.tab[aria-selected="true"]{background:var(--c);}
+.tab[aria-selected="true"] i{background:var(--ink)}
+.tab:focus-visible{outline:3px solid var(--blue);outline-offset:-4px}
+@media (max-width:560px){.tab{flex:1 1 50%;border-bottom:2px solid var(--ink);justify-content:center}.tabs{border-bottom:0}}
+.panel{padding:16px;display:grid;gap:12px}
+[hidden]{display:none!important}
+.panel .hint{margin:0;color:var(--ink-soft);font-size:14px;max-width:80ch}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;align-items:stretch}
+@media (max-width:620px){.row{grid-template-columns:minmax(0,1fr)}}
+.actions{display:flex;flex-direction:column;gap:8px;justify-content:center}
+@media (max-width:620px){.actions{flex-direction:row;flex-wrap:wrap}}
+.lbl{font-family:var(--f-mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+textarea,input[type="text"]{font:17px/1.4 var(--f-body);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:2px;padding:12px 14px;width:100%;box-sizing:border-box}
+textarea{resize:vertical;min-height:58px}
+textarea::placeholder,input::placeholder{color:var(--ink-soft);opacity:.8}
+textarea:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.file{font-size:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.file input{font:14px var(--f-body);max-width:100%}
+
+button{font:600 14px/1 var(--f-body);color:var(--ink);background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:11px 18px;cursor:pointer;transition:transform .12s, box-shadow .12s;white-space:nowrap}
+button:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+button:active{transform:none;box-shadow:none}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--yellow)}
+button.small{padding:7px 12px;font-size:13px;border-width:1.5px}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{padding:7px 12px;font-size:13px;border-width:1.5px;font-weight:400}
+.chips button[aria-pressed="true"]{background:var(--blue);color:var(--paper)}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--ink);margin:0;flex:none}
+
+/* Ideas por dibujar y lista para fusionar */
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:300px;overflow:auto}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1.5px solid var(--ink);padding:9px 10px 9px 12px;background:var(--paper)}
+.list li .t{min-width:0}
+.list li .t strong{display:block;font-weight:600;font-size:14px;line-height:1.3}
+.list li .t span{display:block;font-size:12px;color:var(--ink-soft);font-family:var(--f-mono);letter-spacing:.04em}
+.list li .b{display:flex;gap:6px}
+.list.pick li{grid-template-columns:auto minmax(0,1fr);cursor:pointer}
+.list.pick li:has(input:checked){box-shadow:4px 4px 0 var(--orange)}
+.empty{margin:0;font-size:14px;color:var(--ink-soft)}
+.auto{border:2px solid var(--ink);padding:14px;display:grid;gap:10px;box-shadow:5px 5px 0 var(--green)}
+.auto h3{margin:0;font-size:16px;font-weight:600}
+.auto .meta{font-family:var(--f-mono);font-size:12px;color:var(--ink-soft);letter-spacing:.03em}
+.badge{font-family:var(--f-mono);font-size:11px;background:var(--ink);color:var(--paper);border-radius:999px;padding:1px 7px;line-height:1.5}
+
+.main{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{min-width:0}
+canvas{display:block;width:100%;height:var(--canvas-h);background-color:var(--paper);border:2px solid var(--ink);border-radius:2px;cursor:crosshair;touch-action:manipulation;
+  background-image:radial-gradient(var(--paper-2) 1px, transparent 1.2px);background-size:14px 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:12px}
+.status{margin-left:auto;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-soft);min-height:1.5em;max-width:100%}
+.status.busy::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:1px;animation:pulse 1s ease-in-out infinite alternate}
+@keyframes pulse{from{transform:scale(.6);background:var(--pink)}to{transform:scale(1.1);background:var(--blue)}}
+
+aside{min-width:0;display:grid;gap:16px}
+.h2{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px;color:var(--ink-soft);display:flex;justify-content:space-between;gap:8px}
+.reading{position:relative;border:2px solid var(--ink);padding:16px 16px 14px 20px;display:grid;gap:8px;box-shadow:6px 6px 0 var(--c, var(--pink))}
+.reading::before{content:"";position:absolute;left:-2px;top:-2px;bottom:-2px;width:8px;background:var(--c, var(--pink));mix-blend-mode:multiply}
+.reading h3{font-family:var(--f-display);font-weight:400;font-size:1.7rem;line-height:1;margin:0;text-wrap:balance}
+.reading .idea{margin:0;font-size:15px;line-height:1.4}
+.reading .from{margin:0;font-size:13px;color:var(--ink-soft)}
+.reading p.lect{margin:0;font-size:14px;line-height:1.45;color:var(--ink-soft);text-wrap:pretty}
+.chip{justify-self:start;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:3px 9px}
+.gallery{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-height:calc(var(--canvas-h) - 150px);min-height:120px;overflow:auto}
+.gallery li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:stretch;border:1.5px solid var(--ink);box-shadow:inset 6px 0 0 var(--c)}
+.gallery .open{border:0;border-radius:0;text-align:left;padding:9px 10px 9px 16px;display:grid;gap:2px;white-space:normal;line-height:1.3;background:transparent;min-width:0}
+.gallery .open:hover{transform:none;box-shadow:none;background:var(--paper-2)}
+.gallery .open strong{font-weight:600;font-size:14px}
+.gallery .open span{font-size:13px;color:var(--ink-soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gallery .open em{font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.gallery .del{border:0;border-left:1.5px solid var(--ink);border-radius:0;padding:0 12px;font-size:16px;font-weight:400;background:transparent;color:var(--ink-soft)}
+.gallery .del:hover{transform:none;box-shadow:none;background:var(--paper-2);color:var(--ink)}
+.where{font-size:12px;color:var(--ink-soft);margin:8px 0 0}
+.mural{display:grid;gap:14px;border-top:2px solid var(--ink);padding-top:18px}
+.mural-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.mural-head h2{font-family:var(--f-display);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);line-height:.95;margin:0}
+.mural-head h2 span{color:var(--green);mix-blend-mode:multiply}
+.mural-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.wall li{display:grid}
+.tile{display:grid;grid-template-rows:auto 1fr;align-content:start;gap:0;border:2px solid var(--ink);background:var(--paper);cursor:pointer;text-align:left;padding:0;border-radius:0;white-space:normal;font:inherit;color:inherit}
+.tile:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--c)}
+.tile canvas{width:100%;height:auto;aspect-ratio:4/3;border:0;border-bottom:2px solid var(--ink);cursor:pointer;max-width:100%}
+.tile .cap{display:grid;gap:2px;padding:9px 11px 11px}
+.tile em{font-style:normal;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft)}
+.tile strong{font-family:var(--f-display);font-weight:400;font-size:1.15rem;line-height:1.05}
+.tile span{font-size:13px;color:var(--ink-soft);line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tile.now{box-shadow:5px 5px 0 var(--c)}
+footer{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+footer i{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:-1px;mix-blend-mode:multiply}
+footer .mix{display:inline-flex;align-items:center}
+footer .mix i+i{margin-left:-4px}
+@media (prefers-reduced-motion:reduce){button{transition:none}.status.busy::before{animation:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1><span class="a">Imprenta</span><br><span class="b">de ideas</span></h1>
+    <p class="lede">Escribí tus ideas o traelas de tus charlas con Claude. Pedile a Claude que invente las suyas o fusioná dos láminas para que nazca una idea nueva. Cada idea estalla y se acomoda en el lienzo hasta quedar dibujada.</p>
+  </header>
+
+  <section class="desk" aria-label="Mesa de trabajo">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="tab-mia" aria-controls="p-mia" aria-selected="true" style="--c:var(--pink)"><i></i>Mi idea</button>
+      <button class="tab" role="tab" id="tab-traer" aria-controls="p-traer" aria-selected="false" style="--c:var(--green)"><i></i>Traer de Claude <span class="badge" id="tab-badge" hidden></span></button>
+      <button class="tab" role="tab" id="tab-claude" aria-controls="p-claude" aria-selected="false" style="--c:var(--blue)"><i></i>Idea de Claude</button>
+      <button class="tab" role="tab" id="tab-fusion" aria-controls="p-fusion" aria-selected="false" style="--c:var(--orange)"><i></i>Fusionar</button>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-mia" aria-labelledby="tab-mia">
+      <div class="row">
+        <textarea id="idea" rows="2" maxlength="600" aria-label="Tu idea" placeholder="Ej: dejar la oficina y abrir un bar de jazz frente al mar"></textarea>
+        <div class="actions">
+          <button type="button" class="primary" id="go">Dibujar mi idea</button>
+          <button type="button" id="again" disabled>Otra versión</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-traer" aria-labelledby="tab-traer" hidden>
+      <div class="auto">
+        <h3>Automático: tus sesiones de Claude Code</h3>
+        <p class="hint">La página revisa tus sesiones de Claude Code (también las que abriste desde la app), lee los títulos, los resúmenes y tus últimos mensajes, y Claude saca de ahí tus ideas. Solo lee sesiones nuevas o que cambiaron desde la última revisión. Los chats comunes de claude.ai no se pueden leer desde una página: para esos, usá el texto de abajo.</p>
+        <div class="bar" style="margin-top:0">
+          <button type="button" class="primary" id="scan">Revisar mis sesiones ahora</button>
+          <label class="check"><input type="checkbox" id="auto" checked> Revisar sola cada vez que abro la página</label>
+        </div>
+        <span class="meta" id="scan-meta">Todavía no revisé tus sesiones.</span>
+        <p class="hint" id="scan-msg" role="status" hidden></p>
+        <div class="bar" style="margin-top:0"><button type="button" class="small" id="perms" hidden>Revisar permisos</button></div>
+      </div>
+      <p class="hint">O pegá una conversación que tuviste con Claude, tus notas o una lista suelta. Claude encuentra tus ideas y las deja en fila para dibujarlas de a una. También podés subir tu exportación de claude.ai (Configuración → Privacidad → Exportar datos, archivo <code>conversations.json</code>); se leen solo tus mensajes y las conversaciones más recientes.</p>
+      <div class="row">
+        <textarea id="paste" rows="4" aria-label="Texto de donde sacar ideas" placeholder="Pegá acá una charla con Claude, notas o ideas sueltas…"></textarea>
+        <div class="actions">
+          <button type="button" class="primary" id="find">Encontrar ideas</button>
+        </div>
+      </div>
+      <label class="file"><span class="lbl">O subí un archivo</span><input type="file" id="file" accept=".txt,.md,.json,text/plain,application/json"></label>
+      <div>
+        <div class="h2"><span>Ideas por dibujar</span><span id="pend-count"></span></div>
+        <ul class="list" id="pending"></ul>
+        <p class="empty" id="pend-empty">Todavía no hay ideas en fila.</p>
+        <div class="bar" style="margin-top:10px"><button type="button" class="small" id="next" hidden>Dibujar la siguiente</button></div>
+      </div>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-claude" aria-labelledby="tab-claude" hidden>
+      <p class="hint">Claude inventa una idea propia y la dibuja. Podés darle un tema o dejarlo libre.</p>
+      <div class="row">
+        <input type="text" id="tema" maxlength="140" aria-label="Tema opcional" placeholder="Tema opcional: el barrio, el invierno, mi trabajo, la música…">
+        <div class="actions"><button type="button" class="primary" id="imagine">Que Claude imagine</button></div>
+      </div>
+      <div class="chips" role="group" aria-label="Tipo de idea" id="kinds">
+        <button type="button" aria-pressed="true" data-k="cualquier cosa">Lo que salga</button>
+        <button type="button" aria-pressed="false" data-k="un invento">Un invento</button>
+        <button type="button" aria-pressed="false" data-k="una historia o un cuento">Una historia</button>
+        <button type="button" aria-pressed="false" data-k="un proyecto artístico">Un proyecto artístico</button>
+        <button type="button" aria-pressed="false" data-k="un negocio o emprendimiento">Un negocio</button>
+        <button type="button" aria-pressed="false" data-k="algo para hacer mañana mismo">Algo para mañana</button>
+      </div>
+      <label class="check"><input type="checkbox" id="inspire" checked> Que se inspire en mis láminas</label>
+    </div>
+
+    <div class="panel" role="tabpanel" id="p-fusion" aria-labelledby="tab-fusion" hidden>
+      <p class="hint">Elegí 2 o 3 láminas. Claude busca qué tienen en común por debajo y hace nacer una idea nueva, con un dibujo que mezcla formas de las originales.</p>
+      <ul class="list pick" id="fuse-list"></ul>
+      <p class="empty" id="fuse-empty">Necesitás al menos dos láminas para fusionar. Dibujá algunas ideas primero.</p>
+      <div class="bar" style="margin-top:0"><button type="button" class="primary" id="fuse" disabled>Fusionar ideas</button><span class="lbl" id="fuse-n">0 elegidas</span></div>
+    </div>
+  </section>
+
+  <div class="main">
+    <section class="stage" aria-label="Lienzo">
+      <canvas id="cv" aria-label="Lienzo: muestra tus ideas dibujadas. Hacé clic para sumar estallidos de formas."></canvas>
+      <div class="bar">
+        <label class="check"><input type="checkbox" id="overlay"> Imprimir encima del dibujo anterior</label>
+        <button type="button" class="small" id="clear">Limpiar lienzo</button>
+        <button type="button" class="small" id="save" hidden>Guardar lámina</button>
+        <button type="button" class="small" id="open-mural">Ver mural</button>
+        <button type="button" class="small" id="stop" hidden>Cancelar</button>
+        <span class="status" id="status" role="status"></span>
+      </div>
+    </section>
+
+    <aside>
+      <div>
+        <div class="h2"><span>Lectura del dibujo</span></div>
+        <article class="reading" id="reading">
+          <span class="chip" id="r-chip">Ejemplo</span>
+          <h3 id="r-title">—</h3>
+          <p class="idea" id="r-idea"></p>
+          <p class="from" id="r-from" hidden></p>
+          <p class="lect" id="r-lect"></p>
+        </article>
+      </div>
+      <div>
+        <div class="h2"><span>Tus láminas</span><span id="g-count"></span></div>
+        <ul class="gallery" id="gallery"></ul>
+        <p class="empty" id="g-empty">Las ideas que dibujes quedan acá. Tocá una para volver a imprimirla.</p>
+        <p class="where" id="where">Guardadas en este navegador.</p>
+      </div>
+    </aside>
+  </div>
+
+  <section class="mural" id="mural" aria-label="Mural de láminas" hidden>
+    <div class="mural-head">
+      <h2>Mural de <span>ideas</span></h2>
+      <div class="mural-tools">
+        <div class="chips" role="group" aria-label="Qué láminas mostrar" id="mfilter">
+          <button type="button" aria-pressed="true" data-f="importada">De mis sesiones</button>
+          <button type="button" aria-pressed="false" data-f="fusion">Fusiones</button>
+          <button type="button" aria-pressed="false" data-f="mia">Mías</button>
+          <button type="button" aria-pressed="false" data-f="claude">De Claude</button>
+          <button type="button" aria-pressed="false" data-f="all">Todas</button>
+        </div>
+        <button type="button" class="primary small" id="play">Pasar como presentación</button>
+        <button type="button" class="small" id="close-mural">Cerrar mural</button>
+      </div>
+    </div>
+    <ul class="wall" id="wall"></ul>
+    <p class="empty" id="wall-empty" hidden>No hay láminas de este tipo todavía.</p>
+  </section>
+
+  <footer>
+    <span class="mix"><i style="background:var(--pink)"></i><i style="background:var(--yellow)"></i></span><span>Rosa + amarillo = rojo</span>
+    <span class="mix"><i style="background:var(--yellow)"></i><i style="background:var(--blue)"></i></span><span>Amarillo + azul = verde</span>
+    <span class="mix"><i style="background:var(--pink)"></i><i style="background:var(--blue)"></i></span><span>Rosa + azul = violeta</span>
+    <span>· Sobreimpresión en multiply · Registro ±2 px</span>
+  </footer>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = getComputedStyle(document.documentElement);
+  const INKS = {
+    rosa: css.getPropertyValue('--pink').trim(), amarillo: css.getPropertyValue('--yellow').trim(),
+    azul: css.getPropertyValue('--blue').trim(), verde: css.getPropertyValue('--green').trim(),
+    naranja: css.getPropertyValue('--orange').trim()
+  };
+  const INK_KEYS = Object.keys(INKS);
+  const DISPLAY = '"Bagel Fat One", "Arial Black", Impact, sans-serif';
+  const TAU = Math.PI*2;
+  let W = 0, H = 0, DPR = 1;
+  const minWH = () => Math.min(W, H);
+  let rand = Math.random;
+  const rnd = (a,b) => a + rand()*(b-a);
+  const pick = a => a[Math.floor(rand()*a.length)];
+
+  /* ---------- Pictogramas: cada uno dibujado en un cuadrado unitario centrado ---------- */
+  const ICON = {
+    circulo(g,f){ g.arc(0,0,.5,0,TAU); f(); },
+    anillo(g,f,s){ g.lineWidth*=1.6; g.arc(0,0,.44,0,TAU); s(); },
+    triangulo(g,f){ g.moveTo(0,-.5); g.lineTo(.5,.4); g.lineTo(-.5,.4); g.closePath(); f(); },
+    cuadrado(g,f){ g.rect(-.42,-.42,.84,.84); f(); },
+    media_luna(g,f){ g.arc(0,0,.5,Math.PI*.5,Math.PI*1.5); g.closePath(); f(); },
+    garabato(g,f,s){ g.moveTo(-.5,0); for (let i=1;i<=6;i++) g.quadraticCurveTo(-.5+(i-.5)/6,(i%2?-1:1)*.25,-.5+i/6,0); s(); },
+    trama(g){ const st=.16; for (let y=-.48;y<=.49;y+=st) for (let x=-.48;x<=.49;x+=st){ const d=Math.hypot(x,y)/.55; if (d>1) continue; const r=st*.4*(1-d*.8); g.moveTo(x+r,y); g.arc(x,y,r,0,TAU); } g.fill(); },
+    barra(g){ g.rect(-.5,-.07,1,.14); g.fill(); },
+    sol(g,f,s){ g.arc(0,0,.26,0,TAU); f(); g.beginPath(); for (let i=0;i<12;i++){ const a=i*TAU/12; g.moveTo(Math.cos(a)*.35,Math.sin(a)*.35); g.lineTo(Math.cos(a)*.5,Math.sin(a)*.5); } s(); },
+    luna(g,f){ g.moveTo(.1,-.46); g.bezierCurveTo(-.6,-.4,-.6,.4,.1,.46); g.bezierCurveTo(-.28,.28,-.28,-.28,.1,-.46); g.closePath(); f(); },
+    estrella(g,f){ for (let i=0;i<10;i++){ const r=i%2?.21:.5, a=i*Math.PI/5-Math.PI/2; g.lineTo(Math.cos(a)*r,Math.sin(a)*r); } g.closePath(); f(); },
+    nube(g,f){ for (const [x,y,r] of [[-.26,.06,.19],[0,-.06,.27],[.26,.06,.19]]){ g.moveTo(x+r,y); g.arc(x,y,r,0,TAU); } g.rect(-.26,.04,.52,.21); f(); },
+    gota(g,f){ g.moveTo(0,-.5); g.bezierCurveTo(.36,-.05,.36,.45,0,.45); g.bezierCurveTo(-.36,.45,-.36,-.05,0,-.5); g.closePath(); f(); },
+    ola(g,f,s){ for (const y of [-.14,.14]){ g.moveTo(-.5,y); for (let i=1;i<=4;i++) g.quadraticCurveTo(-.5+(i-.5)*.25,y+(i%2?-.16:.16),-.5+i*.25,y); } s(); },
+    montana(g,f){ g.moveTo(-.5,.4); g.lineTo(-.12,-.36); g.lineTo(.24,.4); g.closePath(); g.moveTo(-.02,.4); g.lineTo(.24,-.08); g.lineTo(.5,.4); g.closePath(); f(); },
+    arbol(g,f){ g.rect(-.06,.02,.12,.46); g.moveTo(.32,-.16); g.arc(0,-.16,.32,0,TAU); f(); },
+    flor(g,f,s){ for (let i=0;i<5;i++){ const a=i*TAU/5-Math.PI/2, x=Math.cos(a)*.2, y=Math.sin(a)*.2-.12; g.moveTo(x+.15,y); g.arc(x,y,.15,0,TAU); } f(); g.beginPath(); g.moveTo(0,.05); g.quadraticCurveTo(.08,.3,0,.5); s(); },
+    casa(g,f){ g.moveTo(-.44,0); g.lineTo(0,-.42); g.lineTo(.44,0); g.lineTo(.34,0); g.lineTo(.34,.44); g.lineTo(-.34,.44); g.lineTo(-.34,0); g.closePath(); f(); },
+    ciudad(g,f){ for (const [x,y,w,h] of [[-.5,-.05,.2,.55],[-.3,-.4,.22,.9],[-.08,-.15,.18,.65],[.1,-.3,.22,.8],[.32,.05,.18,.45]]) g.rect(x,y,w,h); f(); },
+    persona(g,f){ g.moveTo(.13,-.32); g.arc(0,-.32,.13,0,TAU); g.moveTo(-.26,.48); g.lineTo(-.2,-.04); g.quadraticCurveTo(0,-.2,.2,-.04); g.lineTo(.26,.48); g.closePath(); f(); },
+    corazon(g,f){ g.moveTo(0,.44); g.bezierCurveTo(-.62,0,-.32,-.58,0,-.2); g.bezierCurveTo(.32,-.58,.62,0,0,.44); g.closePath(); f(); },
+    ojo(g,f,s){ g.moveTo(-.5,0); g.quadraticCurveTo(0,-.48,.5,0); g.quadraticCurveTo(0,.48,-.5,0); s(); g.beginPath(); g.arc(0,0,.15,0,TAU); g.fill(); },
+    pez(g,f){ g.ellipse(-.08,0,.34,.2,0,0,TAU); g.moveTo(.2,0); g.lineTo(.5,-.22); g.lineTo(.5,.22); g.closePath(); f(); },
+    pajaro(g,f,s){ g.moveTo(-.5,.05); g.quadraticCurveTo(-.25,-.32,0,.08); g.quadraticCurveTo(.25,-.32,.5,.05); s(); },
+    gato(g,f){ g.moveTo(.34,.1); g.arc(0,.1,.34,0,TAU); g.moveTo(-.33,-.02); g.lineTo(-.28,-.46); g.lineTo(-.04,-.22); g.closePath(); g.moveTo(.04,-.22); g.lineTo(.28,-.46); g.lineTo(.33,-.02); g.closePath(); f(); },
+    rayo(g,f){ g.moveTo(.1,-.5); g.lineTo(-.26,.06); g.lineTo(0,.06); g.lineTo(-.1,.5); g.lineTo(.28,-.08); g.lineTo(.03,-.08); g.closePath(); f(); },
+    fuego(g,f){ g.moveTo(0,-.5); g.bezierCurveTo(.38,-.12,.42,.2,.26,.38); g.quadraticCurveTo(0,.54,-.26,.38); g.bezierCurveTo(-.42,.18,-.24,-.04,-.06,-.12); g.quadraticCurveTo(.06,-.3,0,-.5); g.closePath(); f(); },
+    espiral(g,f,s){ for (let t=0;t<=4*Math.PI;t+=.15){ const r=.03+t*.036; g.lineTo(Math.cos(t)*r,Math.sin(t)*r); } s(); },
+    flecha(g,f,s){ g.moveTo(-.48,0); g.lineTo(.22,0); s(); g.beginPath(); g.moveTo(.5,0); g.lineTo(.16,-.22); g.lineTo(.16,.22); g.closePath(); g.fill(); },
+    llave(g,f,s){ g.arc(-.3,0,.17,0,TAU); g.moveTo(-.13,0); g.lineTo(.48,0); g.moveTo(.32,0); g.lineTo(.32,.16); g.moveTo(.44,0); g.lineTo(.44,.12); s(); },
+    libro(g,f){ g.moveTo(0,-.28); g.quadraticCurveTo(-.24,-.42,-.48,-.3); g.lineTo(-.48,.36); g.quadraticCurveTo(-.24,.24,0,.38); g.closePath(); g.moveTo(.03,-.28); g.quadraticCurveTo(.26,-.42,.48,-.3); g.lineTo(.48,.36); g.quadraticCurveTo(.26,.24,.03,.38); g.closePath(); f(); },
+    bombilla(g,f,s){ g.arc(0,-.14,.3,0,TAU); g.rect(-.12,.1,.24,.2); f(); g.beginPath(); g.moveTo(-.1,.38); g.lineTo(.1,.38); g.moveTo(-.07,.46); g.lineTo(.07,.46); s(); },
+    barco(g,f,s){ g.moveTo(-.48,.14); g.lineTo(.48,.14); g.lineTo(.32,.4); g.lineTo(-.32,.4); g.closePath(); g.moveTo(.03,-.46); g.lineTo(.36,.06); g.lineTo(.03,.06); g.closePath(); f(); g.beginPath(); g.moveTo(-.02,-.46); g.lineTo(-.02,.14); s(); },
+    cohete(g,f){ g.moveTo(0,-.5); g.bezierCurveTo(.22,-.3,.2,.1,.14,.3); g.lineTo(-.14,.3); g.bezierCurveTo(-.2,.1,-.22,-.3,0,-.5); g.closePath(); g.moveTo(-.14,.06); g.lineTo(-.14,.3); g.lineTo(-.3,.42); g.closePath(); g.moveTo(.14,.06); g.lineTo(.3,.42); g.lineTo(.14,.3); g.closePath(); f(); },
+    planeta(g,f,s){ g.arc(0,0,.28,0,TAU); f(); g.beginPath(); g.ellipse(0,0,.5,.13,-.35,0,TAU); s(); },
+    reloj(g,f,s){ g.arc(0,0,.42,0,TAU); s(); g.beginPath(); g.moveTo(0,0); g.lineTo(0,-.28); g.moveTo(0,0); g.lineTo(.2,.08); s(); },
+    nota(g,f,s){ g.ellipse(-.14,.32,.17,.12,-.4,0,TAU); g.fill(); g.beginPath(); g.moveTo(.02,.3); g.lineTo(.02,-.46); g.quadraticCurveTo(.12,-.2,.36,-.16); s(); },
+    taza(g,f,s){ g.moveTo(-.34,-.1); g.lineTo(.24,-.1); g.lineTo(.18,.42); g.lineTo(-.28,.42); g.closePath(); f(); g.beginPath(); g.arc(.25,.12,.13,-Math.PI/2,Math.PI/2); g.moveTo(-.12,-.22); g.quadraticCurveTo(-.2,-.34,-.1,-.48); g.moveTo(.04,-.22); g.quadraticCurveTo(-.04,-.34,.06,-.48); s(); }
+  };
+  const FORMAS = Object.keys(ICON);
+  const DECOR = ['circulo','anillo','triangulo','cuadrado','garabato','estrella','trama','barra','media_luna'];
+
+  function drawEl(g, el, x, y, k, rot, color, alpha, outline){
+    const size = el.s * minWH() * k;
+    if (size < 1) return;
+    g.save();
+    g.translate(x, y); g.rotate(rot);
+    g.globalCompositeOperation = 'multiply';
+    g.globalAlpha = alpha; g.fillStyle = color; g.strokeStyle = color;
+    if (el.f === 'palabra'){
+      let px = size;
+      g.font = `${Math.round(px)}px ${DISPLAY}`;
+      const w = g.measureText(el.texto).width;
+      if (w > W*.86){ px *= (W*.86)/w; g.font = `${Math.round(px)}px ${DISPLAY}`; }
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      if (outline){ g.lineWidth = 2; g.strokeText(el.texto, 0, 0); } else g.fillText(el.texto, 0, 0);
+      g.restore(); return;
+    }
+    g.scale(size, size);
+    g.lineWidth = Math.max(.075, 2.2/size); g.lineCap = 'round'; g.lineJoin = 'round';
+    const f = (outline || el.c) ? () => g.stroke() : () => g.fill();
+    g.beginPath();
+    (ICON[el.f] || ICON.circulo)(g, f, () => g.stroke());
+    g.restore();
+  }
+
+  /* ---------- Lienzo ---------- */
+  function resize(){
+    const r = cv.getBoundingClientRect();
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    const old = document.createElement('canvas');
+    old.width = layer.width; old.height = layer.height;
+    if (layer.width) old.getContext('2d').drawImage(layer, 0, 0);
+    W = r.width; H = r.height;
+    for (const c of [cv, layer]){ c.width = Math.round(W*DPR); c.height = Math.round(H*DPR); }
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    lctx.setTransform(1,0,0,1,0,0);
+    if (old.width) lctx.drawImage(old, 0, 0);
+    lctx.setTransform(DPR,0,0,DPR,0,0);
+  }
+  let anims = [], confetti = [], rings = [];
+  function clearLayer(){
+    lctx.save(); lctx.setTransform(1,0,0,1,0,0); lctx.clearRect(0,0,layer.width,layer.height); lctx.restore();
+    anims = []; confetti = []; rings = [];
+  }
+  const easeOut = t => 1 - Math.pow(1-t, 3);
+  const easeBack = t => { const c = 1.7; return 1 + (c+1)*Math.pow(t-1,3) + c*Math.pow(t-1,2); };
+  const otherInk = k => pick(INK_KEYS.filter(x => x !== k));
+
+  function stampItem(it){
+    drawEl(lctx, it.el, it.tx, it.ty, 1, it.rot, it.color, it.alpha);
+    if (it.ghost) drawEl(lctx, it.el, it.tx+it.gx, it.ty+it.gy, 1, it.rot, INKS[it.ghost], .85, true);
+  }
+
+  // Cada elemento sale disparado desde un origen y se acomoda en su lugar.
+  // Con varios orígenes (fusión) los elementos se reparten entre ellos y chocan en el medio.
+  function launch(scene, origins){
+    const now = performance.now();
+    rand = Math.random;
+    scene.elementos.forEach((el, i) => {
+      const [ox, oy] = origins[i % origins.length];
+      const tx = el.x*W, ty = el.y*H;
+      const a = Math.atan2(ty-oy, tx-ox) + rnd(-1, 1);
+      const push = rnd(.3, .65) * minWH();
+      const it = {
+        el, tx, ty, x0: ox, y0: oy,
+        cx: tx + Math.cos(a)*push, cy: ty + Math.sin(a)*push,
+        t0: now + i*55, dur: rnd(850, 1300),
+        rot: (el.r||0)*Math.PI/180, spin: rnd(-3.5, 3.5),
+        color: INKS[el.t], alpha: el.f === 'palabra' ? .95 : rnd(.82, .95),
+        ghost: rand() < .3 ? otherInk(el.t) : null, gx: rnd(-2.5,2.5), gy: rnd(-2.5,2.5)
+      };
+      if (reduce) stampItem(it); else anims.push(it);
+    });
+    origins.forEach(([x, y]) => sparks(x, y, Math.round(34/origins.length) + 6, scene.elementos[0]?.t));
+  }
+
+  function sparks(x, y, n, base){
+    for (let i=0;i<n;i++){
+      const a = rnd(0,TAU), sp = rnd(2,12);
+      const p = { x, y, vx: Math.cos(a)*sp, vy: Math.sin(a)*sp - rnd(0,2), rot: rnd(0,TAU), vr: rnd(-.2,.2),
+        el: { f: pick(DECOR), s: rnd(8, 26)/Math.max(1, minWH()) }, ink: rand()<.5 && base ? base : pick(INK_KEYS), alpha: rnd(.7,.9), life: 0 };
+      if (reduce){ p.x += p.vx*12; p.y += p.vy*12; drawEl(lctx, p.el, p.x, p.y, 1, p.rot, INKS[p.ink], p.alpha); }
+      else confetti.push(p);
+    }
+    if (!reduce) rings.push({ x, y, r: 4, ink: INKS[base] || INKS.rosa, a: 1 });
+  }
+
+  function tick(now){
+    ctx.clearRect(0,0,W,H);
+    ctx.drawImage(layer, 0, 0, W, H);
+    for (const r of rings){
+      r.r += (Math.max(W,H)*.35 - r.r)*.1; r.a *= .9;
+      ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = r.a; ctx.strokeStyle = r.ink; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(r.x, r.y, r.r, 0, TAU); ctx.stroke(); ctx.restore();
+    }
+    rings = rings.filter(r => r.a > .03);
+    const keep = [];
+    for (const it of anims){
+      const p = (now - it.t0) / it.dur;
+      if (p < 0){ keep.push(it); continue; }
+      if (p >= 1){ stampItem(it); continue; }
+      const u = easeOut(p), v = 1-u;
+      const x = v*v*it.x0 + 2*v*u*it.cx + u*u*it.tx;
+      const y = v*v*it.y0 + 2*v*u*it.cy + u*u*it.ty;
+      drawEl(ctx, it.el, x, y, .15 + .85*easeBack(Math.min(1, p*1.1)), it.rot + it.spin*v, it.color, it.alpha);
+      keep.push(it);
+    }
+    anims = keep;
+    const live = [];
+    for (const p of confetti){
+      p.vx *= .93; p.vy = p.vy*.93 + .12; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.vr *= .95; p.life++;
+      if (p.x < 0 || p.x > W){ p.vx *= -.5; p.x = Math.max(0, Math.min(W, p.x)); }
+      if (p.y > H){ p.vy *= -.4; p.y = H; }
+      if (p.life > 22 && Math.hypot(p.vx, p.vy) < .9) drawEl(lctx, p.el, p.x, p.y, 1, p.rot, INKS[p.ink], p.alpha);
+      else { drawEl(ctx, p.el, p.x, p.y, 1, p.rot, INKS[p.ink], p.alpha); live.push(p); }
+    }
+    confetti = live;
+    requestAnimationFrame(tick);
+  }
+
+  /* ---------- Escena de ejemplo ---------- */
+  const EJEMPLO = {
+    id: 'ejemplo', kind: 'lamina', source: 'ejemplo', drawnBy: 'claude',
+    idea: 'Dejar la ciudad para abrir una panadería frente al mar',
+    scene: {
+      titulo: 'Pan con olor a sal',
+      lectura: 'La ciudad queda atrás, en azul y a la izquierda. La flecha rosa cruza hacia la costa, donde el sol calienta la casa nueva y la taza del desayuno. Las olas se imprimen debajo de todo: el mar tiñe la vida nueva.',
+      elementos: [
+        {f:'ciudad',x:.17,y:.36,s:.34,t:'azul',r:0},{f:'trama',x:.3,y:.6,s:.22,t:'amarillo',r:0},
+        {f:'garabato',x:.14,y:.66,s:.18,t:'verde',r:18},{f:'flecha',x:.44,y:.38,s:.3,t:'rosa',r:12},
+        {f:'pajaro',x:.47,y:.17,s:.1,t:'azul',r:-6},{f:'pajaro',x:.56,y:.22,s:.07,t:'azul',r:4},
+        {f:'circulo',x:.79,y:.24,s:.2,t:'rosa',r:0},{f:'sol',x:.8,y:.23,s:.34,t:'amarillo',r:0},
+        {f:'casa',x:.66,y:.57,s:.3,t:'naranja',r:0},{f:'taza',x:.84,y:.6,s:.14,t:'rosa',r:-8},
+        {f:'ola',x:.52,y:.82,s:.52,t:'azul',r:0},{f:'ola',x:.24,y:.88,s:.34,t:'verde',r:0},
+        {f:'estrella',x:.58,y:.1,s:.06,t:'rosa',r:10},{f:'estrella',x:.93,y:.45,s:.05,t:'verde',r:0},
+        {f:'gota',x:.08,y:.82,s:.06,t:'azul',r:0},{f:'palabra',texto:'MAR',x:.86,y:.84,s:.15,t:'rosa',r:-6}
+      ]
+    }
+  };
+
+  /* ---------- Pedidos a Claude ---------- */
+  const DRAW_RULES = `Cómo dibujar:
+Formas disponibles (usá solo estas): ${FORMAS.join(', ')}; y "palabra" (texto corto en el campo "texto", máximo 2 palabras).
+Tintas: rosa, amarillo, azul, verde, naranja. Se imprimen en multiply: superponer tintas crea colores nuevos (amarillo+azul=verde, rosa+amarillo=rojo, rosa+azul=violeta). Aprovechá las superposiciones para decir algo.
+Coordenadas: x e y van de 0 a 1 (0,0 es arriba a la izquierda; el lienzo es más ancho que alto). "s" es el tamaño relativo al lado corto del lienzo, de 0.04 a 0.6 (en "palabra", s es la altura de la letra, entre 0.08 y 0.2). "r" es la rotación en grados. "contorno": true dibuja solo la línea.
+Componé entre 12 y 24 elementos: uno o dos protagonistas grandes, elementos medianos que cuenten la relación o el conflicto, y detalles chicos que den ritmo (garabato, trama, estrella, barra). Usá la posición para contar: lo que queda atrás y lo que viene, arriba y abajo, cerca y lejos. Usá entre 0 y 2 palabras. Dejá aire, no amontones todo en el centro y mantené todo entre 0.06 y 0.94.
+El dibujo tiene que expresar la idea con metáforas visuales: que se entienda qué se siente o qué se busca, no solo los objetos que se nombran.`;
+  const SCENE_JSON = `"titulo":"nombre corto y poético, máximo 5 palabras","lectura":"2 o 3 frases en castellano rioplatense que expliquen qué representa cada parte del dibujo","elementos":[{"f":"sol","x":0.72,"y":0.25,"s":0.3,"t":"amarillo","r":0},{"f":"palabra","texto":"VOLVER","x":0.5,"y":0.86,"s":0.13,"t":"rosa","r":-4}]`;
+  const shapesOf = l => [...new Set(l.scene.elementos.map(e => e.f === 'palabra' ? `palabra "${e.texto}"` : e.f))].join(', ');
+
+  const P_DRAW = idea => `Sos ilustrador de afiches risográficos. Convertí esta idea en una composición visual.
+
+Idea: """${idea}"""
+
+${DRAW_RULES}
+
+Respondé solo con JSON con esta forma:
+{${SCENE_JSON}}`;
+
+  const P_OWN = (tema, tipo, inspo) => `Sos una mente creativa con ideas propias, y además ilustrador de afiches risográficos.
+Primero tené UNA idea original tuya. Tipo de idea: ${tipo}. ${tema ? `Tema: """${tema}""".` : 'Tema libre.'} Que sea concreta, sorprendente y con algo de ternura o de humor; evitá los lugares comunes y las ideas que se le ocurrirían a cualquiera.
+${inspo.length ? `Estas son ideas que la persona ya dibujó. Podés dialogar con ellas, responderles o llevarlas a otro lugar, pero no las repitas:\n${inspo.map(i => '- ' + i).join('\n')}\n` : ''}
+Después dibujala.
+
+${DRAW_RULES}
+
+Respondé solo con JSON con esta forma:
+{"idea":"tu idea en una o dos frases, contada de forma directa",${SCENE_JSON}}`;
+
+  const P_FUSE = parents => `Sos una mente creativa y además ilustrador de afiches risográficos.
+Fusioná estas ideas en UNA idea nueva que no existiría sin la mezcla. No las sumes ni las pongas una al lado de la otra: buscá qué tienen en común por debajo o qué tensión hay entre ellas, y hacé nacer algo distinto, concreto y sorprendente.
+
+${parents.map((p, i) => `Idea ${'ABC'[i]}: """${p.idea}""" (su dibujo usaba: ${shapesOf(p)})`).join('\n')}
+
+Después dibujá la idea nueva. Usá algunas formas de los dibujos originales, transformadas o cambiadas de lugar, y sumá otras nuevas.
+
+${DRAW_RULES}
+
+Respondé solo con JSON con esta forma:
+{"idea":"la idea nueva en una o dos frases","de_donde":"una frase corta: qué tomó de cada idea",${SCENE_JSON}}`;
+
+  const P_FIND = text => `Este texto viene de conversaciones de una persona con Claude, o de sus notas. Encontrá las ideas propias de la persona: proyectos, deseos, planes, inventos, historias, cosas que quiere hacer, crear o cambiar en su vida.
+Ignorá pedidos técnicos puntuales sin carga personal (arreglar un error, traducir un texto) y las respuestas del asistente, salvo que la persona las haya adoptado como propias. Máximo 15 ideas, sin repetir.
+
+Texto:
+"""
+${text}
+"""
+
+Respondé solo con JSON con esta forma:
+{"ideas":[{"idea":"la idea en primera persona, máximo 25 palabras","de":"de qué charla o contexto sale, máximo 6 palabras"}]}`;
+
+  const clamp = (v,a,b,d) => Number.isFinite(v) ? Math.min(b, Math.max(a, v)) : d;
+  function cleanScene(raw){
+    if (!raw || !Array.isArray(raw.elementos)) return null;
+    const els = raw.elementos
+      .filter(e => e && (ICON[e.f] || (e.f === 'palabra' && e.texto)))
+      .slice(0, 32)
+      .map(e => {
+        const o = { f: e.f, x: clamp(+e.x, .03, .97, .5), y: clamp(+e.y, .03, .97, .5),
+          s: clamp(+e.s, .03, .65, .15), t: INKS[e.t] ? e.t : 'azul', r: clamp(+e.r, -360, 360, 0), c: e.contorno === true };
+        if (e.f === 'palabra') o.texto = String(e.texto).slice(0, 20);
+        return o;
+      });
+    if (!els.length) return null;
+    return { titulo: String(raw.titulo || 'Sin título').slice(0, 60), lectura: String(raw.lectura || '').slice(0, 500), elementos: els };
+  }
+
+  /* ---------- Sin Claude: palabras clave → pictogramas ---------- */
+  const KEYS = {
+    sol:['sol','verano','calor','dia','luz','brillo'], luna:['luna','noche','dormir','sueno','suenos','sonar'], estrella:['estrella','cielo','deseo','brillar','magia'],
+    nube:['nube','aire','viento','pensar','pensamiento','duda','dudas'], gota:['lluvia','llorar','lagrima','agua','gota','triste','tristeza'],
+    ola:['mar','ola','olas','playa','oceano','rio','nadar','costa','surf'], montana:['montana','sierra','subir','aventura','cumbre','desafio','escalar'],
+    arbol:['arbol','bosque','naturaleza','raiz','raices','crecer','planta','campo'], flor:['flor','jardin','primavera','florecer','huerta'],
+    casa:['casa','hogar','familia','barrio','volver','mudar','mudarme','mudanza'], persona:['persona','gente','yo','amigo','amiga','amigos','alguien','abuela','abuelo','nino','nina','mama','papa','hijo','hija','equipo'],
+    corazon:['amor','corazon','amar','carino','pareja','beso','enamorar'], ojo:['ver','mirar','ojo','ojos','observar','foto','fotos','fotografia','vision'],
+    pez:['pez','peces','pescar','pulpo','acuario'], pajaro:['pajaro','volar','libertad','libre','vuelo','ave','emigrar'], rayo:['energia','rayo','tormenta','fuerza','rapido','urgente','estres'],
+    espiral:['caos','espiral','vueltas','loco','locura','confusion','ansiedad'], flecha:['futuro','avanzar','meta','objetivo','direccion','camino','cambio','cambiar','dejar','salir'],
+    llave:['secreto','llave','abrir','solucion','clave','puerta','oportunidad'], libro:['libro','leer','historia','cuento','escribir','escuela','aprender','estudiar','novela'],
+    bombilla:['idea','ideas','crear','creatividad','inventar','invento','proyecto','emprender','emprendimiento','negocio'], barco:['barco','navegar','viajar','viaje','puerto','pescador','velero'],
+    cohete:['cohete','espacio','lanzar','despegar','startup','escalar'], planeta:['planeta','mundo','tierra','universo','global','pais','paises'],
+    reloj:['tiempo','reloj','tarde','esperar','hora','horas','rutina','paciencia'], nota:['musica','cancion','cantar','sonido','banda','bailar','jazz','guitarra','tocar'],
+    taza:['mate','cafe','te','desayuno','charla','merienda','bar','panaderia','cafeteria','cocina','cocinar'], gato:['gato','gata','gatos','mascota','michi','perro','perra'],
+    ciudad:['ciudad','edificio','trabajo','oficina','calle','empresa'], fuego:['fuego','pasion','fogata','quemar','asado','ganas','motivacion']
+  };
+  const STOP = new Set('el la los las un una unos unas de del al a y o que en con por para mi mis me te se su sus es ser estar muy mas pero como lo le les ya no si mi tu yo quiero quisiera algo todo toda'.split(' '));
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  function hash(s){ let h = 2166136261; for (const ch of s){ h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function mulberry(a){ return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const NICE = { montana: 'montaña', corazon: 'corazón', pajaro: 'pájaro', arbol: 'árbol', media_luna: 'media luna' };
+
+  function localScene(idea, variant){
+    rand = mulberry(hash(idea) + variant*7919);
+    const words = norm(idea).split(/[^a-zñ]+/).filter(Boolean);
+    const found = [];
+    for (const w of words){
+      for (const [icon, list] of Object.entries(KEYS)){
+        if (found.includes(icon)) continue;
+        if (list.some(k => w === k || (k.length >= 4 && w.startsWith(k)) || w === k+'s' || w === k+'es')) found.push(icon);
+      }
+    }
+    const icons = found.slice(0, 5);
+    const els = [];
+    const base = pick(INK_KEYS);
+    const slots = [[.5,.48],[.22,.32],[.78,.3],[.24,.72],[.76,.7]];
+    icons.forEach((f, i) => {
+      const [x, y] = slots[i];
+      els.push({ f, x: x + rnd(-.04,.04), y: y + rnd(-.04,.04), s: i === 0 ? rnd(.38,.48) : rnd(.18,.26), t: i === 0 ? base : pick(INK_KEYS), r: rnd(-12,12), c: false });
+      if (rand() < .5) els.push({ f: pick(['circulo','trama','media_luna']), x: x + rnd(-.06,.06), y: y + rnd(-.06,.06), s: rnd(.1,.22), t: otherInk(base), r: rnd(0,360), c: false });
+    });
+    for (let i=0;i<10;i++) els.push({ f: pick(DECOR), x: rnd(.08,.92), y: rnd(.08,.92), s: rnd(.04,.1), t: pick(INK_KEYS), r: rnd(0,360), c: rand() < .3 });
+    const kw = idea.split(/\s+/).map(w => w.replace(/[^\p{L}]/gu,'')).filter(w => w.length >= 4 && !STOP.has(norm(w))).sort((a,b) => b.length - a.length);
+    if (kw.length) els.push({ f: 'palabra', texto: kw[Math.floor(rand()*Math.min(3, kw.length))].toUpperCase(), x: .5, y: icons.length ? .88 : .5, s: icons.length ? .13 : .2, t: otherInk(base), r: rnd(-6,6), c: false });
+    rand = Math.random;
+    const ws = idea.split(/\s+/);
+    const firstWords = ws.slice(0, 5).join(' ');
+    return {
+      titulo: firstWords.charAt(0).toUpperCase() + firstWords.slice(1) + (ws.length > 5 ? '…' : ''),
+      lectura: icons.length
+        ? `Encontré ${icons.map(i => NICE[i] || i).join(', ')} en la idea y lo imprimí como protagonista, con formas sueltas alrededor.`
+        : 'No reconocí objetos concretos en la idea, así que la imprimí como tipografía y formas libres.',
+      elementos: els
+    };
+  }
+
+  // Idea propia sin Claude: un combinador de frases
+  const SUJ = ['Un faro','Una abuela astronauta','Un pulpo bibliotecario','Un colectivo nocturno','Un robot jardinero','Una ballena con insomnio','Un mate que habla','Una ciudad de papel','Un reloj sin agujas','Un dragón tímido','Una lavandería 24 horas','Un mago jubilado','Un cactus enamorado','Una orquesta de gatos','Un pescador de nubes','Un kiosco en la luna'];
+  const ACC = ['que colecciona tormentas','que aprende a silbar','que abre una panadería','que olvida su propio nombre','que traduce sueños ajenos','que vende silencios por kilo','que pinta con sal','que se escapa de un cuadro','que construye escaleras al mar','que cuenta olas para dormir','que guarda secretos en frascos','que intercambia recuerdos por caramelos','que busca el color que falta'];
+  const localOwnIdea = () => `${pick(SUJ)} ${pick(ACC)}.`;
+
+  // Fusión sin Claude: mezcla de los dibujos, con las tintas cruzadas
+  function localFusion(parents){
+    rand = Math.random;
+    const swap = {}; INK_KEYS.forEach((k, i) => swap[k] = INK_KEYS[(i + 2) % INK_KEYS.length]);
+    const els = [];
+    parents.forEach((p, pi) => {
+      const pool = [...p.scene.elementos].sort(() => rand() - .5).slice(0, Math.ceil(18 / parents.length));
+      pool.forEach(e => els.push({ ...e, x: clamp(e.x*.7 + .15 + rnd(-.08,.08), .06, .94, .5), y: clamp(e.y + rnd(-.08,.08), .06, .94, .5), t: pi % 2 ? swap[e.t] : e.t, r: (e.r||0) + rnd(-25,25) }));
+    });
+    return {
+      idea: parents.map(p => `“${p.scene.titulo}”`).join(' + '),
+      de_donde: 'Sin Claude no puedo inventar una idea nueva, así que mezclé los dibujos: cada lámina aporta la mitad de las formas, con las tintas cruzadas.',
+      scene: { titulo: parents.map(p => p.scene.titulo.replace(/…/g, '').split(/\s+/).slice(0, 2).join(' ')).join(' × ').slice(0, 60), lectura: 'Una mezcla visual de las láminas originales.', elementos: els }
+    };
+  }
+
+  // Encontrar ideas sin Claude: frases con verbos de deseo o de plan
+  function localFind(text){
+    const re = /(quiero|quisiera|me gustar[ií]a|tengo (una )?idea|podr[ií]a|voy a|sueño|so[ñn]e|planeo|pienso|estoy pensando|mi proyecto|ojal[aá])/i;
+    const seen = new Set(), out = [];
+    for (const s of text.split(/[\n.!?¿¡]+/)){
+      const t = s.trim().replace(/\s+/g, ' ');
+      if (t.length < 15 || t.length > 220 || !re.test(t)) continue;
+      const k = norm(t).slice(0, 60); if (seen.has(k)) continue; seen.add(k);
+      out.push({ idea: t.charAt(0).toUpperCase() + t.slice(1), de: 'texto pegado' });
+      if (out.length >= 15) break;
+    }
+    return out;
+  }
+
+  /* ---------- Acceso a Claude ---------- */
+  const use = name => (window.claude && window.claude.use) ? window.claude.use(name).catch(() => null) : Promise.resolve(null);
+  const samplePromise = use('sample');
+  let sampleOff = false, ctl = null;
+  const OFF_CODES = ['not_granted','sampling_disabled','not_declared','capability_disabled','capability_removed'];
+  function errorCopy(code){
+    if (code === 'unavailable' || OFF_CODES.includes(code)) return 'Claude no está disponible en esta vista.';
+    if (code === 'waiting') return 'Claude todavía no respondió.';
+    if (code === 'rate_limited') return 'Claude está con muchas consultas; probá de nuevo en un rato.';
+    if (code === 'refused') return 'Claude no quiso hacer este pedido; probá reformularlo.';
+    if (code === 'invalid_json') return 'La respuesta de Claude llegó incompleta.';
+    if (code === 'session_expired') return 'Tu sesión venció; volvé a iniciar sesión.';
+    if (code === 'prompt_too_large') return 'El texto es demasiado largo; pegá una parte.';
+    return 'No pude hablar con Claude.';
+  }
+  async function ask(prompt, fresh){
+    if (sampleOff) return { error: 'unavailable' };
+    const sample = await Promise.race([samplePromise, new Promise(r => setTimeout(() => r(undefined), 1500))]);
+    if (sample === null){ sampleOff = true; return { error: 'unavailable' }; }
+    if (!sample) return { error: 'waiting' };
+    ctl = new AbortController();
+    try {
+      const opts = { signal: ctl.signal };
+      if (fresh) opts.cache = false;
+      return { value: await sample.json(prompt, opts) };
+    } catch (e){
+      const code = (e && e.code) || 'upstream_error';
+      if (code === 'cancelled') return { cancelled: true };
+      if (OFF_CODES.includes(code)) sampleOff = true;
+      return { error: code };
+    } finally { ctl = null; }
+  }
+
+  /* ---------- Guardado: en tu cuenta (privado) si se puede; si no, en este navegador ---------- */
+  const LKEY = 'imprenta-v2', OLDKEY = 'imprenta-ideas-v1';
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  function readLocal(){
+    let items = [];
+    try { items = JSON.parse(localStorage.getItem(LKEY)) || []; } catch(e){}
+    if (!items.length){
+      try {
+        const old = JSON.parse(localStorage.getItem(OLDKEY)) || [];
+        items = old.map(o => ({ id: newId(), kind: 'lamina', idea: o.idea, scene: o.scene, source: 'mia', drawnBy: o.source === 'claude' ? 'claude' : 'local', ts: o.ts || Date.now() }));
+      } catch(e){}
+    }
+    return items.filter(i => i && i.id && i.kind);
+  }
+  function writeLocal(items){ try { localStorage.setItem(LKEY, JSON.stringify(items.slice(0, 200))); } catch(e){} }
+  const store = {
+    mode: 'local', col: null, items: readLocal(),
+    async init(){
+      const [db, user] = await Promise.all([use('db'), use('user')]);
+      if (!db || !user) return;
+      try {
+        const uid = await user.id();
+        if (!uid) return;
+        const col = db.collection('data/users/' + uid);
+        const snap = await col.limit(1000).get();
+        const remote = snap.docs.map(d => d.data()).filter(i => i && i.id && i.kind);
+        this.col = col; this.db = db; this.mode = 'db';
+        if (!remote.length && this.items.length){
+          for (const it of this.items.slice(0, 60)) await col.doc(it.id).set(JSON.parse(JSON.stringify(it)));
+        } else this.items = remote;
+      } catch(e){ this.mode = 'local'; this.col = null; }
+    },
+    async put(it){
+      this.items = [it, ...this.items.filter(x => x.id !== it.id)];
+      writeLocal(this.items);
+      if (this.col) try { await this.col.doc(it.id).set(JSON.parse(JSON.stringify(it))); } catch(e){ setStatus('No se pudo guardar en tu cuenta; quedó en este navegador.'); }
+    },
+    async del(id){
+      this.items = this.items.filter(x => x.id !== id);
+      writeLocal(this.items);
+      if (this.col) try { await this.col.doc(id).delete(); } catch(e){}
+    },
+    of(kind){ return this.items.filter(i => i.kind === kind).sort((a, b) => b.ts - a.ts); }
+  };
+
+  /* ---------- UI ---------- */
+  const SRC = { mia: 'Tu idea', importada: 'Traída de Claude', claude: 'Idea de Claude', fusion: 'Fusión', ejemplo: 'Ejemplo' };
+  const SRC_INK = { mia: 'rosa', importada: 'verde', claude: 'azul', fusion: 'naranja', ejemplo: 'rosa' };
+  const statusEl = $('status'), stopBtn = $('stop');
+  let busy = false, current = null, variant = 0;
+  function setStatus(msg, spin){ statusEl.textContent = msg || ''; statusEl.classList.toggle('busy', !!spin); }
+  function setBusy(b){
+    busy = b; stopBtn.hidden = !b;
+    for (const id of ['go','find','imagine','next','scan']) $(id).disabled = b;
+    document.querySelectorAll('#pending .go').forEach(x => x.disabled = b);
+    $('again').disabled = b || !current || current.source !== 'mia';
+    updateFuse();
+  }
+
+  function showReading(l){
+    $('r-title').textContent = l.scene.titulo;
+    $('r-idea').textContent = l.idea;
+    const from = $('r-from');
+    from.hidden = !l.de_donde && !l.de;
+    from.textContent = l.de_donde ? `Nació de: ${l.de_donde}` : l.de ? `De: ${l.de}` : '';
+    $('r-lect').textContent = l.scene.lectura;
+    $('r-chip').textContent = l.source === 'ejemplo' ? 'Ejemplo' : `${SRC[l.source]} · ${l.drawnBy === 'claude' ? 'dibujo de Claude' : 'con palabras clave'}`;
+    $('reading').style.setProperty('--c', INKS[SRC_INK[l.source]]);
+  }
+
+  function print(l, origins){
+    if (!$('overlay').checked) clearLayer();
+    launch(l.scene, origins || [[W/2, H/2]]);
+    showReading(l);
+    current = l;
+  }
+  function fuseOrigins(n){
+    return n === 3 ? [[W*.08, H*.85], [W*.92, H*.85], [W*.5, H*.05]] : [[W*.05, H*.5], [W*.95, H*.5]];
+  }
+
+  async function keep(l){ await store.put(l); renderAll(); }
+
+  // Dibujar una idea (tuya o traída de Claude)
+  async function drawIdea(idea, source, extra, fresh){
+    setBusy(true); setStatus('Claude está pensando la composición…', true);
+    const r = await ask(P_DRAW(idea), fresh);
+    if (r.cancelled){ setStatus('Cancelado.'); setBusy(false); return null; }
+    let scene = r.value && cleanScene(r.value), drawnBy = 'claude';
+    if (!scene){ scene = localScene(idea, variant); drawnBy = 'local'; }
+    const l = { id: newId(), kind: 'lamina', idea, scene, source, drawnBy, ts: Date.now(), ...extra };
+    print(l); await keep(l);
+    setStatus(drawnBy === 'claude' ? 'Listo. Tocá el lienzo para sumar estallidos.' : `${errorCopy(r.error || 'invalid_json')} Lo dibujé con palabras clave.`);
+    setBusy(false);
+    return l;
+  }
+
+  // Pestañas
+  const tabs = [...document.querySelectorAll('.tab')];
+  function selectTab(t){
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; $(x.getAttribute('aria-controls')).hidden = !on; });
+    try { localStorage.setItem('imprenta-tab', t.id); } catch(e){}
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; selectTab(n); n.focus();
+    });
+  });
+  try { const saved = $(localStorage.getItem('imprenta-tab') || ''); if (saved && saved.classList.contains('tab')) selectTab(saved); else selectTab(tabs[0]); } catch(e){ selectTab(tabs[0]); }
+
+  // 1. Mi idea
+  const ta = $('idea');
+  async function drawMine(fresh){
+    const idea = ta.value.trim();
+    if (!idea){ setStatus('Escribí una idea primero.'); ta.focus(); return; }
+    variant = fresh ? variant + 1 : 0;
+    await drawIdea(idea, 'mia', {}, fresh);
+  }
+  $('go').addEventListener('click', () => drawMine(false));
+  $('again').addEventListener('click', () => { if (current && current.source === 'mia') ta.value = current.idea; drawMine(true); });
+  ta.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); if (!busy) drawMine(false); } });
+
+  // 2. Traer de Claude
+  const paste = $('paste');
+  $('file').addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const txt = await f.text();
+      if (/\.json$/i.test(f.name) || f.type.includes('json')) paste.value = fromExport(txt);
+      else paste.value = txt;
+      setStatus(`Leí ${f.name}. Ahora tocá "Encontrar ideas".`);
+    } catch(err){ setStatus('No pude leer ese archivo. Probá con un .txt, .md o el conversations.json de tu exportación.'); }
+    e.target.value = '';
+  });
+  // De la exportación de claude.ai se toman solo tus mensajes, de las charlas más recientes
+  function fromExport(txt){
+    let data; try { data = JSON.parse(txt); } catch(e){ return txt; }
+    const convs = Array.isArray(data) ? data : (data.conversations || []);
+    if (!Array.isArray(convs) || !convs.length) return txt;
+    convs.sort((a, b) => String(b.updated_at || b.created_at || '').localeCompare(String(a.updated_at || a.created_at || '')));
+    let out = '';
+    for (const c of convs){
+      const msgs = (c.chat_messages || c.messages || []).filter(m => (m.sender || m.role) === 'human' || (m.sender || m.role) === 'user');
+      const lines = msgs.map(m => (m.text || (Array.isArray(m.content) ? m.content.map(x => x.text || '').join(' ') : m.content) || '').trim()).filter(Boolean);
+      if (!lines.length) continue;
+      const block = `## ${c.name || 'Sin título'}\n${lines.join('\n')}\n\n`;
+      if (out.length + block.length > 60000) break;
+      out += block;
+    }
+    return out || txt;
+  }
+  $('find').addEventListener('click', async () => {
+    let text = paste.value.trim();
+    if (!text){ setStatus('Pegá un texto o subí un archivo primero.'); paste.focus(); return; }
+    const cut = text.length > 60000; if (cut) text = text.slice(0, 60000);
+    setBusy(true); setStatus('Claude está buscando tus ideas…', true);
+    const r = await ask(P_FIND(text));
+    if (r.cancelled){ setStatus('Cancelado.'); setBusy(false); return; }
+    let found = r.value && Array.isArray(r.value.ideas) ? r.value.ideas.filter(i => i && i.idea).map(i => ({ idea: String(i.idea).slice(0, 300), de: String(i.de || '').slice(0, 60) })) : null;
+    let note = '';
+    if (!found){ found = localFind(text); note = `${errorCopy(r.error || 'invalid_json')} Busqué frases de deseo o de plan en el texto.`; }
+    const known = new Set(store.items.map(i => norm(i.idea || '')));
+    let added = 0;
+    for (const i of found){
+      if (known.has(norm(i.idea))) continue;
+      known.add(norm(i.idea));
+      await store.put({ id: newId(), kind: 'pendiente', idea: i.idea, de: i.de, ts: Date.now() - added });
+      added++;
+    }
+    renderAll();
+    setStatus(`${note} ${added ? `${added} ${added === 1 ? 'idea nueva' : 'ideas nuevas'} en fila.` : 'No encontré ideas nuevas.'}${cut ? ' Usé solo el principio del texto.' : ''}`.trim());
+    if (added) paste.value = '';
+    setBusy(false);
+  });
+  async function drawPending(p){
+    const l = await drawIdea(p.idea, 'importada', { de: p.de });
+    if (l){ await store.del(p.id); renderAll(); }
+  }
+  $('next').addEventListener('click', () => { const p = store.of('pendiente').slice(-1)[0]; if (p) drawPending(p); });
+
+  // 2b. Automático: sesiones de Claude Code por el conector "Claude Code Remote"
+  const CCR = 'Claude Code Remote';
+  const mcpPromise = use('mcp');
+  const unwrap = p => { if (typeof p === 'string'){ try { p = JSON.parse(p); } catch(e){ return null; } } return p && (p.ccr || p); };
+  const getMeta = () => store.items.find(i => i.id === 'scan') || { id: 'scan', kind: 'meta', seen: {}, last: 0, auto: true };
+  const ago = ts => { const m = Math.round((Date.now() - ts)/60000); return m < 1 ? 'recién' : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m/60)} h` : `hace ${Math.round(m/1440)} días`; };
+  function renderScanMeta(){
+    const m = getMeta();
+    $('auto').checked = m.auto !== false;
+    $('scan-meta').textContent = m.last ? `Última revisión: ${ago(m.last)} · ${Object.keys(m.seen || {}).length} sesiones leídas.` : 'Todavía no revisé tus sesiones.';
+  }
+  $('auto').addEventListener('change', async e => { const m = getMeta(); m.auto = e.target.checked; await store.put(m); });
+
+  function userMsgs(p){
+    return ((p && p.data) || []).map(e => {
+      const ic = (e.user && (e.user.internal_anthropic_catchall || e.user)) || {};
+      const c = ic.message && ic.message.content;
+      if (typeof c === 'string') return c;
+      if (Array.isArray(c) && c.length && c.every(b => b && b.type === 'text')) return c.map(b => b.text).join(' ');
+      return null;
+    }).filter(t => t && !/^\s*</.test(t) && t.length < 3000).slice(-8);
+  }
+  function describeSession(s){
+    const pts = s.post_turn_summary || {}, em = s.external_metadata || {};
+    const lines = [`Título: ${s.title || 'sin título'}`];
+    if (s.task_summary) lines.push(`Haciendo: ${s.task_summary}`);
+    if (pts.status_detail) lines.push(`Estado: ${pts.status_detail}`);
+    if (pts.recent_action) lines.push(`Último avance: ${pts.recent_action}`);
+    if (pts.needs_action) lines.push(`Pendiente: ${pts.needs_action}`);
+    const arts = (em.artifacts || []).map(a => a.title).filter(Boolean);
+    if (arts.length) lines.push(`Páginas creadas: ${arts.join(', ')}`);
+    if (s._msgs && s._msgs.length) lines.push('Mensajes de la persona:\n' + s._msgs.map(m => '  > ' + m.replace(/\s+/g, ' ').slice(0, 500)).join('\n'));
+    return lines.join('\n').slice(0, 3500);
+  }
+  const P_SESSIONS = (sessions, known) => `Estas son sesiones de trabajo de una persona con Claude. Encontrá las ideas de la persona: proyectos, negocios, inventos, juegos, libros, herramientas, deseos o planes que está empujando. Una idea por proyecto (si varias sesiones hablan del mismo proyecto, juntalas en una). Ignorá tareas puramente técnicas sin un proyecto detrás (instalar algo, configurar una máquina). Máximo 12 ideas.
+${known.length ? `Estas ideas ya las tiene anotadas; no las repitas, salvo que haya un giro realmente nuevo:\n${known.map(k => '- ' + k).join('\n')}\n` : ''}
+${sessions.map((s, i) => `### Sesión ${i + 1}\n${describeSession(s)}`).join('\n\n')}
+
+Respondé solo con JSON con esta forma:
+{"ideas":[{"idea":"la idea en primera persona, concreta y con su intención, máximo 30 palabras","sesion":1}]}`;
+
+  let scanning = false;
+  function scanMsg(t, showPerms){
+    const el = $('scan-msg'); el.hidden = !t; el.textContent = t || '';
+    $('perms').hidden = !showPerms;
+    if (t) setStatus(t);
+  }
+  $('perms').addEventListener('click', async () => {
+    const perms = await use('permissions');
+    try { if (!perms) throw 0; await perms.manage(); scanMsg('Listo. Si activaste el acceso, tocá "Revisar mis sesiones ahora".', false); }
+    catch(e){ scanMsg('Abrí el menú de la página (arriba a la derecha) → Permisos, y activá "Claude Code Remote" y "Claude".', false); }
+  });
+  async function scanSessions(manual){
+    if (scanning || busy) return;
+    if (manual) scanMsg('Conectando con tus sesiones…');
+    const mcp = await Promise.race([mcpPromise, new Promise(r => setTimeout(() => r(undefined), 11000))]);
+    if (!mcp){
+      if (manual) scanMsg(mcp === null
+        ? 'Esta vista no puede usar el conector de sesiones. Abrí la página desde claude.ai (web o app). Mientras, las ideas que te deje en la bandeja aparecen igual en "Ideas por dibujar".'
+        : 'El conector todavía no respondió. Esperá unos segundos y tocá de nuevo.', mcp === null);
+      return;
+    }
+    scanMsg('');
+    scanning = true; setBusy(true); setStatus('Revisando tus sesiones de Claude…', true);
+    const meta = getMeta(); meta.seen = meta.seen || {};
+    try {
+      const res = await mcp.callTool(CCR, 'list_sessions', { mine: true, limit: 40 }, { cache: false });
+      const list = ((unwrap(res.payload !== undefined ? res.payload : res) || {}).data || []).filter(x => x && x.id);
+      const fresh = list.filter(x => meta.seen[x.id] !== x.updated_at).slice(0, 14);
+      if (!fresh.length){
+        meta.last = Date.now(); await store.put(meta); renderScanMeta();
+        scanMsg('No hay sesiones nuevas desde la última revisión.'); return;
+      }
+      setStatus(`Leyendo ${fresh.length} ${fresh.length === 1 ? 'sesión' : 'sesiones'}…`, true);
+      for (const x of fresh.slice(0, 4)){
+        try {
+          const ev = await mcp.callTool(CCR, 'list_events', { session_id: x.id, kinds: ['user'], limit: 60 }, { cache: false });
+          x._msgs = userMsgs(unwrap(ev.payload !== undefined ? ev.payload : ev));
+        } catch(e){}
+      }
+      setStatus('Claude está buscando tus ideas en las sesiones…', true);
+      const known = store.items.filter(i => i.kind === 'pendiente' || i.kind === 'lamina').map(i => i.idea).filter(Boolean).slice(0, 40);
+      const r = await ask(P_SESSIONS(fresh, known), true);
+      if (r.cancelled){ setStatus('Cancelado.'); return; }
+      let found, note = '';
+      if (r.value && Array.isArray(r.value.ideas)){
+        found = r.value.ideas.filter(i => i && i.idea).map(i => {
+          const src = fresh[(parseInt(i.sesion, 10) || 0) - 1];
+          return { idea: String(i.idea).slice(0, 300), de: src ? `sesión: ${String(src.title || '').slice(0, 50)}` : 'tus sesiones', sid: src ? src.id : '' };
+        });
+      } else {
+        // Sin Claude: cada sesión con un proyecto se vuelve una idea a partir de su título y resumen
+        note = `${errorCopy(r.error || 'invalid_json')} Usé los títulos de las sesiones.`;
+        found = fresh.filter(x => x.title).map(x => ({ idea: x.title + (x.task_summary ? `: ${x.task_summary}` : ''), de: 'sesión de Claude Code', sid: x.id }));
+      }
+      const seenIdeas = new Set(store.items.map(i => norm(i.idea || '')));
+      let added = 0;
+      for (const i of found){
+        if (seenIdeas.has(norm(i.idea))) continue;
+        seenIdeas.add(norm(i.idea));
+        await store.put({ id: newId(), kind: 'pendiente', idea: i.idea, de: i.de, sid: i.sid, ts: Date.now() - added });
+        added++;
+      }
+      for (const x of fresh) meta.seen[x.id] = x.updated_at;
+      meta.last = Date.now(); await store.put(meta);
+      renderAll();
+      const onTab = $('tab-traer').getAttribute('aria-selected') === 'true';
+      scanMsg(`${note} ${added ? `${added} ${added === 1 ? 'idea nueva' : 'ideas nuevas'} de tus sesiones${onTab ? '' : ' en "Traer de Claude"'}.` : 'No encontré ideas nuevas en tus sesiones.'}`.trim());
+    } catch(e){
+      const code = e && e.code;
+      if (code === 'blocked_by_policy'){
+        meta.auto = false; await store.put(meta);
+        scanMsg('claude.ai no deja que esta página lea tus sesiones directamente. Las ideas de tus sesiones te llegan a "Ideas por dibujar" cuando Claude las deja en la bandeja de la página.', false);
+        return;
+      }
+      const perm = /server_not|not_granted|consent|approval|reauth|selection|not_in_manifest/.test(String(code));
+      scanMsg(code === 'cancelled' ? 'Cancelado.' : perm
+        ? `No tengo permiso para leer tus sesiones (${code}). Tocá "Revisar permisos" y activá "Claude Code Remote".`
+        : `No pude leer tus sesiones (${code || 'error'}). Probá de nuevo en un rato.`, perm);
+    } finally { scanning = false; setBusy(false); renderScanMeta(); }
+  }
+  $('scan').addEventListener('click', () => scanSessions(true));
+
+  // Bandeja de entrada: ideas que Claude deja desde afuera (una sesión o una tarea programada)
+  async function importInbox(){
+    const db = store.db || await use('db');
+    if (!db) return;
+    try {
+      const snap = await db.collection('inbox').limit(200).get();
+      if (snap.empty) return;
+      const seenIdeas = new Set(store.items.map(i => norm(i.idea || '')));
+      let added = 0;
+      for (const d of snap.docs){
+        const x = d.data() || {};
+        const idea = String(x.idea || '').slice(0, 300);
+        if (idea && !seenIdeas.has(norm(idea))){
+          seenIdeas.add(norm(idea));
+          await store.put({ id: newId(), kind: 'pendiente', idea, de: String(x.de || 'bandeja de Claude').slice(0, 60), ts: Date.now() - added });
+          added++;
+        }
+        try { await db.doc('inbox/' + d.id).delete(); } catch(e){}
+      }
+      if (added){ renderAll(); scanMsg(`${added} ${added === 1 ? 'idea llegó' : 'ideas llegaron'} a "Ideas por dibujar".`); }
+    } catch(e){}
+  }
+
+  // 3. Idea de Claude
+  let kind = 'cualquier cosa';
+  const kindBtns = [...document.querySelectorAll('#kinds button')];
+  kindBtns.forEach(b => b.addEventListener('click', () => { kind = b.dataset.k; kindBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); }));
+  $('imagine').addEventListener('click', async () => {
+    const tema = $('tema').value.trim();
+    const inspo = $('inspire').checked ? store.of('lamina').slice(0, 8).map(l => l.idea) : [];
+    setBusy(true); setStatus('Claude está imaginando…', true);
+    const r = await ask(P_OWN(tema, kind, inspo), true);
+    if (r.cancelled){ setStatus('Cancelado.'); setBusy(false); return; }
+    const scene = r.value && cleanScene(r.value);
+    let l;
+    if (scene && r.value.idea){
+      l = { id: newId(), kind: 'lamina', idea: String(r.value.idea).slice(0, 400), scene, source: 'claude', drawnBy: 'claude', ts: Date.now() };
+      if (tema) l.de = `tema: ${tema}`;
+      setStatus('Idea nueva de Claude. Tocá de nuevo para otra.');
+    } else {
+      const idea = localOwnIdea();
+      l = { id: newId(), kind: 'lamina', idea, scene: localScene(idea, Math.random()*1e6|0), source: 'claude', drawnBy: 'local', ts: Date.now() };
+      setStatus(`${errorCopy(r.error || 'invalid_json')} La idea salió de un combinador de frases.`);
+    }
+    print(l); await keep(l);
+    setBusy(false);
+  });
+
+  // 4. Fusionar
+  const chosen = new Set();
+  function updateFuse(){
+    $('fuse').disabled = busy || chosen.size < 2;
+    $('fuse-n').textContent = `${chosen.size} ${chosen.size === 1 ? 'elegida' : 'elegidas'}`;
+  }
+  $('fuse').addEventListener('click', async () => {
+    const parents = [...chosen].map(id => store.items.find(i => i.id === id)).filter(Boolean);
+    if (parents.length < 2) return;
+    setBusy(true); setStatus('Claude está fusionando las ideas…', true);
+    const r = await ask(P_FUSE(parents), true);
+    if (r.cancelled){ setStatus('Cancelado.'); setBusy(false); return; }
+    const scene = r.value && cleanScene(r.value);
+    let l;
+    const base = { id: newId(), kind: 'lamina', source: 'fusion', parents: parents.map(p => p.id), ts: Date.now() };
+    if (scene && r.value.idea){
+      l = { ...base, idea: String(r.value.idea).slice(0, 400), de_donde: String(r.value.de_donde || parents.map(p => p.scene.titulo).join(' + ')).slice(0, 300), scene, drawnBy: 'claude' };
+      setStatus('Nació una idea nueva.');
+    } else {
+      const f = localFusion(parents);
+      l = { ...base, idea: f.idea, de_donde: f.de_donde, scene: f.scene, drawnBy: 'local' };
+      setStatus(`${errorCopy(r.error || 'invalid_json')} Mezclé los dibujos sin inventar idea nueva.`);
+    }
+    if (!$('overlay').checked) clearLayer();
+    launch(l.scene, fuseOrigins(parents.length));
+    showReading(l); current = l;
+    chosen.clear();
+    await keep(l);
+    setBusy(false);
+  });
+
+  // Listas
+  function renderAll(){
+    const laminas = store.of('lamina'), pend = store.of('pendiente');
+    // Galería
+    const ul = $('gallery'); ul.textContent = '';
+    laminas.forEach(l => {
+      const li = document.createElement('li'); li.style.setProperty('--c', INKS[SRC_INK[l.source]]);
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'open';
+      const em = document.createElement('em'); em.textContent = SRC[l.source] || '';
+      const s = document.createElement('strong'); s.textContent = l.scene.titulo;
+      const sp = document.createElement('span'); sp.textContent = l.idea;
+      b.append(em, s, sp);
+      b.addEventListener('click', () => { print(l); setStatus('Lámina reimpresa.'); if (l.source === 'mia') ta.value = l.idea; setBusy(false); });
+      const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = '×'; d.setAttribute('aria-label', `Borrar ${l.scene.titulo}`);
+      d.addEventListener('click', async () => {
+        if (d.dataset.armed){ chosen.delete(l.id); await store.del(l.id); renderAll(); setStatus('Lámina borrada.'); }
+        else { d.dataset.armed = '1'; d.textContent = 'Borrar'; d.style.fontSize = '12px'; setTimeout(() => { if (d.isConnected){ delete d.dataset.armed; d.textContent = '×'; d.style.fontSize = ''; } }, 2500); }
+      });
+      li.append(b, d); ul.append(li);
+    });
+    $('g-empty').hidden = laminas.length > 0;
+    $('g-count').textContent = laminas.length ? String(laminas.length).padStart(2, '0') : '';
+    $('where').textContent = store.mode === 'db' ? 'Guardadas en tu cuenta. Solo vos las ves.' : 'Guardadas en este navegador.';
+    // Pendientes (la más vieja primero, en el orden en que llegaron)
+    const pl = $('pending'); pl.textContent = '';
+    [...pend].reverse().forEach(p => {
+      const li = document.createElement('li');
+      const t = document.createElement('div'); t.className = 't';
+      const s = document.createElement('strong'); s.textContent = p.idea;
+      const sp = document.createElement('span'); sp.textContent = p.de || '';
+      t.append(s, sp);
+      const bx = document.createElement('div'); bx.className = 'b';
+      const go = document.createElement('button'); go.type = 'button'; go.className = 'small go'; go.textContent = 'Dibujar'; go.disabled = busy;
+      go.addEventListener('click', () => { if (!busy) drawPending(p); });
+      const x = document.createElement('button'); x.type = 'button'; x.className = 'small'; x.textContent = '×'; x.setAttribute('aria-label', 'Descartar idea');
+      x.addEventListener('click', async () => { await store.del(p.id); renderAll(); });
+      bx.append(go, x); li.append(t, bx); pl.append(li);
+    });
+    $('pend-empty').hidden = pend.length > 0;
+    $('pend-count').textContent = pend.length ? String(pend.length).padStart(2, '0') : '';
+    $('next').hidden = !pend.length;
+    $('tab-badge').hidden = !pend.length; $('tab-badge').textContent = pend.length;
+    // Fusión
+    const fl = $('fuse-list'); fl.textContent = '';
+    for (const id of [...chosen]) if (!laminas.some(l => l.id === id)) chosen.delete(id);
+    laminas.forEach(l => {
+      const li = document.createElement('li');
+      const cb = document.createElement('input'); cb.type = 'checkbox'; cb.id = 'fz-' + l.id; cb.checked = chosen.has(l.id);
+      cb.style.cssText = 'width:18px;height:18px;accent-color:var(--ink);margin:0';
+      const lab = document.createElement('label'); lab.className = 't'; lab.htmlFor = cb.id; lab.style.cursor = 'pointer';
+      const s = document.createElement('strong'); s.textContent = l.scene.titulo;
+      const sp = document.createElement('span'); sp.textContent = `${SRC[l.source]} · ${l.idea.slice(0, 80)}`;
+      lab.append(s, sp);
+      cb.addEventListener('change', () => {
+        if (cb.checked && chosen.size >= 3){ cb.checked = false; setStatus('Podés fusionar hasta 3 láminas.'); return; }
+        cb.checked ? chosen.add(l.id) : chosen.delete(l.id); updateFuse();
+      });
+      li.append(cb, lab); fl.append(li);
+    });
+    $('fuse-empty').hidden = laminas.length >= 2;
+    updateFuse();
+    renderMural();
+  }
+
+  // Lienzo y controles generales
+  stopBtn.addEventListener('click', () => ctl && ctl.abort());
+  $('clear').addEventListener('click', () => { clearLayer(); setStatus('Lienzo limpio.'); });
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); sparks(e.clientX - r.left, e.clientY - r.top, 30, pick(INK_KEYS)); });
+
+  // Guardar la lámina como PNG
+  use('downloads').then(dl => {
+    if (!dl) return;
+    const btn = $('save'); btn.hidden = false;
+    btn.addEventListener('click', () => {
+      const out = document.createElement('canvas'); out.width = layer.width; out.height = layer.height;
+      const o = out.getContext('2d');
+      o.fillStyle = css.getPropertyValue('--paper').trim(); o.fillRect(0, 0, out.width, out.height);
+      o.drawImage(layer, 0, 0);
+      o.fillStyle = css.getPropertyValue('--ink').trim(); o.font = `${12*DPR}px "DM Mono", monospace`;
+      const title = current ? current.scene.titulo : 'Imprenta de ideas';
+      o.fillText(title.toUpperCase(), 14*DPR, out.height - 14*DPR);
+      out.toBlob(async blob => {
+        if (!blob) return;
+        const name = norm(title).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'lamina';
+        try { await dl.save({ filename: name + '.png', data: blob }); setStatus('Lámina guardada.'); }
+        catch(e){ setStatus(e && e.code === 'declined' ? 'No se guardó.' : 'No se pudo guardar la lámina en esta vista.'); if (e && ['unavailable','not_granted','capability_disabled','capability_removed'].includes(e.code)) btn.hidden = true; }
+      }, 'image/png');
+    });
+  });
+
+  /* ---------- Mural ---------- */
+  let mfilter = 'importada', playing = null;
+  // Dibuja una lámina quieta en un canvas chico, reutilizando el mismo trazado del lienzo grande
+  function renderStatic(c, scene){
+    const r = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth || 280, h = Math.round(w*3/4);
+    c.width = Math.round(w*r); c.height = Math.round(h*r);
+    const g = c.getContext('2d'); g.setTransform(r,0,0,r,0,0);
+    const sw = W, sh = H; W = w; H = h;
+    try { for (const el of scene.elementos) drawEl(g, el, el.x*W, el.y*H, 1, (el.r||0)*Math.PI/180, INKS[el.t], el.f === 'palabra' ? .95 : .9); }
+    finally { W = sw; H = sh; }
+  }
+  const muralList = () => store.of('lamina').filter(l => mfilter === 'all' || l.source === mfilter).reverse();
+  function renderMural(){
+    if ($('mural').hidden) return;
+    const wall = $('wall'); wall.textContent = '';
+    const list = muralList();
+    list.forEach(l => {
+      const li = document.createElement('li');
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'tile'; b.dataset.id = l.id;
+      b.style.setProperty('--c', INKS[SRC_INK[l.source]]);
+      const c = document.createElement('canvas'); c.setAttribute('aria-hidden', 'true');
+      const cap = document.createElement('div'); cap.className = 'cap';
+      const em = document.createElement('em'); em.textContent = l.de ? l.de : SRC[l.source];
+      const st = document.createElement('strong'); st.textContent = l.scene.titulo;
+      const sp = document.createElement('span'); sp.textContent = l.idea;
+      cap.append(em, st, sp); b.append(c, cap); li.append(b); wall.append(li);
+      b.addEventListener('click', () => { stopPlay(); print(l); cv.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' }); setStatus('Lámina reimpresa desde el mural.'); });
+      requestAnimationFrame(() => renderStatic(c, l.scene));
+    });
+    $('wall-empty').hidden = list.length > 0;
+    $('play').disabled = list.length < 2;
+  }
+  function openMural(){
+    $('mural').hidden = false; renderMural();
+    $('mural').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  $('open-mural').addEventListener('click', openMural);
+  $('close-mural').addEventListener('click', () => { stopPlay(); $('mural').hidden = true; });
+  const mBtns = [...document.querySelectorAll('#mfilter button')];
+  mBtns.forEach(b => b.addEventListener('click', () => { mfilter = b.dataset.f; mBtns.forEach(x => x.setAttribute('aria-pressed', String(x === b))); stopPlay(); renderMural(); }));
+  let mt; window.addEventListener('resize', () => { clearTimeout(mt); mt = setTimeout(renderMural, 200); });
+
+  // Presentación: imprime cada lámina en el lienzo grande, una tras otra
+  function stopPlay(){
+    if (!playing) return;
+    clearTimeout(playing.t); playing = null;
+    $('play').textContent = 'Pasar como presentación';
+    document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
+  }
+  function step(){
+    if (!playing) return;
+    const l = playing.list[playing.i % playing.list.length];
+    document.querySelectorAll('.tile.now').forEach(x => x.classList.remove('now'));
+    const tile = document.querySelector(`.tile[data-id="${l.id}"]`); if (tile) tile.classList.add('now');
+    print(l);
+    setStatus(`Presentación: ${playing.i % playing.list.length + 1} de ${playing.list.length}`);
+    playing.i++;
+    playing.t = setTimeout(step, reduce ? 4000 : 5200);
+  }
+  $('play').addEventListener('click', () => {
+    if (playing){ stopPlay(); setStatus('Presentación detenida.'); return; }
+    const list = muralList(); if (list.length < 2) return;
+    $('overlay').checked = false;
+    playing = { list, i: 0, t: 0 };
+    $('play').textContent = 'Detener presentación';
+    cv.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    step();
+  });
+
+  /* ---------- Arranque ---------- */
+  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 120); });
+  resize();
+  renderAll();
+  store.init().then(() => {
+    renderAll(); renderScanMeta();
+    importInbox();
+    const m = getMeta();
+    if (m.auto !== false && Date.now() - (m.last || 0) > 3*3600e3) setTimeout(() => scanSessions(false), 1500);
+  });
+  requestAnimationFrame(tick);
+  const fontReady = document.fonts && document.fonts.load ? document.fonts.load(`40px ${DISPLAY}`).catch(() => {}) : Promise.resolve();
+  Promise.race([fontReady, new Promise(r => setTimeout(r, 1200))]).then(() => {
+    const last = store.of('lamina')[0];
+    print(last || EJEMPLO);
+    if (!last) setStatus('Esto es un ejemplo. Elegí un modo arriba para empezar.');
+    current = last || null; setBusy(false);
+  });
+})();
+</script>
+
+</body></html>

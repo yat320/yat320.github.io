@@ -1,0 +1,190 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/Jdp8sbARgoYep9QbiJJJdn (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Reloj del FOMO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&family=Public+Sans:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: cuadrante de reloj a la izquierda (los últimos 15 minutos), lectura y mandos a la derecha; boletín de movimientos abajo. */
+:root{
+  --bg:#E9E7F2; --surface:#F6F5FB; --ink:#17143A; --muted:#5B5880; --line:#C4C1DA; --accent:#D6186F; --on-accent:#FFFFFF;
+  --display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#121030;--surface:#1B1846;--ink:#ECEAFB;--muted:#A29FCB;--line:#37336B;--accent:#FF4D9A;--on-accent:#1A0320;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#121030;--surface:#1B1846;--ink:#ECEAFB;--muted:#A29FCB;--line:#37336B;--accent:#FF4D9A;--on-accent:#1A0320;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding-inline:20px;padding-block:28px 56px;display:flex;flex-direction:column;gap:40px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(40px,8vw,72px);line-height:.92;margin:6px 0 0;text-transform:uppercase;text-wrap:balance}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+@media (max-width:720px){.hero{grid-template-columns:minmax(0,1fr);gap:24px}}
+.dial{width:100%;max-width:440px;display:block}
+.dial .arc{fill:none;stroke:var(--ink);stroke-width:4}
+.dial .tick{stroke:var(--ink);stroke-width:3;stroke-linecap:round}
+.dial .dot{fill:var(--ink)}
+.dial .hour{fill:var(--ink)}
+.dial .minute{fill:var(--accent)}
+.dial .hub{fill:var(--ink)}
+.hand{transform-origin:300px 300px;transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
+@media (prefers-reduced-motion:reduce){.hand{transition:none}}
+.read{display:flex;flex-direction:column;gap:18px;min-width:0}
+.time{font-family:var(--display);font-weight:900;font-size:clamp(84px,17vw,150px);line-height:.8;font-variant-numeric:tabular-nums;color:var(--accent);margin:0}
+.time-cap{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:8px 0 0}
+.state{border-top:2px solid var(--ink);padding-top:12px}
+.state b{font-family:var(--display);font-weight:700;font-size:28px;text-transform:uppercase;letter-spacing:.02em;display:block;line-height:1.1}
+.state span{color:var(--muted)}
+.meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:0}
+h2{font-family:var(--display);font-weight:700;font-size:32px;text-transform:uppercase;margin:0;line-height:1;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.parts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:20px}
+@media (max-width:720px){.parts{grid-template-columns:minmax(0,1fr)}}
+.part{display:flex;flex-direction:column;gap:10px;min-width:0}
+.part-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.part-top b{font-family:var(--display);font-weight:700;font-size:24px;text-transform:uppercase}
+.part-top span{font-family:var(--display);font-weight:900;font-size:44px;line-height:1;font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--accent);width:0;transition:width .5s}
+.part p{margin:0;overflow-wrap:anywhere}
+.part .sub{color:var(--muted);font-size:14px}
+details{font-size:14px;color:var(--muted)}
+summary{cursor:pointer;color:var(--ink)}
+details ul{margin:8px 0 0;padding-left:18px}
+.chart{width:100%;display:block;margin-top:16px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart text{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.chart .c{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+.chart .i{fill:var(--accent)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:14px;height:3px;background:var(--ink);vertical-align:middle;margin-right:6px}
+.legend span.li::before{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.method{color:var(--muted);font-size:14px;max-width:65ch;margin:0;display:flex;flex-direction:column;gap:8px}
+.method p{margin:0}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Cripto + IA · medianoche = euforia total</p>
+    <h1>Reloj del FOMO</h1>
+  </header>
+
+  <section class="hero">
+    <svg class="dial" viewBox="30 30 292 292" role="img" aria-labelledby="dialT">
+      <title id="dialT">Cuadrante de reloj con los últimos quince minutos antes de la medianoche</title>
+      <path class="arc" d="M50 300 A250 250 0 0 1 300 50"/>
+      <g id="marks"></g>
+      <rect id="hHour" class="hand hour" x="292" y="150" width="16" height="150"/>
+      <rect id="hMin" class="hand minute" x="294" y="82" width="12" height="218"/>
+      <circle class="hub" cx="300" cy="300" r="15"/>
+    </svg>
+    <div class="read">
+      <div>
+        <p class="time" id="time" aria-live="polite">–:––</p>
+        <p class="time-cap">minutos para la medianoche</p>
+      </div>
+      <div class="state"><b id="stName">Sin lectura</b><span id="stText">Leyendo el último dato guardado…</span></div>
+      <p class="meta" id="meta"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>De dónde sale</h2>
+    <div class="parts">
+      <div class="part">
+        <div class="part-top"><b>Cripto</b><span id="cVal">–</span></div>
+        <div class="bar"><i id="cBar"></i></div>
+        <p id="cTxt">Crypto Fear &amp; Greed Index.</p>
+        <p class="sub" id="bTxt"></p>
+      </div>
+      <div class="part">
+        <div class="part-top"><b>IA</b><span id="aVal">–</span></div>
+        <div class="bar"><i id="aBar"></i></div>
+        <p id="aTxt">Notas de IA en la portada de Hacker News.</p>
+        <details id="aDet" hidden><summary>Ver las notas contadas</summary><ul id="aList"></ul></details>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Últimos 30 días</h2>
+    <svg class="chart" id="chart" viewBox="0 0 600 180" role="img" aria-label="Evolución de los últimos 30 días"></svg>
+    <div class="legend"><span>Cripto (Fear &amp; Greed)</span><span class="li">Índice combinado (desde que existe la lectura de IA)</span></div>
+  </section>
+
+  <div class="method">
+    <p><strong>Cálculo.</strong> Índice = promedio de Cripto e IA, de 0 a 100. El reloj va de 15:00 (índice 0) a 0:00 (índice 100).</p>
+    <p>Cripto es el Crypto Fear &amp; Greed Index de alternative.me, tal cual se publica. IA no tiene un índice estándar: se usa el porcentaje de notas sobre IA en las 30 de portada de Hacker News, multiplicado por 2 y con tope en 100. Es una aproximación de atención, no de mercado.</p>
+    <p>Los datos no se actualizan solos: se cargan cuando se pide una lectura nueva, y la fecha de arriba dice de cuándo es la última. No es una señal de compra ni de venta.</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  var $=function(id){return document.getElementById(id)};
+  function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);parent.appendChild(e);return e}
+  var g=$('marks');
+  for(var m=45;m<=60;m++){
+    var a=m*6*Math.PI/180, sx=Math.sin(a), cy=-Math.cos(a);
+    if(m%5===0)mk('circle',{'class':'dot',cx:300+228*sx,cy:300+228*cy,r:9},g);
+    else mk('line',{'class':'tick',x1:300+236*sx,y1:300+236*cy,x2:300+222*sx,y2:300+222*cy},g);
+  }
+  var levels=[
+    [90,'Medianoche','Euforia total. Históricamente, el peor momento para entrar apurado.'],
+    [75,'Euforia','Todos hablan de lo mismo. Cualquier decisión de hoy conviene dormirla una noche.'],
+    [50,'Tentación','Hay entusiasmo por encima de lo normal. Mirá sin moverte.'],
+    [25,'Ruido','Interés moderado. Nada que no pueda esperar a mañana.'],
+    [0,'Calma','Poco entusiasmo. Nadie siente que se está quedando afuera.']
+  ];
+  var num=function(n,d){return Number(n).toLocaleString('es-AR',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})};
+  var pct=function(n){return (n>0?'+':'')+num(n,1)+'%'};
+  var labels={'Extreme Fear':'miedo extremo','Fear':'miedo','Neutral':'neutral','Greed':'codicia','Extreme Greed':'codicia extrema'};
+  function shortDate(d){var p=String(d).split('-');return p[2]+'/'+p[1]}
+
+  function hands(secs){var mins=secs/60;$('hMin').style.transform='rotate('+(-mins*6)+'deg)';$('hHour').style.transform='rotate('+(-mins*0.5)+'deg)'}
+  hands(900);
+
+  function render(d){
+    var idx=Math.max(0,Math.min(100,Number(d.index)||0)), secs=Math.round(900*(1-idx/100));
+    $('time').textContent=Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+    hands(secs);
+    for(var i=0;i<levels.length;i++)if(idx>=levels[i][0]){$('stName').textContent=levels[i][1];$('stText').textContent=levels[i][2];break}
+    var up=d.updated?new Date(d.updated):null;
+    $('meta').textContent='Índice '+idx+'/100'+(up&&!isNaN(up)?' · actualizado '+up.toLocaleString('es-AR',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'');
+    var c=d.crypto||{}, b=d.btc||{}, a=d.ai||{};
+    if(c.value!=null){$('cVal').textContent=c.value;$('cBar').style.width=c.value+'%';$('cTxt').textContent='Crypto Fear & Greed Index: '+(labels[c.label]||c.label||'')+'.'}
+    if(b.price!=null)$('bTxt').textContent='BTC US$ '+num(b.price)+' · 7 días '+pct(b.d7)+' · 30 días '+pct(b.d30)+(b.asof?' (cierre del '+shortDate(b.asof)+', Kraken)':'');
+    if(a.value!=null){$('aVal').textContent=a.value;$('aBar').style.width=a.value+'%';$('aTxt').textContent=a.count+' de '+a.total+' notas en la portada de Hacker News son de IA.'}
+    var ul=$('aList');ul.textContent='';
+    (a.titles||[]).forEach(function(t){var li=document.createElement('li');li.textContent=String(t);ul.appendChild(li)});
+    $('aDet').hidden=!(a.titles&&a.titles.length);
+    chart(Array.isArray(d.history)?d.history.slice(-31):[]);
+  }
+  function chart(h){
+    var sv=$('chart');sv.textContent='';
+    var X0=34,X1=590,Y0=12,Y1=150, y=function(v){return Y1-(v/100)*(Y1-Y0)}, x=function(i){return h.length<2?X1:X0+i*(X1-X0)/(h.length-1)};
+    [0,50,100].forEach(function(v){mk('line',{'class':'grid',x1:X0,x2:X1,y1:y(v),y2:y(v)},sv);var t=mk('text',{x:X0-8,y:y(v)+4,'text-anchor':'end'},sv);t.textContent=v});
+    if(!h.length)return;
+    var pts=[];h.forEach(function(e,i){if(e.c!=null)pts.push(x(i).toFixed(1)+','+y(e.c).toFixed(1))});
+    if(pts.length>1)mk('polyline',{'class':'c',points:pts.join(' ')},sv);
+    h.forEach(function(e,i){if(e.i!=null)mk('circle',{'class':'i',cx:x(i),cy:y(e.i),r:5},sv)});
+    var t1=mk('text',{x:X0,y:172},sv);t1.textContent=shortDate(h[0].d);
+    var t2=mk('text',{x:X1,y:172,'text-anchor':'end'},sv);t2.textContent=shortDate(h[h.length-1].d);
+  }
+  function fail(msg){$('stName').textContent='Sin lectura';$('stText').textContent=msg}
+
+  window.claude&&window.claude.use?window.claude.use('db').then(function(db){
+    if(!db){fail('No se pudo leer el indicador. Abrí la página con tu sesión iniciada.');return}
+    db.doc('fomo/current').onSnapshot(function(snap){
+      if(!snap.exists){fail('Todavía no hay ninguna lectura cargada.');return}
+      render(snap.data()||{});
+    },function(){fail('No se pudo leer el indicador. Probá recargar.')});
+  }):fail('El indicador solo se puede leer desde la página publicada.');
+})();
+</script>
+
+</body></html>

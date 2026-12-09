@@ -1,0 +1,1479 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/McVBpmrcBULBw46QHLC8F3 (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sala de guion</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Narrow:wght@400;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>/* Sala de guion: la mesa de una sala de guionistas. Fichas como tarjetas de índice
+   (línea roja arriba, renglones azules), el guion en Courier como un guion de verdad. */
+:root {
+  --mesa: #dfe3e6;        /* la mesa: gris frío */
+  --tarjeta: #ffffff;
+  --tinta: #1d2329;
+  --tenue: #5d6873;
+  --linea: #c9d1d8;
+  --renglon: #d6e4f2;     /* los renglones azules de la ficha */
+  --rojo: #c8323c;        /* la línea roja de la tarjeta, y el acento */
+  --rojo-tinta: #ffffff;
+  --ok: #2f7a4a;
+  --aviso: #9a5a00;
+  --aviso-fondo: #fff1d6;
+  --cine: #0d0d10;
+  --sombra: 0 1px 2px rgba(20, 30, 40, .12), 0 3px 10px rgba(20, 30, 40, .08);
+  --guion: "Courier Prime", "Courier New", Courier, monospace;
+  --ui: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --angosta: "Archivo Narrow", "Arial Narrow", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --mesa: #161b20; --tarjeta: #222a31; --tinta: #e7ecef; --tenue: #9aa6b0; --linea: #34404a; --renglon: #2b3a49;
+    --rojo: #e2565e; --rojo-tinta: #1a0d0e; --ok: #6cc28a; --aviso: #f0b45a; --aviso-fondo: #3a2c14; --sombra: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --mesa: #161b20; --tarjeta: #222a31; --tinta: #e7ecef; --tenue: #9aa6b0; --linea: #34404a; --renglon: #2b3a49;
+  --rojo: #e2565e; --rojo-tinta: #1a0d0e; --ok: #6cc28a; --aviso: #f0b45a; --aviso-fondo: #3a2c14; --sombra: 0 1px 2px rgba(0,0,0,.4); color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--mesa); color: var(--tinta); font: 15px/1.45 var(--ui); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+button { font: 600 14px var(--ui); color: var(--tinta); background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+button:hover { border-color: var(--tenue); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--rojo); outline-offset: 2px; }
+button.primario { background: var(--rojo); color: var(--rojo-tinta); border-color: var(--rojo); }
+button.suave { background: transparent; }
+button:disabled { opacity: .45; cursor: default; }
+h2 { font: 700 18px/1.2 var(--ui); margin: 0; text-wrap: balance; }
+.eyebrow { font: 700 11px var(--angosta); letter-spacing: .1em; text-transform: uppercase; color: var(--rojo); margin: 0 0 2px; }
+
+.barra { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--mesa); display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: space-between; padding-block: 12px 10px; border-bottom: 1px solid var(--linea); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--mesa); }
+.marca { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 220px; }
+.claqueta { width: 28px; height: 22px; flex: none; border-radius: 3px; background: repeating-linear-gradient(-45deg, var(--tinta) 0 5px, var(--tarjeta) 5px 10px) top / 100% 7px no-repeat, var(--tinta); }
+.titulo { font: 700 20px var(--guion); color: var(--tinta); background: transparent; border: 0; border-bottom: 1px dashed var(--linea); padding: 2px 0; min-width: 0; width: 100%; }
+.acciones { display: flex; gap: 6px; flex-wrap: wrap; }
+.acciones button { padding: 7px 10px; font-size: 13px; }
+
+.hoja { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 14px; max-width: 1080px; margin: 0 auto; }
+@media (min-width: 900px) { .hoja { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .tablero-wrap, .sala { grid-column: 1 / -1; } }
+
+/* ---------- tablero ---------- */
+.tablero-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.estructura { display: flex; }
+.estructura button { padding: 6px 10px; font-size: 12px; border-radius: 0; }
+.estructura button:first-child { border-radius: 6px 0 0 6px; }
+.estructura button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.estructura button[aria-pressed="true"] { background: var(--tinta); color: var(--mesa); border-color: var(--tinta); }
+.tablero { list-style: none; margin: 0; padding: 4px 2px 10px; display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; }
+.tablero li { flex: 0 0 132px; scroll-snap-align: start; }
+.tarjeta { position: relative; background: var(--tarjeta); border-radius: 4px; box-shadow: var(--sombra); background-image: linear-gradient(var(--rojo), var(--rojo)), repeating-linear-gradient(transparent 0 19px, var(--renglon) 19px 20px); background-size: 100% 2px, 100% 100%; background-repeat: no-repeat, repeat; background-position: 0 22px, 0 24px; }
+.escena-t { display: block; width: 100%; height: 100%; min-height: 104px; text-align: left; padding: 6px 9px 9px; border: 0; font-weight: 400; }
+.escena-t .n { font: 700 11px var(--angosta); letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); display: flex; justify-content: space-between; }
+.escena-t .f { display: block; font: 700 13px/1.25 var(--ui); margin-top: 8px; }
+.escena-t .r { display: block; font: 12px/20px var(--guion); color: var(--tenue); margin-top: 1px; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.escena-t.hecha .r { color: var(--tinta); }
+.escena-t.actual { outline: 2px solid var(--rojo); }
+.escena-t.futura { opacity: .55; }
+.acto { font: 700 10px var(--angosta); letter-spacing: .1em; color: var(--rojo); }
+
+/* ---------- mesa ---------- */
+.mesa { background: var(--tarjeta); border-radius: 6px; box-shadow: var(--sombra); padding: 14px; display: grid; gap: 12px; min-width: 0; }
+.pide { margin: 4px 0 0; color: var(--tenue); }
+.slug { font: 700 14px var(--guion); margin: 0; padding: 6px 8px; background: var(--mesa); border-radius: 4px; overflow-wrap: anywhere; }
+.zonas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.zona { border: 1.5px dashed var(--linea); border-radius: 6px; padding: 6px; min-height: 74px; min-width: 0; transition: border-color .15s, background .15s; }
+.zona.ancha { grid-column: 1 / -1; }
+.zona.encima { border-color: var(--rojo); background: color-mix(in srgb, var(--rojo) 8%, transparent); }
+.zona-tit { display: block; font: 700 11px var(--angosta); letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); margin-bottom: 4px; }
+.zona-tit small { font-weight: 400; letter-spacing: 0; text-transform: none; }
+.zona-fichas { display: flex; flex-wrap: wrap; gap: 6px; }
+.zona-fichas:empty::after { content: "vacío"; font: italic 13px var(--guion); color: var(--tenue); padding: 8px 2px; }
+.pistas { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.pistas li { font-size: 13px; padding: 6px 8px; border-radius: 4px; background: var(--aviso-fondo); color: var(--aviso); }
+.mesa-botones { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---------- fichas ---------- */
+.bandeja { min-width: 0; }
+.pestanas { display: flex; gap: 4px; overflow-x: auto; }
+.pestanas button { border-radius: 6px 6px 0 0; border-bottom: 0; padding: 7px 10px; font-size: 13px; background: transparent; }
+.pestanas button[aria-selected="true"] { background: var(--tarjeta); }
+.ayuda { margin: 0; padding: 8px 10px 0; font-size: 12px; color: var(--tenue); background: var(--tarjeta); }
+.fichas { background: var(--tarjeta); border-radius: 0 6px 6px 6px; padding: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.ficha { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 6px; border-radius: 4px; background: var(--tarjeta); border: 1px solid var(--linea); box-shadow: 0 1px 0 var(--linea); font-weight: 400; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; min-width: 0; }
+.ficha canvas { flex: none; width: 46px; height: 46px; border-radius: 3px; background: var(--mesa); }
+.ficha .tx { min-width: 0; }
+.ficha b { display: block; font: 700 14px var(--ui); }
+.ficha span { display: block; font-size: 12px; color: var(--tenue); line-height: 1.3; }
+.ficha.puesta { border-color: var(--rojo); box-shadow: inset 0 0 0 1px var(--rojo); }
+.ficha.no { opacity: .45; }
+.ficha.chica { padding: 3px 8px 3px 3px; align-items: center; }
+.ficha.chica canvas { width: 30px; height: 30px; }
+.ficha.chica b { font-size: 13px; }
+.ficha.chica .tx > span { display: none; }
+.fantasma { position: fixed; z-index: 50; pointer-events: none; opacity: .9; transform: rotate(-3deg) scale(1.05); box-shadow: 0 8px 20px rgba(0,0,0,.25); }
+.ficha.agarrada { opacity: .4; }
+
+/* ---------- sala ---------- */
+.sala { display: grid; gap: 10px; min-width: 0; }
+.sala-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.estado { margin: 0; color: var(--tenue); font-size: 13px; }
+.crudo { font: 12px/1.4 var(--guion); background: var(--cine); color: #9fd3a8; padding: 10px; border-radius: 6px; max-height: 180px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.versiones { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.version { background: var(--tarjeta); border-radius: 4px; box-shadow: var(--sombra); display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.version-cab { padding: 10px 12px; border-bottom: 2px solid var(--rojo); display: grid; gap: 6px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { font: 700 10px var(--angosta); letter-spacing: .08em; text-transform: uppercase; padding: 3px 7px; border-radius: 99px; border: 1px solid var(--linea); color: var(--tenue); }
+.chip.tono { background: var(--tinta); color: var(--tarjeta); border-color: var(--tinta); }
+.chip.claude { color: var(--ok); border-color: var(--ok); }
+.pitch { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.pitch canvas { width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--mesa); }
+.pitch q { font-style: italic; }
+.version h3 { font: 700 15px var(--ui); margin: 0; }
+.pagina { font: 13px/1.5 var(--guion); padding: 12px 14px; background-image: repeating-linear-gradient(transparent 0 19px, var(--renglon) 19px 20px); background-position: 0 4px; overflow-wrap: anywhere; }
+.pagina .slug { background: transparent; padding: 0 0 8px; font-size: 13px; }
+.pagina p { margin: 0 0 10px; }
+.pagina .pj { margin: 0 0 10px; padding-left: 14%; padding-right: 8%; }
+.pagina .pj b { display: block; padding-left: 22%; font-weight: 700; }
+.pagina .pj i { display: block; padding-left: 14%; color: var(--tenue); font-style: normal; }
+.notas { margin: 0; padding: 0 14px 6px; list-style: none; display: grid; gap: 4px; font-size: 12px; }
+.notas li { padding: 4px 6px; border-radius: 3px; }
+.notas .arreglo { background: var(--aviso-fondo); color: var(--aviso); }
+.notas .bib { color: var(--ok); }
+.version-pie { display: flex; gap: 8px; padding: 10px 12px 12px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---------- paneles ---------- */
+.velo { position: fixed; inset: 0; background: rgba(5, 8, 12, .6); z-index: 20; }
+.panel { position: fixed; z-index: 30; left: 50%; transform: translateX(-50%); width: min(940px, calc(100% - 16px)); top: calc(env(safe-area-inset-top, 0px) + 8px); max-height: calc(100% - 16px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; border-radius: 8px; overflow: hidden; }
+.cine { background: var(--cine); color: #f4ecd8; padding: 10px; gap: 8px; }
+.cine-marco { width: 100%; aspect-ratio: 16 / 9; max-width: 100%; background: #000; border-radius: 4px; overflow: hidden; }
+.cine-marco canvas { width: 100%; height: 100%; display: block; }
+.progreso { height: 6px; background: #2a2a30; border-radius: 3px; overflow: hidden; position: relative; cursor: pointer; }
+.progreso span { position: absolute; inset: 0 auto 0 0; width: 0; background: #e2565e; }
+.cine-estado { margin: 0; font: 13px var(--guion); color: #c9c2b0; text-align: center; }
+.cine-controles { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.cine-controles button { background: #1f1f25; color: #f4ecd8; border-color: #3a3a44; min-width: 44px; }
+.cine-controles button.primario { background: #e2565e; color: #1a0d0e; border-color: #e2565e; }
+.hoja-panel { background: var(--tarjeta); color: var(--tinta); }
+.panel-cab { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 2px solid var(--rojo); }
+.panel-cuerpo { overflow: auto; padding: 12px 14px 18px; display: grid; gap: 14px; }
+.panel-cuerpo h3 { font: 700 12px var(--angosta); letter-spacing: .1em; text-transform: uppercase; color: var(--rojo); margin: 0 0 4px; }
+.panel-cuerpo ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; }
+.panel-cuerpo table { border-collapse: collapse; font-size: 13px; width: 100%; }
+.panel-cuerpo td, .panel-cuerpo th { text-align: left; padding: 5px 6px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+.tabla { overflow-x: auto; }
+.guion-texto { font: 13px/1.45 var(--guion); white-space: pre-wrap; margin: 0; overflow-wrap: anywhere; }
+.pie-boton { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="barra">
+  <div class="marca">
+    <span class="claqueta" aria-hidden="true"></span>
+    <input id="titulo" class="titulo" value="El billete de Nené" maxlength="48" aria-label="Título de la película">
+  </div>
+  <nav class="acciones">
+    <button id="b-biblia" type="button">Biblia</button>
+    <button id="b-guion" type="button">Guion</button>
+    <button id="b-pelicula" type="button" class="primario">▶ Película</button>
+    <button id="b-probar" type="button" class="suave">Qué probar</button>
+  </nav>
+</header>
+
+<main class="hoja">
+  <section class="tablero-wrap" aria-label="Tablero de escenas">
+    <div class="tablero-cab">
+      <h2>Tablero</h2>
+      <div class="estructura" role="group" aria-label="Largo del corto">
+        <button type="button" data-est="5">5 escenas</button>
+        <button type="button" data-est="8">8 escenas</button>
+      </div>
+    </div>
+    <ol id="tablero" class="tablero"></ol>
+  </section>
+
+  <section id="mesa" class="mesa" aria-label="La escena que estás armando">
+    <div class="mesa-cab">
+      <div>
+        <p id="m-num" class="eyebrow">Escena 1 · Acto 1</p>
+        <h2 id="m-funcion">Presentación</h2>
+        <p id="m-pide" class="pide">Conocemos a alguien que quiere algo.</p>
+      </div>
+    </div>
+    <p id="m-encabezado" class="slug">INT. — DÍA</p>
+    <div class="zonas">
+      <div class="zona" data-zona="lugar"><span class="zona-tit">Lugar</span><div class="zona-fichas"></div></div>
+      <div class="zona" data-zona="momento"><span class="zona-tit">Momento</span><div class="zona-fichas"></div></div>
+      <div class="zona ancha" data-zona="personajes"><span class="zona-tit">Personajes <small>hasta 3</small></span><div class="zona-fichas"></div></div>
+      <div class="zona ancha" data-zona="elementos"><span class="zona-tit">Elementos <small>hasta 2</small></span><div class="zona-fichas"></div></div>
+    </div>
+    <ul id="m-pistas" class="pistas"></ul>
+    <div class="mesa-botones">
+      <button id="b-azar" type="button">Al azar</button>
+      <button id="b-escribir" type="button" class="primario">Escribir escena</button>
+    </div>
+  </section>
+
+  <section class="bandeja" aria-label="Fichas">
+    <div class="pestanas" role="tablist">
+      <button type="button" role="tab" data-tab="personajes" aria-selected="true">Personajes</button>
+      <button type="button" role="tab" data-tab="lugar">Lugares</button>
+      <button type="button" role="tab" data-tab="elementos">Elementos</button>
+      <button type="button" role="tab" data-tab="momento">Momento</button>
+    </div>
+    <p class="ayuda">Tocá una ficha para ponerla en la escena, o mantenela apretada y arrastrala.</p>
+    <div id="fichas" class="fichas"></div>
+  </section>
+
+  <section id="sala" class="sala" aria-label="Sala de guionistas" hidden>
+    <div class="sala-cab">
+      <h2 id="s-titulo">Sala de guionistas</h2>
+      <p id="s-estado" class="estado"></p>
+    </div>
+    <pre id="s-crudo" class="crudo" hidden></pre>
+    <div class="sala-botones" id="s-esperando" hidden>
+      <button id="b-cortar" type="button">Usar las del juego</button>
+    </div>
+    <div id="versiones" class="versiones"></div>
+  </section>
+</main>
+
+<div id="velo" class="velo" hidden></div>
+
+<section id="p-pelicula" class="panel cine" aria-label="Película" hidden>
+  <div class="cine-marco"><canvas id="lienzo" width="640" height="360"></canvas></div>
+  <div class="cine-barra"><div id="c-progreso" class="progreso"><span></span></div></div>
+  <p id="c-estado" class="cine-estado">Escena 1</p>
+  <div class="cine-controles">
+    <button id="c-ant" type="button" aria-label="Escena anterior">⏮</button>
+    <button id="c-play" type="button" class="primario" aria-label="Reproducir">▶</button>
+    <button id="c-sig" type="button" aria-label="Escena siguiente">⏭</button>
+    <button id="c-vel" type="button">1×</button>
+    <button id="c-voces" type="button" hidden>Voces: no</button>
+    <button id="c-cerrar" type="button">Cerrar</button>
+  </div>
+</section>
+
+<section id="p-hoja" class="panel hoja-panel" aria-label="Hoja" hidden>
+  <div class="panel-cab"><h2 id="h-titulo">Biblia</h2><button id="h-cerrar" type="button">Cerrar</button></div>
+  <div id="h-cuerpo" class="panel-cuerpo"></div>
+</section>
+
+
+<script type="module">
+const __datos = (() => {
+// =====================================================================
+// ESQUELETO FIJO: lo pone el diseño, no la IA.
+// Las fichas (personajes, lugares, elementos, momentos) y la forma de la
+// película (actos y escenas con su función). Claude escribe ADENTRO de
+// esto: nunca agrega personajes, lugares ni elementos.
+// =====================================================================
+
+// Cada personaje habla desde su ficha: lo que quiere, lo que teme, cómo habla y lo que esconde.
+const PERSONAJES = {
+  marta: {
+    nombre: 'Marta', quien: 'la vecina de la esquina', deseo: 'que el barrio me necesite', miedo: 'quedarme sola',
+    voz: 'habla rápido, pregunta todo y no espera la respuesta', muletilla: '¿Y vos qué sabés?',
+    secreto: 'las cartas sin firma que llegan al barrio las escribo yo',
+    dibujo: { ropa: '#c0504d', piel: '#e8b48f', pelo: '#6b4a3a', alto: 0.92, rasgo: 'rodete' },
+  },
+  tito: {
+    nombre: 'Tito', quien: 'el del kiosco', deseo: 'ver el mar de una vez, aunque vivo a diez cuadras', miedo: 'que cambie algo',
+    voz: 'lento, con refranes, nunca dice que sí de entrada', muletilla: 'Mirá, yo no me meto.',
+    secreto: 'debo tres meses de alquiler del kiosco',
+    dibujo: { ropa: '#3f6a8a', piel: '#d9a07a', pelo: '#2b2b2b', alto: 1.0, rasgo: 'gorra' },
+  },
+  rulo: {
+    nombre: 'Rulo', quien: 'el pibe del barrio', deseo: 'que me tomen en serio', miedo: 'la oscuridad',
+    voz: 'exagera todo y usa palabras que no sabe qué significan', muletilla: '¡Posta, lo juro!',
+    secreto: 'la vidriera de la panadería la rompí yo',
+    dibujo: { ropa: '#e0a030', piel: '#c98b62', pelo: '#3a2516', alto: 0.78, rasgo: 'rulos' },
+  },
+  nene: {
+    nombre: 'Nené', quien: 'la abuela del tercero', deseo: 'volver a bailar una vez más', miedo: 'que se olviden de mí',
+    voz: 'dulce y filosa: cuenta historias de antes y remata con una verdad', muletilla: 'En mis tiempos, querido…',
+    secreto: 'tengo un billete de lotería ganador y no lo cobré',
+    dibujo: { ropa: '#7b5ea7', piel: '#f0c8a8', pelo: '#dcdcdc', alto: 0.84, rasgo: 'anteojos' },
+  },
+  paz: {
+    nombre: 'Paz', quien: 'la inspectora municipal', deseo: 'cerrar el caso antes del viernes', miedo: 'equivocarme',
+    voz: 'seca, anota todo, hace preguntas cortas', muletilla: 'Eso lo anoto.',
+    secreto: 'me crié en este barrio y nadie me reconoce',
+    dibujo: { ropa: '#3d5a4a', piel: '#b8835c', pelo: '#1e1a18', alto: 0.96, rasgo: 'placa' },
+  },
+  ciro: {
+    nombre: 'Ciro', quien: 'el músico que llegó ayer', deseo: 'encontrar a quien me mandó llamar', miedo: 'que me echen otra vez',
+    voz: 'poco, pero canta cuando se pone nervioso', muletilla: 'Esto ya lo viví.',
+    secreto: 'soy el nieto de Nené y ella no lo sabe',
+    dibujo: { ropa: '#2f2f3a', piel: '#e2ad85', pelo: '#a0522d', alto: 1.02, rasgo: 'guitarra' },
+  },
+};
+
+// INT. o EXT. va en el encabezado de la escena, como en un guion de verdad.
+const LUGARES = {
+  cocina: { nombre: 'Cocina de Marta', int: true, fondo: 'cocina' },
+  kiosco: { nombre: 'Kiosco de Tito', int: true, fondo: 'kiosco' },
+  plaza: { nombre: 'Plaza del barrio', int: false, fondo: 'plaza' },
+  terraza: { nombre: 'Terraza del edificio', int: false, fondo: 'terraza' },
+  colectivo: { nombre: 'Colectivo 511', int: true, fondo: 'colectivo' },
+  muelle: { nombre: 'Muelle de pescadores', int: false, fondo: 'muelle' },
+};
+
+const MOMENTOS = { dia: 'DÍA', tarde: 'TARDE', noche: 'NOCHE' };
+
+// Los elementos son lo que se planta y se paga. `uso`: cómo se paga en la escena.
+const ELEMENTOS = {
+  carta: { nombre: 'la carta', corto: 'Carta', uso: 'la abre y la lee en voz alta' },
+  llave: { nombre: 'la llave', corto: 'Llave', uso: 'abre la puerta que nadie abría' },
+  paraguas: { nombre: 'el paraguas', corto: 'Paraguas', uso: 'lo abre justo cuando empieza a llover' },
+  foto: { nombre: 'la foto vieja', corto: 'Foto vieja', uso: 'la muestra: ahí están todos, de jóvenes' },
+  radio: { nombre: 'la radio', corto: 'Radio', uso: 'la prende y suena el tango de antes' },
+  torta: { nombre: 'la torta', corto: 'Torta', uso: 'la corta y reparte, y nadie puede seguir enojado' },
+  billete: { nombre: 'el billete de lotería', corto: 'Billete', uso: 'lo pone sobre la mesa: es el número ganador' },
+  linterna: { nombre: 'la linterna', corto: 'Linterna', uso: 'la prende y alumbra lo que estaba escondido' },
+};
+
+const TONOS = { drama: 'Drama', comedia: 'Comedia', misterio: 'Misterio' };
+
+// La forma de la película. Cada escena tiene una función: lo que tiene que pasar ahí.
+const ESCENAS_8 = [
+  { acto: 1, tipo: 'presentacion', nombre: 'Presentación', pide: 'Conocemos a alguien que quiere algo.' },
+  { acto: 1, tipo: 'detonante', nombre: 'Detonante', pide: 'Algo aparece y rompe la rutina.' },
+  { acto: 1, tipo: 'decision', nombre: 'Decisión', pide: 'Alguien decide hacer algo al respecto.' },
+  { acto: 2, tipo: 'obstaculo', nombre: 'Obstáculo', pide: 'Otro se opone: tiene miedo o quiere otra cosa.' },
+  { acto: 2, tipo: 'medio', nombre: 'Punto medio', pide: 'Sale a la luz un secreto.' },
+  { acto: 2, tipo: 'complica', nombre: 'Todo se complica', pide: 'Algo se pierde, se rompe o cambia de manos.' },
+  { acto: 3, tipo: 'climax', nombre: 'Clímax', pide: 'Se usa lo que se plantó antes.' },
+  { acto: 3, tipo: 'final', nombre: 'Final', pide: 'Cómo quedan todos.' },
+];
+const ESCENAS_5 = ['presentacion', 'detonante', 'medio', 'climax', 'final'].map((t) => ESCENAS_8.find((e) => e.tipo === t));
+const ESTRUCTURAS = { 8: ESCENAS_8, 5: ESCENAS_5 };
+
+const MAX_PERSONAJES = 3;
+const MAX_ELEMENTOS = 2;
+const nombreP = (id) => PERSONAJES[id]?.nombre ?? id;
+const nombreE = (id) => ELEMENTOS[id]?.nombre ?? id;
+// Encabezado de escena en formato guion: "INT. COCINA DE MARTA — NOCHE"
+const encabezado = (lugar, momento) => `${LUGARES[lugar]?.int ? 'INT.' : 'EXT.'} ${(LUGARES[lugar]?.nombre ?? lugar).toUpperCase()} — ${MOMENTOS[momento] ?? 'DÍA'}`;
+
+return { PERSONAJES, LUGARES, MOMENTOS, ELEMENTOS, TONOS, ESTRUCTURAS, MAX_PERSONAJES, MAX_ELEMENTOS, nombreP, nombreE, encabezado };
+})();
+const __biblia = (() => {
+// =====================================================================
+// BIBLIA: cuida la continuidad.
+// Se reconstruye siempre desde las escenas elegidas (es determinista):
+// qué elementos existen y en qué estado, quién sabe qué secreto, quién
+// estuvo en cada escena y qué se plantó sin pagar.
+// `revisar` valida una versión antes de aceptarla: lo que no cierra se
+// corrige (y se anota qué se corrigió, para mostrarlo).
+// =====================================================================
+const { PERSONAJES, ELEMENTOS, nombreP, nombreE } = __datos;
+
+const ESTADOS = ['roto', 'perdido', 'regalado'];
+
+function bibliaVacia() {
+  const secretos = {};
+  for (const id of Object.keys(PERSONAJES)) secretos[id] = { sabe: [id], revelado: null };
+  return { elementos: {}, secretos, aparecio: {}, hechos: [] };
+}
+
+// Aplica una escena ya revisada a la biblia (la muta y la devuelve).
+function aplicar(b, eleccion, version, n) {
+  const presentes = eleccion.personajes;
+  for (const p of presentes) (b.aparecio[p] ||= []).push(n);
+  for (const e of version.planta) if (!b.elementos[e]) b.elementos[e] = { plantado: n, pagado: null, estado: 'ok', tiene: null };
+  for (const e of version.paga) if (b.elementos[e] && b.elementos[e].pagado == null) b.elementos[e].pagado = n;
+  for (const r of version.revela) {
+    const s = b.secretos[r.de];
+    if (!s) continue;
+    for (const a of r.a) if (!s.sabe.includes(a)) s.sabe.push(a);
+    if (s.revelado == null) s.revelado = n;
+  }
+  for (const c of version.cambia) {
+    const e = b.elementos[c.elemento];
+    if (!e) continue;
+    if (c.estado === 'regalado') e.tiene = c.a ?? null; else { e.estado = c.estado; e.cambio = n + 1; }
+  }
+  b.hechos.push({ n, titulo: version.titulo, resumen: version.resumen, presentes: [...presentes], lugar: eleccion.lugar });
+  return b;
+}
+
+function construirBiblia(capitulos) {
+  const b = bibliaVacia();
+  capitulos.forEach((c, n) => { if (c?.version) aplicar(b, c.eleccion, c.version, n); });
+  return b;
+}
+
+// ¿Se puede poner este elemento en la escena? null si sí; si no, el porqué.
+function noDisponible(b, e) {
+  const x = b.elementos[e];
+  if (!x) return null;
+  if (x.estado === 'roto') return `${cap(nombreE(e))} se rompió en la escena ${x.cambio}`;
+  if (x.estado === 'perdido') return `${cap(nombreE(e))} se perdió en la escena ${x.cambio}`;
+  return null;
+}
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+
+// Lo plantado que todavía no se pagó (la deuda del guion).
+const sinPagar = (b) => Object.entries(b.elementos).filter(([, x]) => x.pagado == null && x.estado === 'ok').map(([e]) => e);
+
+// Lo que cada personaje no sabe (para que nadie hable de lo que no sabe).
+function quienSabe(b, de) { return b.secretos[de]?.sabe ?? [de]; }
+
+// Revisa una versión contra la biblia y la elección de la escena. Devuelve una copia corregida.
+function revisar(version, eleccion, b, n, beat) {
+  const arreglos = [], avisos = [];
+  const v = structuredClone(version);
+  const presentes = new Set(eleccion.personajes);
+  const enEscena = new Set(eleccion.elementos);
+
+  // 1. Sólo hablan los que están en la escena.
+  v.lineas = v.lineas.filter((l) => {
+    if (l.tipo === 'dialogo' && !presentes.has(l.quien)) { arreglos.push(`Saqué una línea de ${nombreP(l.quien)}: no está en esta escena.`); return false; }
+    if (l.tipo === 'accion' && l.quien && !presentes.has(l.quien)) { delete l.quien; delete l.hace; }
+    return true;
+  });
+  if (!v.lineas.some((l) => l.tipo === 'dialogo') && presentes.size) {
+    const p = eleccion.personajes[0];
+    v.lineas.push({ tipo: 'dialogo', quien: p, texto: PERSONAJES[p].muletilla });
+    arreglos.push(`Agregué una línea de ${nombreP(p)}: nadie hablaba.`);
+  }
+
+  // 2. Elementos: sólo los de la escena; no se paga lo que no se plantó; lo roto o perdido no vuelve.
+  v.planta = [...new Set(v.planta.filter((e) => enEscena.has(e)))];
+  v.paga = [...new Set(v.paga.filter((e) => enEscena.has(e)))];
+  for (const e of [...v.paga]) {
+    if (!b.elementos[e]) {
+      v.paga = v.paga.filter((x) => x !== e);
+      if (!v.planta.includes(e)) v.planta.push(e);
+      arreglos.push(`${cap(nombreE(e))} no estaba plantado: no se puede pagar todavía. Queda plantado acá.`);
+    } else if (b.elementos[e].pagado != null) {
+      v.paga = v.paga.filter((x) => x !== e);
+    }
+  }
+  v.planta = v.planta.filter((e) => !b.elementos[e]); // lo ya plantado no se vuelve a plantar
+  for (const e of enEscena) {
+    if (noDisponible(b, e)) avisos.push(noDisponible(b, e));
+    if (!b.elementos[e] && !v.planta.includes(e)) { v.planta.push(e); }
+  }
+
+  // 3. Secretos: se revela el de alguien que está, o que alguien presente conoce; lo sabe quien está.
+  const revelas = [];
+  for (const r of v.revela) {
+    const s = b.secretos[r.de];
+    if (!s) continue;
+    const loConoce = [...presentes].some((p) => s.sabe.includes(p));
+    if (!loConoce) { arreglos.push(`Nadie de esta escena conoce el secreto de ${nombreP(r.de)}: no se puede revelar acá.`); continue; }
+    const nuevos = [...presentes].filter((p) => !s.sabe.includes(p));
+    if (!nuevos.length) continue;
+    revelas.push({ de: r.de, a: nuevos });
+  }
+  v.revela = revelas;
+
+  // 4. Cambios de estado: sobre elementos que existen o se plantan acá.
+  v.cambia = v.cambia.filter((c) => {
+    if (!enEscena.has(c.elemento) || !ESTADOS.includes(c.estado)) return false;
+    if (c.estado === 'regalado' && !presentes.has(c.a)) return false;
+    const plantado = b.elementos[c.elemento];
+    if (c.estado !== 'regalado' && plantado && plantado.pagado == null && !v.paga.includes(c.elemento)) {
+      arreglos.push(`${cap(nombreE(c.elemento))} se plantó y todavía no se pagó: no se rompe ni se pierde.`);
+      return false;
+    }
+    return true;
+  });
+
+  // 5. Avisos de la deuda: al final, lo plantado tiene que estar pagado.
+  if (beat?.tipo === 'final' || beat?.tipo === 'climax') {
+    const quedan = sinPagar(b).filter((e) => !v.paga.includes(e));
+    for (const e of quedan) avisos.push(`${cap(nombreE(e))} se plantó en la escena ${b.elementos[e].plantado + 1} y ${beat.tipo === 'final' ? 'nunca se pagó' : 'todavía no se pagó'}.`);
+  }
+  // Quién no sabe qué: si alguien vuelve después de faltar, avisarlo (no es error).
+  return { version: v, arreglos, avisos };
+}
+
+// Texto de la biblia para el pedido a Claude y para la pantalla.
+function resumenBiblia(b) {
+  const el = Object.entries(b.elementos).map(([e, x]) => `${nombreE(e)}: plantado en la escena ${x.plantado + 1}${x.pagado != null ? `, pagado en la ${x.pagado + 1}` : ', SIN PAGAR'}${x.estado !== 'ok' ? `, ${x.estado}` : ''}${x.tiene ? `, lo tiene ${nombreP(x.tiene)}` : ''}`);
+  const se = Object.entries(b.secretos).filter(([, s]) => s.sabe.length > 1).map(([p, s]) => `el secreto de ${nombreP(p)} lo saben: ${s.sabe.map(nombreP).join(', ')}`);
+  return { elementos: el, secretos: se };
+}
+
+return { ESTADOS, bibliaVacia, aplicar, construirBiblia, noDisponible, sinPagar, quienSabe, revisar, resumenBiblia };
+})();
+const __plantillas = (() => {
+// =====================================================================
+// PLANTILLAS: el plan B. Sin Claude, el juego escribe tres versiones de
+// la escena con lo que hay en las fichas (deseo, miedo, muletilla,
+// secreto) y en la biblia (qué está plantado, quién sabe qué).
+// Cada versión la "propone" un personaje distinto y tiene un tono.
+// =====================================================================
+const { PERSONAJES, ELEMENTOS, LUGARES, nombreP, nombreE } = __datos;
+const { sinPagar } = __biblia;
+
+function azar(semilla) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < semilla.length; i++) { h ^= semilla.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  let a = h >>> 0;
+  return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+const elegir = (r, arr) => arr[Math.floor(r() * arr.length) % arr.length];
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const N = nombreP, E = nombreE;
+
+const APERTURA = {
+  drama: ['{A} está sentado/a en silencio, mirando la nada.', '{A} junta coraje antes de hablar.', 'Hace frío. {A} se frota las manos.'],
+  comedia: ['{A} pelea con una silla que no se deja acomodar.', '{A} canta mal, fuerte y feliz.', '{A} intenta parecer ocupado/a. No le sale.'],
+  misterio: ['Una lamparita titila. {A} mira hacia la puerta.', 'Se escuchan pasos. {A} se queda quieto/a.', '{A} revisa que nadie lo/la siga.'],
+};
+const GIRO = {
+  drama: ['Silencio largo.', 'Nadie sabe qué decir.', 'Afuera, un perro ladra y se calla.'],
+  comedia: ['{B} se tropieza, se acomoda y hace como si nada.', 'Un pájaro entra, da una vuelta y se va.', '{B} estornuda en el peor momento.'],
+  misterio: ['Algo cae en la otra punta. Nadie se mueve.', 'La luz se corta un segundo y vuelve.', 'Alguien silba a lo lejos. Nadie contesta.'],
+};
+const CIERRE = {
+  drama: ['{A} se queda solo/a con lo que acaba de pasar.', 'Los dos se miran. Ya nada es igual.'],
+  comedia: ['Todos se ríen, sin saber bien de qué.', '{A} se va con toda la dignidad posible y choca el marco de la puerta.'],
+  misterio: ['Cuando se van, una sombra cruza detrás.', '{A} guarda algo en el bolsillo sin que nadie lo vea.'],
+};
+// Lo que dice cada uno según qué tiene que pasar en la escena.
+const BEAT = {
+  presentacion: (c) => [
+    dl(c.A, `Lo único que quiero es ${c.fA.deseo}.`),
+    c.B ? dl(c.B, `${c.fB.muletilla} ${elegir(c.r, ['¿Otra vez con eso?', '¿Y para qué?', 'Yo lo que quiero es ' + c.fB.deseo + '.'])}`) : ac(`${c.A_} lo dice en voz alta, como si alguien escuchara.`),
+  ],
+  detonante: (c) => [
+    c.e ? ac(`Aparece ${E(c.e)}. Nadie sabe de dónde salió.`, null, c.e) : ac('Suena el teléfono. Una sola vez.'),
+    dl(c.A, c.e ? `¿Y esto? ¿De quién es ${E(c.e)}?` : '¿Escucharon eso?'),
+    c.B ? dl(c.B, `${c.fB.muletilla} Pero esto cambia todo.`) : dl(c.A, 'Esto cambia todo.'),
+  ],
+  decision: (c) => [
+    dl(c.A, `Está decidido. Si no lo hago ahora, no lo hago más: quiero ${c.fA.deseo}.`),
+    c.B ? dl(c.B, `Te acompaño. ${c.fB.muletilla}`) : ac(`${c.A_} agarra el abrigo.`),
+  ],
+  obstaculo: (c) => [
+    dl(c.A, `Vamos. Ahora o nunca.`),
+    c.B ? dl(c.B, `No. Lo que me da miedo es ${c.fB.miedo}.`) : ac(`${c.A_} frena. Le da miedo ${c.fA.miedo.replace(/^me /, '')}.`),
+    c.B ? dl(c.A, `A mí también me da miedo ${c.fA.miedo}. Y acá estoy.`) : dl(c.A, 'Sola/o no voy a poder.'),
+  ],
+  medio: (c) => {
+    const quien = c.secreto;
+    if (!quien) return [dl(c.A, 'Hay algo que no les dije.'), ac('Pero no lo dice. Todavía no.')];
+    const dice = c.saben(quien);
+    const texto = quien === dice ? `Les tengo que decir algo: ${PERSONAJES[quien].secreto}.` : `${N(quien)} no se los va a decir, así que lo digo yo: ${aTercera(PERSONAJES[quien].secreto, quien)}.`;
+    return [dl(dice, texto), c.B ? dl(c.B === dice ? c.A : c.B, '¿Qué? ¿Desde cuándo?') : ac('Nadie respira.')];
+  },
+  complica: (c) => {
+    if (c.e && c.B) return [ac(`${c.B_} agarra ${E(c.e)} y se lo guarda.`, c.B, c.e), dl(c.A, `¡Dame ${E(c.e)}!`), dl(c.B, `${c.fB.muletilla} Ahora lo tengo yo.`)];
+    return [ac('Empieza a llover fuerte. Todo lo planeado se moja.'), dl(c.A, 'Justo hoy.')];
+  },
+  climax: (c) => {
+    const e = c.pagar;
+    if (!e) return [dl(c.A, `Esto es lo que quería: ${c.fA.deseo}.`), ac(`${c.A_} da un paso adelante.`)];
+    return [dl(c.A, `Esperen. Todavía tenemos ${E(e)}.`), ac(`${c.A_} ${ELEMENTOS[e].uso}.`, c.A, e), ...c.otros.map((o) => ac(`Y ${c.B_ || c.A_} ${ELEMENTOS[o].uso}.`, c.B ?? c.A, o)), c.B ? dl(c.B, `${c.fB.muletilla} ¡Funcionó!`) : dl(c.A, '¡Funcionó!')];
+  },
+  final: (c) => {
+    const e = c.pagar;
+    return [
+      ...(e ? [ac(`${c.A_} ${ELEMENTOS[e].uso}.`, c.A, e)] : []),
+      ...c.otros.map((o) => ac(`${c.B_ || c.A_} ${ELEMENTOS[o].uso}.`, c.B ?? c.A, o)),
+      dl(c.A, c.tono === 'drama' ? `No sé si logré ${c.fA.deseo}. Pero ya no tengo miedo.` : c.tono === 'comedia' ? `Al final, ${c.fA.deseo}… más o menos.` : 'Todavía queda una pregunta. Pero hoy no.'),
+      c.B ? dl(c.B, c.fB.muletilla) : ac(`${c.A_} sonríe.`),
+    ];
+  },
+};
+const dl = (quien, texto) => ({ tipo: 'dialogo', quien, texto });
+const ac = (texto, quien = null, elemento = null) => ({ tipo: 'accion', texto, ...(quien ? { quien } : {}), ...(elemento ? { elemento } : {}) });
+// "las cartas … las escribo yo" -> "las cartas … las escribe Marta" (alcanza para las plantillas)
+function aTercera(t, quien) {
+  return t.replace(/\bme crié\b/, 'se crió').replace(/\bescribo yo\b/, `escribe ${N(quien)}`).replace(/\brompí yo\b/, `rompió ${N(quien)}`)
+    .replace(/^debo\b/, `${N(quien)} debe`).replace(/^tengo\b/, `${N(quien)} tiene`).replace(/^soy\b/, `${N(quien)} es`).replace(/\bno lo cobré\b/, 'no lo cobró').replace(/\bme reconoce\b/, 'la reconoce').replace(/^me /, `${N(quien)} se `);
+}
+// En las plantillas, "o/a": se elige por la ficha (Marta, Nené y Paz, en femenino).
+const FEM = new Set(['marta', 'nene', 'paz']);
+const genero = (t, id) => t.replace(/(\w+)o\/a\b/g, (_, r) => r + (FEM.has(id) ? 'a' : 'o')).replace(/lo\/la/g, FEM.has(id) ? 'la' : 'lo').replace(/Sola\/o/g, FEM.has(id) ? 'Sola' : 'Solo');
+
+const PITCH = {
+  drama: (A) => `Yo la haría en serio: que se note lo que me pasa.`,
+  comedia: (A) => `Que sea graciosa. La vida ya es bastante seria.`,
+  misterio: (A) => `Que nadie entienda del todo qué está pasando. Todavía.`,
+};
+
+function versionesLocales({ eleccion, beat, n, biblia, semilla = '' }) {
+  const ps = eleccion.personajes.length ? eleccion.personajes : ['marta'];
+  const tonos = ['drama', 'comedia', 'misterio'];
+  return tonos.map((tono, i) => {
+    const r = azar(`${semilla}|${n}|${tono}`);
+    const A = ps[i % ps.length], resto = ps.filter((p) => p !== A), B = resto[0] ?? null, C = resto[1] ?? null;
+    const plantados = sinPagar(biblia).filter((e) => eleccion.elementos.includes(e));
+    const nuevos = eleccion.elementos.filter((e) => !biblia.elementos[e]);
+    const c = {
+      r, tono, A, B, A_: N(A), B_: B ? N(B) : '', fA: PERSONAJES[A], fB: B ? PERSONAJES[B] : null,
+      e: nuevos[0] ?? eleccion.elementos[0] ?? null,
+      pagar: plantados[i % Math.max(1, plantados.length)] ?? null,
+      otros: plantados.filter((x, k) => k !== i % Math.max(1, plantados.length)),
+      // el secreto que se revela: el de alguien presente que todavía no se sabe
+      secreto: ((s) => s[i % Math.max(1, s.length)] ?? null)(ps.filter((p) => ps.some((q) => !biblia.secretos[p].sabe.includes(q)))),
+      saben: (de) => ps.find((p) => biblia.secretos[de].sabe.includes(p)) ?? de,
+    };
+    const sub = (t, id = A) => genero(t.replace(/\{A\}/g, N(A)).replace(/\{B\}/g, B ? N(B) : N(A)), id);
+    const lineas = [ac(sub(elegir(r, APERTURA[tono])), A)];
+    if (B) lineas.push({ tipo: 'accion', texto: `${N(B)} entra.`, quien: B, hace: 'entra' });
+    lineas.push(...BEAT[beat.tipo](c).map((l) => ({ ...l, texto: sub(l.texto, l.quien ?? A) })));
+    if (C) lineas.push(dl(C, `${PERSONAJES[C].muletilla} ${elegir(r, ['Yo me quedo acá, por las dudas.', 'Esto no me lo pierdo.', `Yo sólo quiero ${PERSONAJES[C].deseo}.`])}`));
+    lineas.push(ac(sub(elegir(r, GIRO[tono]), B ?? A)));
+    if (beat.tipo !== 'final') lineas.push(dl(A, `${PERSONAJES[A].muletilla}`));
+    lineas.push(ac(sub(elegir(r, CIERRE[tono]))));
+    const planta = beat.tipo === 'climax' || beat.tipo === 'final' ? nuevos : nuevos.slice();
+    const paga = beat.tipo === 'climax' || beat.tipo === 'final' ? plantados : [];
+    const revela = beat.tipo === 'medio' && c.secreto ? [{ de: c.secreto, a: ps }] : [];
+    const cambia = beat.tipo === 'complica' && c.e && B ? [{ elemento: c.e, estado: 'regalado', a: B }] : [];
+    const lugar = LUGARES[eleccion.lugar]?.nombre ?? '';
+    const titulo = { drama: 'Lo que no se dice', comedia: 'Nada sale como se planea', misterio: 'Alguien sabe algo' }[tono];
+    return {
+      tono, propone: A, pitch: PITCH[tono](A), titulo: `${beat.nombre}: ${titulo.toLowerCase()}`,
+      resumen: `${cap(beat.pide.replace(/\.$/, ''))}, en ${lugar}. Lo propone ${N(A)}${B ? `, con ${[B, C].filter(Boolean).map(N).join(' y ')}` : ''}.`,
+      lineas, planta, paga, revela, cambia,
+    };
+  });
+}
+
+return { azar, versionesLocales };
+})();
+const __escritor = (() => {
+// =====================================================================
+// ESCRITOR: lo que elegís se vuelve escenas en formato guion.
+// Disparador: tocar "Escribir escena". Contexto: las fichas elegidas, la
+// función de la escena, la biblia y lo que pasó antes. Claude devuelve un
+// JSON de forma fija con 3 versiones; acá se normaliza contra listas
+// cerradas y la biblia lo revisa. Se guarda con una clave determinista:
+// mismo camino y mismas fichas, mismas versiones (sin esperar ni gastar).
+// Sin Claude (o si falla), escriben las plantillas.
+// =====================================================================
+const { PERSONAJES, ELEMENTOS, LUGARES, TONOS, MOMENTOS, nombreP, nombreE, encabezado } = __datos;
+const { resumenBiblia, sinPagar, revisar } = __biblia;
+const { versionesLocales } = __plantillas;
+
+function fnv(texto) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < texto.length; i++) { h ^= texto.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(16).padStart(8, '0');
+}
+const idVersion = (v) => fnv(JSON.stringify([v.titulo, v.lineas.map((l) => [l.quien, l.texto])]));
+// La clave: la estructura, el número de escena, las fichas y el camino elegido hasta acá.
+function claveEscena(estructura, n, eleccion, camino) {
+  const s = [...eleccion.personajes].sort().join(','), e = [...eleccion.elementos].sort().join(',');
+  return `v1-${fnv(`${estructura}|${n}|${eleccion.lugar}|${eleccion.momento}|${s}|${e}|${camino.join('>')}`)}`;
+}
+
+const corto = (t, n) => String(t ?? '').replace(/\s+/g, ' ').trim().slice(0, n);
+const ficha = (id) => { const p = PERSONAJES[id]; return `- ${id} = ${p.nombre}, ${p.quien}. Quiere: ${p.deseo}. Teme: ${p.miedo}. Habla así: ${p.voz}. Muletilla: "${p.muletilla}". Secreto: ${p.secreto}.`; };
+
+function armarPedido({ estructura, beats, n, eleccion, biblia, anteriores }) {
+  const beat = beats[n];
+  const rb = resumenBiblia(biblia);
+  const deuda = sinPagar(biblia);
+  const noSaben = eleccion.personajes.map((p) => {
+    const ignora = Object.keys(PERSONAJES).filter((o) => o !== p && biblia.secretos[o].revelado != null && !biblia.secretos[o].sabe.includes(p));
+    return ignora.length ? `${nombreP(p)} NO sabe el secreto de ${ignora.map(nombreP).join(', ')}.` : '';
+  }).filter(Boolean);
+  const faltaron = eleccion.personajes.flatMap((p) => anteriores.filter((h) => !h.presentes.includes(p)).slice(-2).map((h) => `${nombreP(p)} no estuvo en la escena ${h.n + 1} (no vio lo que pasó ahí).`));
+  return `Sos la sala de guionistas de un cortometraje animado de ${estructura} escenas en 3 actos. El jugador elige las fichas de cada escena y vos escribís TRES versiones distintas en formato guion, para que elija una. Cada versión la propone un personaje distinto de la escena, desde su ficha (lo que quiere, lo que teme, cómo habla).
+
+Escena ${n + 1} de ${estructura}. Acto ${beat.acto}. Función de esta escena: ${beat.nombre}. ${beat.pide}
+Encabezado: ${encabezado(eleccion.lugar, eleccion.momento)}
+Personajes en la escena (SÓLO ellos hablan):
+${eleccion.personajes.map(ficha).join('\n')}
+Elementos en la escena: ${eleccion.elementos.length ? eleccion.elementos.map((e) => `${e} = ${nombreE(e)}`).join(', ') : 'ninguno'}.
+
+Lo que pasó antes:
+${anteriores.length ? anteriores.map((h) => `${h.n + 1}. ${h.titulo}: ${h.resumen} (estaban: ${h.presentes.map(nombreP).join(', ')})`).join('\n') : 'Nada: es la primera escena.'}
+
+La biblia (continuidad; no la rompas):
+${[...rb.elementos, ...rb.secretos, ...noSaben, ...faltaron].join('\n') || 'Vacía todavía.'}
+${deuda.length ? `Plantado sin pagar: ${deuda.map(nombreE).join(', ')}. ${beat.acto === 3 ? 'Estamos en el acto 3: pagalo (usalo para algo que importe).' : 'Podés pagarlo más adelante.'}` : ''}
+
+Reglas:
+- Nadie habla de un secreto que no sabe. Un secreto se revela sólo si alguien presente lo sabe (su dueño u otro que ya lo supo).
+- "planta": elementos de la escena que aparecen por primera vez. "paga": elementos YA plantados que acá se usan para algo que importa.
+- Diálogos cortos (una o dos frases), como se habla en el Río de la Plata. Cada personaje suena a su ficha y usa su muletilla cuando viene al caso.
+- Las líneas de acción describen lo que se VE (se va a animar): quién entra, quién sale, qué hace con qué elemento.
+- Entre 6 y 12 líneas por versión. Las tres versiones tienen que ser bien distintas: tono (drama, comedia o misterio) y lo que pasa.
+
+Respondé SÓLO con un JSON así:
+{"versiones":[{"tono":"drama|comedia|misterio","propone":"id del personaje","pitch":"lo que dice ese personaje para defender su versión (1 frase, en primera persona)","titulo":"título corto","resumen":"1 frase","lineas":[{"tipo":"accion","texto":"…","quien":"id opcional","hace":"entra|sale opcional","elemento":"id opcional"},{"tipo":"dialogo","quien":"id","texto":"…","acotacion":"opcional, 1 a 3 palabras"}],"planta":["id"],"paga":["id"],"revela":[{"de":"id del dueño del secreto"}],"cambia":[{"elemento":"id","estado":"roto|perdido|regalado","a":"id si es regalado"}]}]}
+Ids de personajes: ${eleccion.personajes.join(', ')}. Ids de elementos: ${eleccion.elementos.join(', ') || 'ninguno'}.`;
+}
+
+// Lo que llega es DATO: se recorta a listas cerradas y largos máximos.
+function normalizarVersion(raw, eleccion) {
+  if (!raw || typeof raw !== 'object') return null;
+  const ps = new Set(eleccion.personajes), es = new Set(eleccion.elementos);
+  const lineas = (Array.isArray(raw.lineas) ? raw.lineas : []).slice(0, 16).map((l) => {
+    if (!l || typeof l !== 'object') return null;
+    const texto = corto(l.texto, 240);
+    if (!texto) return null;
+    if (l.tipo === 'dialogo') {
+      if (!PERSONAJES[l.quien]) return null;
+      const d = { tipo: 'dialogo', quien: l.quien, texto };
+      const a = corto(l.acotacion, 30).replace(/[()]/g, '');
+      if (a) d.acotacion = a;
+      return d;
+    }
+    const x = { tipo: 'accion', texto };
+    if (ps.has(l.quien)) { x.quien = l.quien; if (['entra', 'sale'].includes(l.hace)) x.hace = l.hace; }
+    if (es.has(l.elemento)) x.elemento = l.elemento;
+    return x;
+  }).filter(Boolean);
+  if (lineas.length < 2) return null;
+  const ids = (a, ok) => (Array.isArray(a) ? a.filter((x) => typeof x === 'string' && ok(x)) : []);
+  return {
+    tono: TONOS[raw.tono] ? raw.tono : 'drama',
+    propone: ps.has(raw.propone) ? raw.propone : eleccion.personajes[0],
+    pitch: corto(raw.pitch, 160),
+    titulo: corto(raw.titulo, 60) || 'Sin título',
+    resumen: corto(raw.resumen, 200),
+    lineas,
+    planta: ids(raw.planta, (e) => es.has(e)),
+    paga: ids(raw.paga, (e) => es.has(e)),
+    revela: (Array.isArray(raw.revela) ? raw.revela : []).filter((r) => PERSONAJES[r?.de]).map((r) => ({ de: r.de, a: [...ps] })),
+    cambia: (Array.isArray(raw.cambia) ? raw.cambia : []).filter((c) => es.has(c?.elemento)).map((c) => ({ elemento: c.elemento, estado: c.estado, ...(ps.has(c.a) ? { a: c.a } : {}) })),
+  };
+}
+
+// Las versiones pasan por la biblia; lo corregido queda anotado. Siempre vuelven 3 (se completan con plantillas).
+function prepararVersiones(crudas, ctx) {
+  const { eleccion, biblia, n, beats } = ctx;
+  let vs = (Array.isArray(crudas) ? crudas : []).map((v) => normalizarVersion(v, eleccion)).filter(Boolean).slice(0, 3);
+  const origen = vs.length ? 'claude' : 'juego';
+  if (vs.length < 3) vs = [...vs, ...versionesLocales({ eleccion, beat: beats[n], n, biblia, semilla: ctx.clave ?? '' }).slice(vs.length)];
+  return {
+    origen,
+    versiones: vs.map((v, i) => {
+      const r = revisar(v, eleccion, biblia, n, beats[n]);
+      return { ...r.version, id: idVersion(r.version), arreglos: r.arreglos, avisos: r.avisos, de: i < (origen === 'claude' ? vs.length : 0) ? 'claude' : 'juego' };
+    }),
+  };
+}
+
+const SIN_CLAUDE = ['not_granted', 'sampling_disabled', 'not_declared', 'capability_disabled', 'capability_removed'];
+
+// Escribe la escena: guardado -> Claude -> plantillas. `sample` y `db` pueden ser null.
+async function escribirEscena(ctx, { sample = null, db = null, onText = null, signal = null } = {}) {
+  const clave = ctx.clave;
+  if (db) {
+    try { const d = await db.doc(`escenas/${clave}`).get(); if (d.exists) { const r = prepararVersiones(d.data()?.versiones, ctx); if (r.origen === 'claude') return { ...r, origen: 'guardado' }; } } catch {}
+  }
+  let sinClaude = false;
+  if (sample) {
+    try {
+      const raw = await sample.json(armarPedido(ctx), { modelTier: 'default', signal, onText });
+      const r = prepararVersiones(raw?.versiones, ctx);
+      if (r.origen === 'claude' && db) db.doc(`escenas/${clave}`).set({ clave, versiones: raw.versiones.slice(0, 3), creado: Date.now() }).catch(() => {});
+      if (r.origen === 'claude') return r;
+    } catch (e) { if (SIN_CLAUDE.includes(e?.code)) sinClaude = true; if (e?.name === 'AbortError' || e?.code === 'aborted') return { ...prepararVersiones([], ctx), cortado: true }; }
+  }
+  return { ...prepararVersiones([], ctx), sinClaude };
+}
+
+// El guion entero, como texto (formato guion).
+function guionTexto(titulo, capitulos) {
+  const out = [titulo.toUpperCase(), ''];
+  capitulos.forEach((c, n) => {
+    if (!c?.version) return;
+    out.push(`${n + 1}. ${encabezado(c.eleccion.lugar, c.eleccion.momento)}`, '');
+    for (const l of c.version.lineas) {
+      if (l.tipo === 'accion') out.push(l.texto, '');
+      else out.push(`                    ${nombreP(l.quien).toUpperCase()}`, ...(l.acotacion ? [`               (${l.acotacion})`] : []), `          ${l.texto}`, '');
+    }
+  });
+  out.push('FIN');
+  return out.join('\n');
+}
+
+return { fnv, idVersion, claveEscena, armarPedido, normalizarVersion, prepararVersiones, escribirEscena, guionTexto, MOMENTOS, LUGARES, ELEMENTOS };
+})();
+const __pelicula = (() => {
+// =====================================================================
+// PELÍCULA: el guion elegido se filma en un canvas.
+// Cada escena: un cartel con el encabezado, los personajes entran y se
+// ubican, cada línea de diálogo es un subtítulo (quien habla se mueve y
+// abre la boca), las líneas de acción se leen arriba. Los elementos
+// aparecen cuando se plantan y brillan cuando se pagan.
+// Mismo estilo de motor que Habitación: todo se dibuja con formas.
+// =====================================================================
+const { PERSONAJES, ELEMENTOS, LUGARES, nombreP, encabezado } = __datos;
+
+const W = 640;
+const H = 360;
+const PISO = 300;
+const CIELO = { dia: ['#8fc7ea', '#d8eef7'], tarde: ['#e98a5a', '#f6d29a'], noche: ['#0e1838', '#2a3a6a'] };
+
+function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
+function cielo(ctx, m, x, y, w, h, t) {
+  const g = ctx.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, CIELO[m][0]); g.addColorStop(1, CIELO[m][1]);
+  ctx.fillStyle = g; ctx.fillRect(x, y, w, h);
+  if (m === 'noche') {
+    ctx.fillStyle = '#fff';
+    for (let i = 0; i < 26; i++) { const sx = x + ((i * 97) % w), sy = y + ((i * 53) % Math.max(1, h * 0.7)); ctx.globalAlpha = 0.4 + 0.4 * Math.sin(t * 2 + i); ctx.fillRect(sx, sy, 2, 2); }
+    ctx.globalAlpha = 1; ctx.fillStyle = '#f4efd0'; ctx.beginPath(); ctx.arc(x + w * 0.8, y + h * 0.25, Math.min(18, h * 0.15), 0, 7); ctx.fill();
+  } else {
+    ctx.fillStyle = m === 'tarde' ? '#ffd27a' : '#fff6c8'; ctx.beginPath(); ctx.arc(x + w * 0.78, y + h * (m === 'tarde' ? 0.75 : 0.25), Math.min(20, h * 0.16), 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.8)';
+    for (let i = 0; i < 3; i++) { const cx = x + ((t * 6 + i * 230) % (w + 120)) - 60, cy = y + h * (0.18 + i * 0.12); ctx.beginPath(); ctx.ellipse(cx, cy, 34, 10, 0, 0, 7); ctx.ellipse(cx + 22, cy - 6, 20, 9, 0, 0, 7); ctx.fill(); }
+  }
+}
+const oscuro = (m) => (m === 'noche' ? 0.38 : m === 'tarde' ? 0.12 : 0);
+
+function fondo(ctx, lugar, m, t) {
+  const f = LUGARES[lugar]?.fondo ?? 'plaza';
+  ctx.save();
+  if (f === 'cocina') {
+    ctx.fillStyle = '#e9d7b0'; ctx.fillRect(0, 0, W, PISO);
+    ctx.fillStyle = '#d4bf94'; for (let x = 0; x < W; x += 32) for (let y = 150; y < PISO; y += 32) ctx.fillRect(x + 1, y + 1, 30, 30);
+    cielo(ctx, m, 250, 40, 140, 90, t); ctx.strokeStyle = '#7a5a3a'; ctx.lineWidth = 6; ctx.strokeRect(250, 40, 140, 90); ctx.beginPath(); ctx.moveTo(320, 40); ctx.lineTo(320, 130); ctx.stroke();
+    ctx.fillStyle = '#9a6a42'; ctx.fillRect(40, 70, 120, 18); ctx.fillStyle = '#c0504d'; ctx.fillRect(52, 50, 18, 20); ctx.fillStyle = '#5a8a6a'; ctx.fillRect(80, 54, 14, 16);
+    ctx.fillStyle = '#ddd'; ctx.fillRect(470, 190, 110, PISO - 190); ctx.fillStyle = '#333'; ctx.fillRect(480, 196, 40, 6); ctx.fillRect(530, 196, 40, 6); ctx.fillStyle = '#aaa'; ctx.fillRect(480, 220, 90, 60);
+    ctx.fillStyle = '#b07a4a'; ctx.fillRect(0, PISO, W, H - PISO); ctx.fillStyle = '#9a6a3c'; for (let x = 0; x < W; x += 80) ctx.fillRect(x, PISO, 3, H - PISO);
+  } else if (f === 'kiosco') {
+    cielo(ctx, m, 0, 0, W, PISO, t);
+    ctx.fillStyle = '#d9cbb0'; ctx.fillRect(0, 0, 70, PISO); ctx.fillRect(W - 70, 0, 70, PISO); ctx.fillRect(0, 0, W, 40);
+    ctx.fillStyle = '#c0504d'; for (let x = 0; x < W; x += 40) { ctx.fillStyle = (x / 40) % 2 ? '#f0e8d8' : '#c0504d'; ctx.fillRect(x, 40, 40, 22); }
+    ctx.fillStyle = '#7a5a3a'; ctx.fillRect(70, 110, W - 140, 8); ctx.fillRect(70, 160, W - 140, 8);
+    const col = ['#e0a030', '#c0504d', '#5a8a6a', '#3f6a8a', '#7b5ea7'];
+    for (let i = 0; i < 18; i++) { ctx.fillStyle = col[i % 5]; ctx.fillRect(84 + i * 27, 92, 18, 18); ctx.fillStyle = col[(i + 2) % 5]; ctx.fillRect(84 + i * 27, 142, 18, 18); }
+    ctx.fillStyle = '#8a6240'; ctx.fillRect(70, 230, W - 140, PISO - 230); ctx.fillStyle = '#a67a4c'; ctx.fillRect(70, 226, W - 140, 8);
+    ctx.fillStyle = 'rgba(200,230,255,.5)'; for (let i = 0; i < 4; i++) { rr(ctx, 140 + i * 100, 196, 34, 32, 6); ctx.fill(); }
+    ctx.fillStyle = '#a29d92'; ctx.fillRect(0, PISO, W, H - PISO);
+  } else if (f === 'plaza') {
+    cielo(ctx, m, 0, 0, W, PISO, t);
+    ctx.fillStyle = '#7fae5a'; ctx.fillRect(0, 220, W, PISO - 220);
+    for (const [x, s] of [[70, 1], [560, 1.2], [300, 0.7]]) { ctx.fillStyle = '#6b4a2b'; ctx.fillRect(x - 6 * s, 200 - 40 * s, 12 * s, 60 * s + 30); ctx.fillStyle = '#4f8a3a'; ctx.beginPath(); ctx.arc(x, 150 - 30 * s, 50 * s, 0, 7); ctx.arc(x - 30 * s, 175 - 30 * s, 36 * s, 0, 7); ctx.arc(x + 30 * s, 175 - 30 * s, 36 * s, 0, 7); ctx.fill(); }
+    ctx.fillStyle = '#7a5a3a'; ctx.fillRect(390, 262, 120, 10); ctx.fillRect(390, 244, 120, 6); ctx.fillRect(398, 272, 6, 24); ctx.fillRect(496, 272, 6, 24);
+    ctx.fillStyle = '#333'; ctx.fillRect(196, 120, 6, 180); ctx.fillStyle = m === 'noche' ? '#ffe9a0' : '#ddd'; ctx.beginPath(); ctx.arc(199, 116, 12, 0, 7); ctx.fill();
+    if (m === 'noche') { ctx.fillStyle = 'rgba(255,233,160,.18)'; ctx.beginPath(); ctx.moveTo(199, 120); ctx.lineTo(140, PISO); ctx.lineTo(260, PISO); ctx.fill(); }
+    ctx.fillStyle = '#c9b79a'; ctx.fillRect(0, PISO, W, H - PISO);
+  } else if (f === 'terraza') {
+    cielo(ctx, m, 0, 0, W, PISO, t);
+    ctx.fillStyle = m === 'noche' ? '#1a2240' : '#7a8aa0';
+    for (let i = 0; i < 12; i++) { const h = 60 + ((i * 37) % 90); ctx.fillRect(i * 56, 250 - h, 50, h); }
+    if (m === 'noche') { ctx.fillStyle = '#ffd96a'; for (let i = 0; i < 40; i++) ctx.fillRect(((i * 61) % 620) + 8, 170 + ((i * 29) % 70), 5, 6); }
+    ctx.strokeStyle = '#555'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(40, 120); ctx.quadraticCurveTo(320, 150, 600, 120); ctx.stroke();
+    const ropa = ['#c0504d', '#f0e8d8', '#3f6a8a', '#e0a030'];
+    ropa.forEach((c, i) => { const x = 120 + i * 110, y = 128 + Math.sin(i) * 4; ctx.fillStyle = c; ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 2 + i) * 0.06); ctx.fillRect(-16, 0, 32, 38); ctx.restore(); });
+    ctx.fillStyle = '#8a8a8a'; ctx.fillRect(0, 250, W, 8); for (let x = 10; x < W; x += 30) ctx.fillRect(x, 250, 4, 50);
+    ctx.fillStyle = '#b5a48a'; ctx.fillRect(0, PISO, W, H - PISO);
+  } else if (f === 'colectivo') {
+    ctx.fillStyle = '#cfd6c9'; ctx.fillRect(0, 0, W, PISO);
+    for (let i = 0; i < 4; i++) {
+      const x = 30 + i * 152; ctx.save(); ctx.beginPath(); ctx.rect(x, 50, 130, 110); ctx.clip();
+      cielo(ctx, m, x, 50, 130, 110, t);
+      ctx.fillStyle = m === 'noche' ? '#222a44' : '#8a7a6a';
+      for (let k = 0; k < 6; k++) { const bx = x + ((k * 70 - t * 90) % 420 + 420) % 420 - 140; ctx.fillRect(bx, 90 + (k % 3) * 12, 50, 80); }
+      ctx.restore(); ctx.strokeStyle = '#555'; ctx.lineWidth = 5; ctx.strokeRect(x, 50, 130, 110);
+    }
+    ctx.fillStyle = '#c9a03a'; ctx.fillRect(0, 20, W, 6); for (const x of [110, 330, 540]) ctx.fillRect(x, 20, 6, PISO - 20);
+    ctx.fillStyle = '#3f6a8a'; for (const x of [20, 240, 460]) { rr(ctx, x, 210, 70, 70, 8); ctx.fill(); }
+    ctx.fillStyle = '#555'; ctx.fillRect(0, PISO, W, H - PISO);
+  } else {
+    cielo(ctx, m, 0, 0, W, 220, t);
+    ctx.fillStyle = m === 'noche' ? '#14244a' : '#3a78a8'; ctx.fillRect(0, 200, W, PISO - 180);
+    ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 2;
+    for (let r = 0; r < 4; r++) { ctx.beginPath(); for (let x = 0; x <= W; x += 10) ctx.lineTo(x, 214 + r * 18 + Math.sin(x / 30 + t * 2 + r) * 3); ctx.stroke(); }
+    ctx.fillStyle = '#eee'; ctx.fillRect(560, 120, 18, 80); ctx.fillStyle = '#c0504d'; ctx.fillRect(560, 140, 18, 12); ctx.fillRect(560, 170, 18, 12);
+    ctx.fillStyle = m === 'noche' ? `rgba(255,240,160,${0.5 + 0.5 * Math.sin(t * 3)})` : '#ffe9a0'; ctx.fillRect(558, 108, 22, 12);
+    ctx.strokeStyle = '#333'; ctx.lineWidth = 2; for (let i = 0; i < 3; i++) { const gx = (t * 30 + i * 200) % (W + 40) - 20, gy = 70 + i * 20 + Math.sin(t * 3 + i) * 6; ctx.beginPath(); ctx.moveTo(gx - 8, gy); ctx.quadraticCurveTo(gx - 4, gy - 5, gx, gy); ctx.quadraticCurveTo(gx + 4, gy - 5, gx + 8, gy); ctx.stroke(); }
+    ctx.fillStyle = '#8a6240'; ctx.fillRect(0, 270, W, H - 270); ctx.fillStyle = '#6b4a2b'; for (let x = 0; x < W; x += 40) ctx.fillRect(x, 270, 3, H - 270); ctx.fillRect(0, 266, W, 6);
+  }
+  const o = oscuro(m); if (o) { ctx.fillStyle = `rgba(10,15,40,${o})`; ctx.fillRect(0, 0, W, H); }
+  ctx.restore();
+}
+
+// Un personaje de frente. x, y: los pies. s: escala. paso: fase de la caminata (null = quieto).
+function persona(ctx, id, x, y, s, { paso = null, boca = 0, dir = 1, t = 0 } = {}) {
+  const d = PERSONAJES[id]?.dibujo; if (!d) return;
+  const k = s * d.alto, sw = paso == null ? 0 : Math.sin(paso) * 0.5;
+  ctx.save(); ctx.translate(x, y); ctx.scale(k, k);
+  ctx.fillStyle = 'rgba(0,0,0,.2)'; ctx.beginPath(); ctx.ellipse(0, 0, 22, 5, 0, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 7; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-6, -46); ctx.lineTo(-6 + Math.sin(sw) * 16, -4); ctx.moveTo(6, -46); ctx.lineTo(6 - Math.sin(sw) * 16, -4); ctx.stroke();
+  if (d.rasgo === 'guitarra') { ctx.fillStyle = '#a0632d'; ctx.save(); ctx.translate(-14 * dir, -80); ctx.rotate(-0.5 * dir); ctx.beginPath(); ctx.ellipse(0, 18, 13, 16, 0, 0, 7); ctx.fill(); ctx.fillRect(-3, -30, 6, 40); ctx.restore(); }
+  ctx.fillStyle = d.ropa; rr(ctx, -18, -100, 36, 58, 12); ctx.fill();
+  ctx.strokeStyle = d.ropa; ctx.lineWidth = 8;
+  const brazo = paso == null ? (boca ? Math.sin(t * 6) * 0.4 : 0) : -sw;
+  ctx.beginPath(); ctx.moveTo(-16, -92); ctx.lineTo(-24 + Math.sin(brazo) * 10, -56); ctx.moveTo(16, -92); ctx.lineTo(24 - Math.sin(brazo) * 10 + (boca ? 6 : 0), boca ? -70 : -56); ctx.stroke();
+  ctx.fillStyle = d.piel; ctx.beginPath(); ctx.arc(-24 + Math.sin(brazo) * 10, -54, 5, 0, 7); ctx.arc(24 - Math.sin(brazo) * 10 + (boca ? 6 : 0), boca ? -68 : -54, 5, 0, 7); ctx.fill();
+  if (d.rasgo === 'placa') { ctx.fillStyle = '#e8c84a'; ctx.beginPath(); ctx.arc(-8, -84, 4, 0, 7); ctx.fill(); }
+  ctx.fillStyle = d.piel; ctx.beginPath(); ctx.arc(0, -120, 20, 0, 7); ctx.fill();
+  ctx.fillStyle = d.pelo;
+  if (d.rasgo === 'rodete') { ctx.beginPath(); ctx.arc(0, -126, 20, Math.PI, 0); ctx.fill(); ctx.beginPath(); ctx.arc(0, -146, 9, 0, 7); ctx.fill(); }
+  else if (d.rasgo === 'gorra') { ctx.beginPath(); ctx.arc(0, -126, 20, Math.PI, 0); ctx.fill(); ctx.fillStyle = '#3f6a8a'; ctx.fillRect(-20, -134, 40, 8); ctx.fillRect(0 * dir - (dir < 0 ? 26 : 0), -130, 26, 5); }
+  else if (d.rasgo === 'rulos') { for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.arc(i * 6, -136 + Math.abs(i) * 2, 8, 0, 7); ctx.fill(); } }
+  else if (d.rasgo === 'anteojos') { ctx.beginPath(); ctx.arc(0, -126, 21, Math.PI, 0); ctx.fill(); ctx.beginPath(); ctx.arc(-17, -118, 7, 0, 7); ctx.arc(17, -118, 7, 0, 7); ctx.fill(); }
+  else { ctx.beginPath(); ctx.arc(0, -125, 21, Math.PI * 1.05, -0.05); ctx.fill(); }
+  ctx.fillStyle = '#222'; ctx.beginPath(); ctx.arc(-7 + dir * 2, -121, 2.4, 0, 7); ctx.arc(7 + dir * 2, -121, 2.4, 0, 7); ctx.fill();
+  if (d.rasgo === 'anteojos') { ctx.strokeStyle = '#333'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(-7 + dir * 2, -121, 5, 0, 7); ctx.moveTo(10 + dir * 2, -121); ctx.arc(7 + dir * 2, -121, 5, 0, 7); ctx.stroke(); }
+  ctx.fillStyle = '#7a2a2a';
+  if (boca > 0) { ctx.beginPath(); ctx.ellipse(dir * 2, -110, 5, 1 + 4 * boca, 0, 0, 7); ctx.fill(); }
+  else { ctx.strokeStyle = '#7a2a2a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(dir * 2, -113, 5, 0.3, Math.PI - 0.3); ctx.stroke(); }
+  ctx.restore();
+}
+
+function elemento(ctx, id, x, y, s = 1, brillo = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+  if (brillo > 0) { const g = ctx.createRadialGradient(0, -12, 2, 0, -12, 34); g.addColorStop(0, `rgba(255,236,150,${0.9 * brillo})`); g.addColorStop(1, 'rgba(255,236,150,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -12, 34, 0, 7); ctx.fill(); }
+  ctx.lineWidth = 2; ctx.strokeStyle = '#3a2a1a';
+  switch (id) {
+    case 'carta': ctx.fillStyle = '#f4ecd8'; ctx.fillRect(-14, -22, 28, 18); ctx.strokeRect(-14, -22, 28, 18); ctx.beginPath(); ctx.moveTo(-14, -22); ctx.lineTo(0, -11); ctx.lineTo(14, -22); ctx.stroke(); ctx.fillStyle = '#c0504d'; ctx.beginPath(); ctx.arc(0, -11, 3, 0, 7); ctx.fill(); break;
+    case 'llave': ctx.strokeStyle = '#c9a03a'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(-8, -12, 6, 0, 7); ctx.moveTo(-2, -12); ctx.lineTo(14, -12); ctx.moveTo(10, -12); ctx.lineTo(10, -6); ctx.moveTo(14, -12); ctx.lineTo(14, -6); ctx.stroke(); break;
+    case 'paraguas': ctx.fillStyle = '#c0504d'; ctx.beginPath(); ctx.arc(0, -18, 16, Math.PI, 0); ctx.fill(); ctx.strokeStyle = '#333'; ctx.beginPath(); ctx.moveTo(0, -18); ctx.lineTo(0, -2); ctx.arc(-3, -2, 3, 0, Math.PI); ctx.stroke(); break;
+    case 'foto': ctx.fillStyle = '#fff'; ctx.fillRect(-13, -28, 26, 24); ctx.strokeRect(-13, -28, 26, 24); ctx.fillStyle = '#a08a6a'; ctx.fillRect(-10, -25, 20, 15); ctx.fillStyle = '#6b4a2b'; for (const px of [-6, 0, 6]) { ctx.beginPath(); ctx.arc(px, -19, 2.5, 0, 7); ctx.fill(); } break;
+    case 'radio': ctx.fillStyle = '#8a6240'; rr(ctx, -16, -24, 32, 22, 4); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#d9c49f'; ctx.beginPath(); ctx.arc(-6, -13, 6, 0, 7); ctx.fill(); ctx.fillStyle = '#333'; ctx.fillRect(4, -18, 8, 3); ctx.beginPath(); ctx.moveTo(10, -24); ctx.lineTo(16, -36); ctx.stroke(); break;
+    case 'torta': ctx.fillStyle = '#f0d8c8'; ctx.fillRect(-15, -18, 30, 16); ctx.fillStyle = '#c0504d'; ctx.fillRect(-15, -20, 30, 5); ctx.fillStyle = '#fff'; ctx.fillRect(-1, -30, 3, 10); ctx.fillStyle = '#ffb030'; ctx.beginPath(); ctx.arc(0.5, -32, 2.5, 0, 7); ctx.fill(); break;
+    case 'billete': ctx.fillStyle = '#d8e8b0'; ctx.fillRect(-16, -20, 32, 16); ctx.strokeRect(-16, -20, 32, 16); ctx.fillStyle = '#4a6a2a'; ctx.font = 'bold 9px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('777', 0, -9); break;
+    case 'linterna': ctx.fillStyle = '#3f6a8a'; ctx.fillRect(-14, -16, 22, 9); ctx.fillStyle = '#ddd'; ctx.fillRect(8, -18, 6, 13); if (brillo > 0) { ctx.fillStyle = 'rgba(255,240,170,.5)'; ctx.beginPath(); ctx.moveTo(14, -16); ctx.lineTo(44, -30); ctx.lineTo(44, 4); ctx.lineTo(14, -7); ctx.fill(); } break;
+  }
+  ctx.restore();
+}
+
+function partir(ctx, texto, ancho) {
+  const out = []; let linea = '';
+  for (const p of texto.split(' ')) { const prueba = linea ? `${linea} ${p}` : p; if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = p; } else linea = prueba; }
+  if (linea) out.push(linea);
+  return out;
+}
+
+// ---------- el plan: qué pasa en cada momento ----------
+const durLinea = (l) => Math.min(7.5, 1.7 + l.texto.length * 0.055);
+function planPelicula(titulo, capitulos) {
+  const pasos = [{ tipo: 'portada', texto: titulo, dur: 3 }];
+  capitulos.forEach((c, n) => {
+    if (!c?.version) return;
+    pasos.push({ tipo: 'titulo', n, cap: c, dur: 2.4 });
+    c.version.lineas.forEach((l, i) => pasos.push({ tipo: 'linea', n, cap: c, i, linea: l, dur: durLinea(l) }));
+    pasos.push({ tipo: 'pausa', n, cap: c, dur: 0.8 });
+  });
+  const reparto = [...new Set(capitulos.flatMap((c) => c?.eleccion?.personajes ?? []))];
+  pasos.push({ tipo: 'fin', reparto, dur: 5 });
+  return pasos;
+}
+const duracionTotal = (pasos) => pasos.reduce((a, p) => a + p.dur, 0);
+
+const VOCES = { marta: 'glassy', tito: 'rounded', rulo: 'airy', nene: 'glassy', paz: 'rounded', ciro: 'airy' };
+
+// El proyector: dibuja el plan en el canvas. tts es opcional (null = subtítulos solos).
+function crearProyector(canvas, { titulo, capitulos, tts = null, alCambiar = () => {}, velocidad = 1 }) {
+  const ctx = canvas.getContext('2d');
+  const pasos = planPelicula(titulo, capitulos);
+  let k = 0, tPaso = 0, t = 0, corriendo = false, raf = 0, ultimo = 0, hablando = null, vel = velocidad, voces = !!tts;
+  let escena = null; // { n, actores: {id: {x, meta, visible, paso}}, props: {id: {visible, x, y}} }
+
+  function slots(c) { const ps = c.eleccion.personajes; return Object.fromEntries(ps.map((p, i) => [p, W * (i + 1) / (ps.length + 1)])); }
+  function prepararEscena(c, n) {
+    const sl = slots(c), actores = {};
+    const entraDespues = new Set(c.version.lineas.filter((l) => l.hace === 'entra').map((l) => l.quien));
+    for (const p of c.eleccion.personajes) {
+      const meta = sl[p], afuera = meta < W / 2 ? -60 : W + 60;
+      actores[p] = { x: entraDespues.has(p) ? afuera : afuera, meta: entraDespues.has(p) ? afuera : meta, visible: true, paso: 0, dir: meta < W / 2 ? 1 : -1, salida: afuera };
+    }
+    const props = {};
+    const nuevos = new Set(c.version.planta);
+    c.eleccion.elementos.forEach((e, i) => { props[e] = { visible: !nuevos.has(e), x: i ? W - 64 : 64, y: PISO - 34, brillo: 0, activo: false }; });
+    escena = { n, c, actores, props, sl };
+  }
+  function aplicarLinea(l) {
+    const a = l.quien && escena.actores[l.quien];
+    if (l.tipo === 'accion' && a) {
+      if (l.hace === 'entra') a.meta = escena.sl[l.quien];
+      else if (l.hace === 'sale') a.meta = a.salida;
+    }
+    for (const p of Object.values(escena.props)) p.activo = false;
+    const nom = (e) => ELEMENTOS[e].corto.toLowerCase().split(' ')[0];
+    for (const [e, p] of Object.entries(escena.props)) {
+      if (l.elemento === e || l.texto.toLowerCase().includes(nom(e))) { p.visible = true; p.activo = true; }
+    }
+  }
+  function entrar(i) {
+    k = i; tPaso = 0; const p = pasos[k]; if (!p) return;
+    if (p.tipo === 'titulo') prepararEscena(p.cap, p.n);
+    if (p.tipo === 'linea') {
+      if (!escena || escena.n !== p.n) { prepararEscena(p.cap, p.n); for (const a of Object.values(escena.actores)) a.x = a.meta; }
+      // los que no entran con una línea, ya llegaron
+      if (p.i === 0) for (const [id, a] of Object.entries(escena.actores)) if (!p.cap.version.lineas.some((l) => l.hace === 'entra' && l.quien === id)) a.meta = escena.sl[id];
+      aplicarLinea(p.linea);
+      if (voces && tts) {
+        const texto = p.linea.tipo === 'dialogo' ? p.linea.texto : p.linea.texto;
+        hablando = tts.speak(texto, { voice: p.linea.tipo === 'dialogo' ? VOCES[p.linea.quien] : 'buttery', language: 'es' }).catch(() => {}).then(() => { hablando = 'listo'; });
+      } else hablando = null;
+    }
+    alCambiar({ k, total: pasos.length, paso: p, escena: p.n ?? null });
+  }
+  function tick(ahora) {
+    const dt = Math.min(0.05, (ahora - (ultimo || ahora)) / 1000); ultimo = ahora;
+    if (corriendo) {
+      t += dt; tPaso += dt * vel;
+      const p = pasos[k];
+      const listo = hablando && hablando !== 'listo' ? false : hablando === 'listo' ? tPaso > 0.6 : tPaso >= p.dur;
+      if (listo) { if (k + 1 < pasos.length) entrar(k + 1); else { corriendo = false; alCambiar({ k, total: pasos.length, paso: p, terminado: true }); } }
+    }
+    if (escena) for (const a of Object.values(escena.actores)) {
+      const d = a.meta - a.x;
+      if (Math.abs(d) > 1) { a.x += Math.sign(d) * Math.min(Math.abs(d), 110 * dt * vel); a.paso += dt * 10 * vel; a.dir = Math.sign(d); } else { a.x = a.meta; a.paso = null; }
+    }
+    dibujar(); raf = requestAnimationFrame(tick);
+  }
+  function dibujar() {
+    const p = pasos[k] ?? pasos[pasos.length - 1];
+    ctx.clearRect(0, 0, W, H);
+    if (p.tipo === 'portada' || p.tipo === 'fin') {
+      ctx.fillStyle = '#0d0d10'; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = '#f4ecd8'; ctx.textAlign = 'center';
+      if (p.tipo === 'portada') { ctx.font = '600 15px "Courier Prime", monospace'; ctx.fillText('SALA DE GUION presenta', W / 2, 140); ctx.font = '700 34px "Courier Prime", monospace'; partir(ctx, p.texto.toUpperCase(), W - 80).forEach((l, i) => ctx.fillText(l, W / 2, 190 + i * 38)); }
+      else {
+        ctx.font = '700 40px "Courier Prime", monospace'; ctx.fillText('FIN', W / 2, 120);
+        ctx.font = '15px "Courier Prime", monospace'; ctx.fillText('Con', W / 2, 170);
+        p.reparto.forEach((id, i) => { persona(ctx, id, W / 2 + (i - (p.reparto.length - 1) / 2) * 80, 330, 0.6, { t }); });
+        ctx.fillText(p.reparto.map(nombreP).join(' · '), W / 2, 195);
+      }
+      return;
+    }
+    if (!escena) return;
+    fondo(ctx, escena.c.eleccion.lugar, escena.c.eleccion.momento, t);
+    for (const [e, pr] of Object.entries(escena.props)) {
+      if (!pr.visible) continue;
+      pr.brillo += ((pr.activo ? 1 : 0) - pr.brillo) * 0.12;
+      const sube = pr.brillo * 30;
+      elemento(ctx, e, pr.x, pr.y - sube + Math.sin(t * 3) * pr.brillo * 3, 1.3 + pr.brillo * 0.6, pr.brillo);
+    }
+    const habla = p.tipo === 'linea' && p.linea.tipo === 'dialogo' ? p.linea.quien : null;
+    const orden = Object.entries(escena.actores).sort((a, b) => (a[0] === habla) - (b[0] === habla));
+    for (const [id, a] of orden) {
+      const hab = id === habla;
+      persona(ctx, id, a.x, PISO + 30 - (hab ? Math.abs(Math.sin(t * 5)) * 3 : 0), 1.25, { paso: a.paso, boca: hab ? Math.abs(Math.sin(t * 14)) : 0, dir: a.paso == null ? (a.x < W / 2 ? 1 : -1) : a.dir, t });
+    }
+    // barras de cine
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 14); ctx.fillRect(0, H - 14, W, 14);
+    if (p.tipo === 'titulo') {
+      const a = Math.min(1, tPaso * 2, (p.dur - tPaso) * 2);
+      ctx.fillStyle = `rgba(0,0,0,${0.75 * a})`; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = `rgba(244,236,216,${a})`; ctx.textAlign = 'center'; ctx.font = '700 15px "Courier Prime", monospace';
+      ctx.fillText(`ESCENA ${p.n + 1}`, W / 2, 150);
+      ctx.font = '700 20px "Courier Prime", monospace'; partir(ctx, encabezado(p.cap.eleccion.lugar, p.cap.eleccion.momento), W - 60).forEach((l, i) => ctx.fillText(l, W / 2, 182 + i * 24));
+      ctx.font = 'italic 15px "Courier Prime", monospace'; ctx.fillText(p.cap.version.titulo, W / 2, 236);
+    }
+    if (p.tipo === 'linea') {
+      const l = p.linea;
+      ctx.textAlign = 'center';
+      if (l.tipo === 'accion') {
+        ctx.font = 'italic 23px "Courier Prime", monospace';
+        const ls = partir(ctx, l.texto, W - 70);
+        ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(ctx, 22, 20, W - 44, 16 + ls.length * 28, 8); ctx.fill();
+        ctx.fillStyle = '#f4ecd8'; ls.forEach((s, i) => ctx.fillText(s, W / 2, 44 + i * 28));
+      } else {
+        ctx.font = '700 25px "Courier Prime", monospace';
+        const ls = partir(ctx, l.texto, W - 56);
+        const y0 = H - 24 - ls.length * 30;
+        ctx.fillStyle = 'rgba(0,0,0,.7)'; rr(ctx, 14, y0 - 34, W - 28, 40 + ls.length * 30, 8); ctx.fill();
+        ctx.fillStyle = PERSONAJES[l.quien].dibujo.ropa === '#2f2f3a' ? '#b8b8d8' : lighten(PERSONAJES[l.quien].dibujo.ropa);
+        ctx.font = '700 19px "Courier Prime", monospace'; ctx.fillText(`${nombreP(l.quien).toUpperCase()}${l.acotacion ? ` (${l.acotacion})` : ''}`, W / 2, y0 - 10);
+        ctx.fillStyle = '#fff'; ctx.font = '700 25px "Courier Prime", monospace'; ls.forEach((s, i) => ctx.fillText(s, W / 2, y0 + 16 + i * 30));
+      }
+    }
+  }
+  const api = {
+    pasos,
+    play() { if (k >= pasos.length - 1 && pasos[k]?.tipo === 'fin') entrar(0); corriendo = true; if (k === 0 && tPaso === 0) entrar(0); },
+    pausa() { corriendo = false; tts?.stop?.(); hablando = null; },
+    get corriendo() { return corriendo; },
+    irA(i) { tts?.stop?.(); entrar(Math.max(0, Math.min(pasos.length - 1, i))); },
+    escena(n) { const i = pasos.findIndex((p) => p.tipo === 'titulo' && p.n === n); if (i >= 0) api.irA(i); },
+    siguienteEscena() { const n = pasos[k]?.n; const i = pasos.findIndex((p, j) => j > k && p.tipo === 'titulo' && p.n !== n); api.irA(i >= 0 ? i : pasos.length - 1); },
+    anteriorEscena() { const n = pasos[k]?.n ?? 0; let i = -1; for (let j = 0; j < k; j++) if (pasos[j].tipo === 'titulo' && pasos[j].n === n - 1) i = j; if (i < 0) i = pasos.findIndex((p) => p.tipo === 'titulo' && p.n === n); api.irA(Math.max(0, i)); },
+    set velocidad(v) { vel = v; }, get velocidad() { return vel; },
+    set voces(v) { voces = !!v && !!tts; if (!voces) tts?.stop?.(); }, get voces() { return voces; },
+    detener() { corriendo = false; cancelAnimationFrame(raf); tts?.stop?.(); },
+    get k() { return k; },
+  };
+  entrar(0);
+  raf = requestAnimationFrame(tick);
+  return api;
+}
+function lighten(hex) {
+  const n = parseInt(hex.slice(1), 16), f = (c) => Math.min(255, Math.round(c + (255 - c) * 0.45));
+  return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
+}
+
+return { W, H, PISO, fondo, persona, elemento, planPelicula, duracionTotal, crearProyector };
+})();
+// =====================================================================
+// SALA DE GUION: la pantalla.
+// Tablero (las escenas del corto) -> mesa (elegís lugar, momento,
+// personajes y elementos) -> sala (3 versiones, cada una la propone un
+// personaje) -> elegís una -> la biblia la suma -> la siguiente.
+// Al final (o cuando quieras), la película.
+// =====================================================================
+const { PERSONAJES, LUGARES, ELEMENTOS, MOMENTOS, ESTRUCTURAS, TONOS, MAX_PERSONAJES, MAX_ELEMENTOS, nombreP, nombreE, encabezado } = __datos;
+const { construirBiblia, noDisponible, sinPagar, resumenBiblia } = __biblia;
+const { escribirEscena, claveEscena, guionTexto } = __escritor;
+const { crearProyector, fondo, persona, elemento, duracionTotal, W, H } = __pelicula;
+
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...hijos) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v); }
+  for (const h of hijos.flat()) if (h != null) e.append(h.nodeType ? h : document.createTextNode(String(h)));
+  return e;
+};
+const capacidad = (n) => (window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null));
+
+// ---------- estado (se guarda en este navegador) ----------
+const GUARDA = 'sala-de-guion-v1';
+const vacio = () => ({ titulo: 'El billete de Nené', estructura: 8, caps: [], actual: nuevaEleccion() });
+function nuevaEleccion(prev) { return { lugar: null, momento: prev?.momento ?? 'dia', personajes: [], elementos: [] }; }
+let s = cargar();
+function cargar() { try { const x = JSON.parse(localStorage.getItem(GUARDA)); if (x && Array.isArray(x.caps) && ESTRUCTURAS[x.estructura]) return x; } catch {} return vacio(); }
+function guardar() { try { localStorage.setItem(GUARDA, JSON.stringify(s)); } catch {} }
+
+let tab = 'personajes', escribiendo = null, propuesta = null, mirando = null, sinClaude = false;
+// propuesta: { n, eleccion, versiones, origen } (las 3 que se están mirando). mirando: n de una escena ya hecha.
+const beats = () => ESTRUCTURAS[s.estructura];
+const nActual = () => s.caps.length;
+const biblia = (hasta = s.caps.length) => construirBiblia(s.caps.slice(0, hasta));
+const terminada = () => s.caps.length >= beats().length;
+
+// ---------- dibujitos de las fichas ----------
+function miniatura(tipo, id, tam = 46) {
+  const c = el('canvas', { width: tam * 2, height: tam * 2, 'aria-hidden': 'true' });
+  const g = c.getContext('2d');
+  if (tipo === 'lugar') { g.save(); g.scale((tam * 2) / (H * 0.9), (tam * 2) / (H * 0.9)); g.translate(-(W - H * 0.9) / 2, 0); fondo(g, id, 'dia', 3); g.restore(); }
+  else if (tipo === 'momento') { g.save(); g.scale((tam * 2) / H, (tam * 2) / H); g.translate(-(W - H) / 2 - 140, 0); fondo(g, 'terraza', id, 3); g.restore(); }
+  else if (tipo === 'personajes') persona(g, id, tam, tam * 2.3, tam / 62, {});
+  else elemento(g, id, tam, tam * 1.35, tam / 17);
+  return c;
+}
+const textoFicha = {
+  personajes: (id) => [PERSONAJES[id].nombre, PERSONAJES[id].quien],
+  lugar: (id) => [LUGARES[id].nombre, LUGARES[id].int ? 'Interior' : 'Exterior'],
+  elementos: (id) => [ELEMENTOS[id].corto, ''],
+  momento: (id) => [MOMENTOS[id].charAt(0) + MOMENTOS[id].slice(1).toLowerCase(), ''],
+};
+const listaDe = { personajes: PERSONAJES, lugar: LUGARES, elementos: ELEMENTOS, momento: MOMENTOS };
+
+// ---------- poner y sacar fichas ----------
+function puesta(tipo, id) { const a = s.actual; return tipo === 'lugar' || tipo === 'momento' ? a[tipo] === id : a[tipo].includes(id); }
+function poner(tipo, id, alternar = true) {
+  const a = s.actual;
+  if (tipo === 'elementos' && noDisponible(biblia(), id)) { aviso(noDisponible(biblia(), id)); return; }
+  if (tipo === 'lugar' || tipo === 'momento') a[tipo] = alternar && a[tipo] === id && tipo === 'lugar' ? null : id;
+  else if (a[tipo].includes(id)) { if (alternar) a[tipo] = a[tipo].filter((x) => x !== id); }
+  else {
+    const max = tipo === 'personajes' ? MAX_PERSONAJES : MAX_ELEMENTOS;
+    if (a[tipo].length >= max) a[tipo].shift();
+    a[tipo].push(id);
+  }
+  guardar(); pintarMesa(); pintarFichas();
+}
+let relojAviso = 0;
+function aviso(t) { const p = $('#m-pistas'); const li = el('li', { class: 'flash' }, t); p.prepend(li); clearTimeout(relojAviso); relojAviso = setTimeout(() => li.remove(), 3500); }
+
+// ---------- arrastrar (mouse: al mover; dedo: manteniendo apretado) ----------
+let arrastre = null;
+function armarArrastre(btn, tipo, id) {
+  btn.addEventListener('pointerdown', (e) => {
+    if (e.button > 0) return;
+    if (e.pointerType === 'mouse') e.preventDefault(); // que no seleccione texto al arrastrar
+    const inicio = { x: e.clientX, y: e.clientY, t: performance.now() };
+    let armado = false, movido = false, reloj = 0;
+    const armar = () => {
+      armado = true;
+      const f = btn.cloneNode(true); f.classList.add('fantasma'); f.style.width = `${btn.offsetWidth}px`;
+      document.body.append(f); btn.classList.add('agarrada');
+      arrastre = { tipo, id, f };
+      mover(e);
+    };
+    const mover = (ev) => {
+      if (!arrastre) return;
+      arrastre.f.style.left = `${ev.clientX - 30}px`; arrastre.f.style.top = `${ev.clientY - 24}px`;
+      document.querySelectorAll('.zona').forEach((z) => z.classList.remove('encima'));
+      const z = zonaEn(ev.clientX, ev.clientY); if (z && z.dataset.zona === tipo) z.classList.add('encima');
+    };
+    if (e.pointerType !== 'mouse') reloj = setTimeout(() => { if (!movido) { armar(); navigator.vibrate?.(15); } }, 220);
+    const onMove = (ev) => {
+      const d = Math.hypot(ev.clientX - inicio.x, ev.clientY - inicio.y);
+      if (!armado && d > 6) { movido = true; clearTimeout(reloj); if (e.pointerType === 'mouse') armar(); }
+      if (armado) mover(ev);
+    };
+    const fin = (ev) => {
+      clearTimeout(reloj);
+      window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', fin); window.removeEventListener('pointercancel', cancelar);
+      if (armado && arrastre) {
+        const z = zonaEn(ev.clientX, ev.clientY);
+        arrastre.f.remove(); btn.classList.remove('agarrada'); document.querySelectorAll('.zona').forEach((x) => x.classList.remove('encima'));
+        arrastre = null;
+        if (z && z.dataset.zona === tipo) poner(tipo, id, false);
+      } else if (!movido) poner(tipo, id);
+    };
+    const cancelar = () => { clearTimeout(reloj); if (arrastre) { arrastre.f.remove(); btn.classList.remove('agarrada'); arrastre = null; } window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerup', fin); };
+    window.addEventListener('pointermove', onMove); window.addEventListener('pointerup', fin); window.addEventListener('pointercancel', cancelar);
+  });
+  btn.addEventListener('click', (e) => { if (e.detail === 0) poner(tipo, id); }); // teclado (Enter / espacio)
+  btn.addEventListener('contextmenu', (e) => e.preventDefault());
+}
+document.addEventListener('touchmove', (e) => { if (arrastre) e.preventDefault(); }, { passive: false });
+function zonaEn(x, y) { const n = document.elementFromPoint(x, y); return n?.closest?.('[data-zona]') ?? null; }
+
+function ficha(tipo, id, chica = false) {
+  const [nom, sub] = textoFicha[tipo](id);
+  const no = tipo === 'elementos' ? noDisponible(biblia(), id) : null;
+  const b = el('button', { type: 'button', class: `ficha${chica ? ' chica' : ''}${puesta(tipo, id) ? ' puesta' : ''}${no ? ' no' : ''}`, 'data-tipo': tipo, 'data-id': id, title: no || '', 'aria-pressed': puesta(tipo, id) ? 'true' : 'false' },
+    miniatura(tipo, id, chica ? 30 : 46), el('span', { class: 'tx' }, el('b', {}, nom), sub ? el('span', {}, sub) : null, no ? el('span', {}, no) : null));
+  armarArrastre(b, tipo, id);
+  return b;
+}
+
+// ---------- pintar ----------
+function pintarTablero() {
+  const ol = $('#tablero'); ol.replaceChildren();
+  const bs = beats();
+  bs.forEach((b, n) => {
+    const c = s.caps[n];
+    const clase = c ? 'hecha' : n === nActual() ? 'actual' : 'futura';
+    const btn = el('button', { type: 'button', class: `escena-t ${clase}`, disabled: !c && n !== nActual() },
+      el('span', { class: 'n' }, el('span', {}, `Escena ${n + 1}`), el('span', { class: 'acto' }, `ACTO ${b.acto}`)),
+      el('span', { class: 'f' }, b.nombre),
+      el('span', { class: 'r' }, c ? c.version.titulo : n === nActual() ? 'La estás armando' : b.pide));
+    btn.addEventListener('click', () => { if (c) mirarEscena(n); else { mirando = null; pintarTodo(); $('#mesa').scrollIntoView({ behavior: 'smooth', block: 'start' }); } });
+    ol.append(el('li', { class: 'tarjeta' }, btn));
+  });
+  document.querySelectorAll('.estructura button').forEach((b) => { b.setAttribute('aria-pressed', String(Number(b.dataset.est) === s.estructura)); b.disabled = s.caps.length > 0 && Number(b.dataset.est) !== s.estructura; });
+  const listo = s.caps.length;
+  $('#b-pelicula').textContent = listo ? `▶ Película (${listo})` : '▶ Película';
+  $('#b-pelicula').disabled = !listo;
+}
+
+function pintarMesa() {
+  const n = nActual(), bs = beats(), mesa = $('#mesa');
+  if (terminada()) {
+    mesa.replaceChildren(el('div', { class: 'mesa-cab' }, el('div', {}, el('p', { class: 'eyebrow' }, 'Guion terminado'), el('h2', {}, s.titulo), el('p', { class: 'pide' }, `${s.caps.length} escenas. La película dura unos ${minutos(duracionTotal(crearPlanSolo()))}.`))),
+      el('div', { class: 'mesa-botones' }, el('button', { type: 'button', onclick: () => abrirGuion() }, 'Leer el guion'), el('button', { type: 'button', class: 'primario', onclick: () => abrirPelicula() }, '▶ Ver la película')),
+      el('div', { class: 'mesa-botones' }, el('button', { type: 'button', class: 'suave', onclick: nuevaPelicula }, 'Empezar otra película')));
+    mesa.dataset.terminada = '1';
+    return;
+  }
+  if (mesa.dataset.terminada) location.reload();
+  const b = bs[n], a = s.actual;
+  $('#m-num').textContent = `Escena ${n + 1} de ${bs.length} · Acto ${b.acto}`;
+  $('#m-funcion').textContent = b.nombre;
+  $('#m-pide').textContent = b.pide;
+  $('#m-encabezado').textContent = a.lugar ? encabezado(a.lugar, a.momento) : `${'—'} ${MOMENTOS[a.momento]}  (elegí un lugar)`;
+  const zonas = { lugar: a.lugar ? [a.lugar] : [], momento: [a.momento], personajes: a.personajes, elementos: a.elementos };
+  for (const [z, ids] of Object.entries(zonas)) $(`.zona[data-zona="${z}"] .zona-fichas`).replaceChildren(...ids.map((id) => ficha(z, id, true)));
+  // pistas de la biblia: lo que hay que pagar, quién falta, qué pide la escena
+  const bi = biblia(), pistas = [];
+  const deuda = sinPagar(bi);
+  if (deuda.length && (b.acto === 3 || b.tipo === 'complica')) pistas.push(`Para pagar: ${deuda.map((e) => `${nombreE(e)} (plantado en la ${bi.elementos[e].plantado + 1})`).join(', ')}. Ponelo en la escena.`);
+  if (b.tipo === 'medio') { const sec = a.personajes.filter((p) => a.personajes.some((q) => !bi.secretos[p].sabe.includes(q))); pistas.push(sec.length ? `Puede salir el secreto de ${sec.map(nombreP).join(' o ')}.` : 'Para que salga un secreto, juntá a alguien con quien no lo sabe.'); }
+  if (b.tipo === 'detonante' && !a.elementos.length) pistas.push('Un elemento nuevo acá queda plantado para pagarlo después.');
+  for (const p of a.personajes) { const ult = bi.aparecio[p]?.at(-1); if (ult != null && n - ult > 2) pistas.push(`${nombreP(p)} no aparece desde la escena ${ult + 1}: no sabe lo que pasó después.`); }
+  $('#m-pistas').replaceChildren(...pistas.map((t) => el('li', {}, t)));
+  $('#b-escribir').disabled = !a.lugar || !a.personajes.length || !!escribiendo;
+  $('#b-escribir').textContent = escribiendo ? 'Escribiendo…' : 'Escribir escena';
+}
+const minutos = (seg) => { const m = Math.floor(seg / 60), r = Math.round(seg % 60); return m ? `${m} min ${r ? `${r} s` : ''}`.trim() : `${r} s`; };
+const crearPlanSolo = () => [{ dur: 3 }, ...s.caps.flatMap((c) => [{ dur: 3.2 }, ...c.version.lineas.map((l) => ({ dur: Math.min(7.5, 1.7 + l.texto.length * 0.055) }))]), { dur: 5 }];
+
+function pintarFichas() {
+  document.querySelectorAll('.pestanas button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+  $('#fichas').replaceChildren(...Object.keys(listaDe[tab]).map((id) => ficha(tab, id)));
+}
+
+// ---------- la sala: escribir y elegir ----------
+async function escribir() {
+  const n = nActual(), a = structuredClone(s.actual);
+  if (!a.lugar || !a.personajes.length) return;
+  mirando = null;
+  const bi = biblia();
+  const ctx = { estructura: s.estructura, beats: beats(), n, eleccion: a, biblia: bi, anteriores: bi.hechos, clave: claveEscena(s.estructura, n, a, s.caps.map((c) => c.version.id)) };
+  escribiendo = new AbortController();
+  propuesta = null;
+  const sala = $('#sala'); sala.hidden = false;
+  $('#s-titulo').textContent = `Sala de guionistas · Escena ${n + 1}`;
+  $('#versiones').replaceChildren();
+  const crudo = $('#s-crudo');
+  const [sample, db] = await Promise.all([sinClaude ? null : capacidad('sample'), capacidad('db')]);
+  $('#s-estado').textContent = sample ? 'Tus fichas fueron a la sala. Claude está escribiendo tres versiones…' : 'Sin Claude: escriben las plantillas del juego.';
+  crudo.hidden = !sample; crudo.textContent = '';
+  $('#s-esperando').hidden = !sample;
+  pintarMesa();
+  sala.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const r = await escribirEscena(ctx, { sample, db, signal: escribiendo.signal, onText: ({ text }) => { crudo.textContent = text; crudo.scrollTop = crudo.scrollHeight; } });
+  if (r.sinClaude) sinClaude = true;
+  escribiendo = null;
+  $('#s-esperando').hidden = true; crudo.hidden = true;
+  propuesta = { n, eleccion: a, versiones: r.versiones, origen: r.origen };
+  $('#s-estado').textContent = { claude: 'Las escribió Claude. La biblia las revisó.', guardado: 'Ya estaban escritas (mismo camino, mismas fichas): no se gastó uso.', juego: r.cortado ? 'Cortaste: las escribió el juego.' : 'Las escribió el juego (plantillas).' }[r.origen] ?? '';
+  pintarSala();
+  pintarMesa();
+}
+
+function retrato(id) { return miniatura('personajes', id, 34); }
+function paginaGuion(eleccion, v, n) {
+  return el('div', { class: 'pagina' },
+    el('p', { class: 'slug' }, `${n + 1}. ${encabezado(eleccion.lugar, eleccion.momento)}`),
+    v.lineas.map((l) => (l.tipo === 'accion' ? el('p', {}, l.texto) : el('div', { class: 'pj' }, el('b', {}, nombreP(l.quien).toUpperCase()), l.acotacion ? el('i', {}, `(${l.acotacion})`) : null, l.texto))));
+}
+function notasBiblia(v) {
+  const li = [];
+  for (const e of v.planta) li.push(el('li', { class: 'bib' }, `Planta ${nombreE(e)}.`));
+  for (const e of v.paga) li.push(el('li', { class: 'bib' }, `Paga ${nombreE(e)}.`));
+  for (const r of v.revela) li.push(el('li', { class: 'bib' }, `Sale el secreto de ${nombreP(r.de)}: ahora lo saben ${r.a.map(nombreP).join(', ')}.`));
+  for (const c of v.cambia) li.push(el('li', { class: 'bib' }, c.estado === 'regalado' ? `${nombreE(c.elemento)} pasa a ${nombreP(c.a)}.` : `${nombreE(c.elemento)} queda ${c.estado}.`));
+  for (const t of v.arreglos ?? []) li.push(el('li', { class: 'arreglo' }, `La biblia corrigió: ${t}`));
+  for (const t of v.avisos ?? []) li.push(el('li', { class: 'arreglo' }, t));
+  return li.length ? el('ul', { class: 'notas' }, li) : null;
+}
+function tarjetaVersion(v, i, { eleccion, n, elegir }) {
+  return el('article', { class: 'version', 'data-version': i },
+    el('div', { class: 'version-cab' },
+      el('div', { class: 'chips' }, el('span', { class: 'chip tono' }, TONOS[v.tono]), el('span', { class: `chip ${v.de === 'claude' ? 'claude' : ''}` }, v.de === 'claude' ? 'Claude' : 'El juego')),
+      el('div', { class: 'pitch' }, retrato(v.propone), el('span', {}, `La propone ${nombreP(v.propone)}: `, v.pitch ? el('q', {}, v.pitch) : null)),
+      el('h3', {}, v.titulo)),
+    el('div', {}, paginaGuion(eleccion, v, n), notasBiblia(v)),
+    el('div', { class: 'version-pie' },
+      el('button', { type: 'button', onclick: () => abrirPelicula([{ eleccion, version: v }], n) }, '▶ Verla'),
+      elegir ? el('button', { type: 'button', class: 'primario', onclick: () => elegir(i) }, 'Elegir esta') : null));
+}
+function pintarSala() {
+  const sala = $('#sala');
+  if (mirando != null) {
+    const c = s.caps[mirando];
+    sala.hidden = false;
+    $('#s-titulo').textContent = `Escena ${mirando + 1} · ${beats()[mirando].nombre}`;
+    $('#s-estado').textContent = 'La versión que elegiste.';
+    const ultima = mirando === s.caps.length - 1;
+    const pie = el('div', { class: 'mesa-botones' },
+      el('button', { type: 'button', id: 'b-rehacer', onclick: (e) => { if (e.currentTarget.dataset.seguro) reescribirDesde(mirando); else { e.currentTarget.dataset.seguro = '1'; e.currentTarget.textContent = ultima ? 'Tocá otra vez: se borra esta escena' : `Tocá otra vez: se borran las escenas ${mirando + 1} a ${s.caps.length}`; } } }, ultima ? 'Volver a elegir esta escena' : 'Reescribir desde acá'),
+      el('button', { type: 'button', onclick: () => { mirando = null; pintarTodo(); } }, 'Volver a la mesa'));
+    $('#versiones').replaceChildren(tarjetaVersion(c.version, 0, { eleccion: c.eleccion, n: mirando }), pie);
+    return;
+  }
+  if (!propuesta) { sala.hidden = true; return; }
+  sala.hidden = false;
+  $('#versiones').replaceChildren(...propuesta.versiones.map((v, i) => tarjetaVersion(v, i, { eleccion: propuesta.eleccion, n: propuesta.n, elegir })));
+}
+function elegir(i) {
+  const p = propuesta; if (!p || p.n !== nActual()) return;
+  const v = p.versiones[i];
+  s.caps.push({ eleccion: p.eleccion, version: v, origen: p.origen, otras: p.versiones.length });
+  s.actual = nuevaEleccion(p.eleccion);
+  propuesta = null; guardar();
+  pintarTodo();
+  $('#sala').hidden = true;
+  if (terminada()) $('#mesa').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  else window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function reescribirDesde(n) {
+  const c = s.caps[n];
+  s.caps = s.caps.slice(0, n); s.actual = structuredClone(c.eleccion);
+  mirando = null; propuesta = null; guardar(); pintarTodo();
+  $('#mesa').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function mirarEscena(n) { mirando = n; propuesta = null; pintarSala(); $('#sala').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+function nuevaPelicula() { s = vacio(); s.titulo = 'Mi corto'; guardar(); location.reload(); }
+
+function alAzar() {
+  const r = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  const bi = biblia(), b = beats()[nActual()];
+  const ps = Object.keys(PERSONAJES).sort(() => Math.random() - 0.5).slice(0, 2 + (Math.random() < 0.4 ? 1 : 0));
+  const deuda = sinPagar(bi);
+  const libres = Object.keys(ELEMENTOS).filter((e) => !noDisponible(bi, e) && !bi.elementos[e]);
+  const els = b.acto === 3 ? deuda.slice(0, 2) : b.tipo === 'detonante' || Math.random() < 0.5 ? [r(libres)].filter(Boolean) : deuda.slice(0, 1);
+  s.actual = { lugar: r(Object.keys(LUGARES)), momento: r(Object.keys(MOMENTOS)), personajes: ps, elementos: [...new Set(els)] };
+  guardar(); pintarMesa(); pintarFichas();
+}
+
+// ---------- paneles: biblia, guion, qué probar ----------
+function abrirHoja(titulo, ...cuerpo) { $('#h-titulo').textContent = titulo; $('#h-cuerpo').replaceChildren(...cuerpo); $('#p-hoja').hidden = false; $('#velo').hidden = false; }
+function cerrarPaneles() { $('#p-hoja').hidden = true; $('#p-pelicula').hidden = true; $('#velo').hidden = true; proyector?.detener(); proyector = null; }
+function abrirBiblia() {
+  const b = biblia();
+  const filasE = Object.entries(b.elementos).map(([e, x]) => el('tr', {}, el('td', {}, ELEMENTOS[e].corto), el('td', {}, `${x.plantado + 1}`), el('td', {}, x.pagado != null ? `${x.pagado + 1}` : '—'), el('td', {}, x.estado === 'ok' ? (x.tiene ? `lo tiene ${nombreP(x.tiene)}` : 'existe') : x.estado)));
+  const filasS = Object.entries(b.secretos).map(([p, x]) => el('tr', {}, el('td', {}, nombreP(p)), el('td', {}, PERSONAJES[p].secreto), el('td', {}, x.sabe.length > 1 ? x.sabe.map(nombreP).join(', ') : 'sólo ' + nombreP(p))));
+  const deuda = sinPagar(b);
+  abrirHoja('Biblia',
+    el('div', {}, el('h3', {}, 'Lo plantado y lo pagado'), filasE.length ? el('div', { class: 'tabla' }, el('table', {}, el('tr', {}, el('th', {}, 'Elemento'), el('th', {}, 'Plantado'), el('th', {}, 'Pagado'), el('th', {}, 'Estado')), filasE)) : el('p', {}, 'Todavía no se plantó nada. Un elemento que aparece por primera vez queda plantado; en el acto 3 se paga.'),
+      deuda.length ? el('p', { class: 'estado' }, `Sin pagar: ${deuda.map(nombreE).join(', ')}.`) : null),
+    el('div', {}, el('h3', {}, 'Quién sabe qué'), el('div', { class: 'tabla' }, el('table', {}, el('tr', {}, el('th', {}, 'De'), el('th', {}, 'Secreto'), el('th', {}, 'Lo saben')), filasS))),
+    el('div', {}, el('h3', {}, 'Quién estuvo dónde'), b.hechos.length ? el('ul', {}, b.hechos.map((h) => el('li', {}, `${h.n + 1}. ${LUGARES[h.lugar].nombre}: ${h.presentes.map(nombreP).join(', ')}`))) : el('p', {}, 'Ninguna escena todavía.')),
+    el('div', {}, el('h3', {}, 'Las fichas'), el('ul', {}, Object.entries(PERSONAJES).map(([, p]) => el('li', {}, el('b', {}, p.nombre), `, ${p.quien}. Quiere: «${p.deseo}». Teme: «${p.miedo}». Habla así: ${p.voz}.`)))));
+}
+function abrirGuion() {
+  const texto = guionTexto(s.titulo, s.caps);
+  const pre = el('pre', { class: 'guion-texto', id: 'guion-texto' }, s.caps.length ? texto : 'Todavía no hay escenas elegidas.');
+  const copiar = el('button', { type: 'button', onclick: async (e) => { try { await navigator.clipboard.writeText(texto); e.target.textContent = 'Copiado'; } catch { const r = document.createRange(); r.selectNodeContents(pre); getSelection().removeAllRanges(); getSelection().addRange(r); e.target.textContent = 'Seleccionado: copialo'; } } }, 'Copiar el guion');
+  abrirHoja('Guion', el('div', { class: 'pie-boton' }, copiar), pre);
+}
+function abrirProbar() {
+  abrirHoja('Qué probar (v1)', el('ol', {}, [
+    'Elegí 5 u 8 escenas arriba (sólo antes de escribir la primera).',
+    'Armá la escena 1: tocá un lugar, uno a tres personajes y, si querés, un elemento. Probá también arrastrar una ficha (con el dedo: mantenela apretada).',
+    'Tocá "Escribir escena": con Claude ves el texto escribiéndose; sin Claude, escriben las plantillas.',
+    'Leé las tres versiones: cada una la propone un personaje con su tono. Tocá "▶ Verla" en una antes de elegirla.',
+    'Mirá las notas verdes (qué planta, qué paga, qué secreto sale) y las amarillas (lo que la biblia corrigió).',
+    'Seguí hasta el final. En el acto 3, la mesa te avisa qué hay que pagar: ponelo en la escena.',
+    'Abrí la Biblia a mitad de camino: lo plantado, lo pagado y quién sabe qué.',
+    'Al terminar: "▶ Ver la película". Probá pausa, saltar de escena, velocidad y (si aparece) Voces.',
+    'Contame: ¿en cuánto tiempo armaste el corto? ¿Qué escena te gustó más y cuál no tenía sentido?',
+  ].map((t) => el('li', {}, t))));
+}
+
+// ---------- la película ----------
+let proyector = null, tts = null;
+async function abrirPelicula(caps = s.caps, desde = null) {
+  if (!caps.length) return;
+  cerrarPaneles();
+  $('#p-pelicula').hidden = false; $('#velo').hidden = false;
+  const unaSola = caps !== s.caps;
+  tts = tts ?? await capacidad('tts');
+  const capsVer = unaSola ? caps.map((c) => ({ ...c })) : caps;
+  // una escena suelta (vista previa): se numera como la escena que es
+  const lista = unaSola ? Array.from({ length: (desde ?? 0) + 1 }, (_, i) => (i === (desde ?? 0) ? capsVer[0] : null)) : capsVer;
+  proyector = crearProyector($('#lienzo'), { titulo: s.titulo, capitulos: lista, tts, alCambiar: estadoCine });
+  if (unaSola) proyector.irA(1);
+  $('#c-voces').hidden = !tts; $('#c-voces').textContent = 'Voces: no';
+  proyector.play(); $('#c-play').textContent = '❚❚';
+}
+function estadoCine({ k, total, paso, terminado }) {
+  $('#c-progreso span').style.width = `${((k + 1) / total) * 100}%`;
+  const n = paso?.n;
+  $('#c-estado').textContent = terminado ? 'Fin. Tocá ▶ para verla otra vez.' : paso.tipo === 'portada' ? s.titulo : paso.tipo === 'fin' ? 'Fin' : `Escena ${n + 1} · ${paso.cap.version.titulo}`;
+  if (terminado) $('#c-play').textContent = '▶';
+}
+
+// ---------- arranque ----------
+function pintarTodo() { $('#titulo').value = s.titulo; pintarTablero(); pintarMesa(); pintarFichas(); pintarSala(); }
+$('#titulo').addEventListener('input', (e) => { s.titulo = e.target.value || 'Sin título'; guardar(); });
+document.querySelectorAll('.estructura button').forEach((b) => b.addEventListener('click', () => { if (s.caps.length) return; s.estructura = Number(b.dataset.est); guardar(); pintarTodo(); }));
+document.querySelectorAll('.pestanas button').forEach((b) => b.addEventListener('click', () => { tab = b.dataset.tab; pintarFichas(); }));
+$('#b-escribir').addEventListener('click', escribir);
+$('#b-azar').addEventListener('click', alAzar);
+$('#b-cortar').addEventListener('click', () => escribiendo?.abort());
+$('#b-biblia').addEventListener('click', abrirBiblia);
+$('#b-guion').addEventListener('click', abrirGuion);
+$('#b-probar').addEventListener('click', abrirProbar);
+$('#b-pelicula').addEventListener('click', () => abrirPelicula());
+$('#h-cerrar').addEventListener('click', cerrarPaneles);
+$('#velo').addEventListener('click', cerrarPaneles);
+$('#c-cerrar').addEventListener('click', cerrarPaneles);
+$('#c-play').addEventListener('click', () => { if (!proyector) return; if (proyector.corriendo) { proyector.pausa(); $('#c-play').textContent = '▶'; } else { proyector.play(); $('#c-play').textContent = '❚❚'; } });
+$('#c-sig').addEventListener('click', () => proyector?.siguienteEscena());
+$('#c-ant').addEventListener('click', () => proyector?.anteriorEscena());
+$('#c-vel').addEventListener('click', (e) => { if (!proyector) return; const v = { 1: 1.5, 1.5: 2, 2: 1 }[proyector.velocidad]; proyector.velocidad = v; e.target.textContent = `${v}×`; });
+$('#c-voces').addEventListener('click', (e) => { if (!proyector) return; proyector.voces = !proyector.voces; e.target.textContent = proyector.voces ? 'Voces: sí' : 'Voces: no'; });
+$('#c-progreso').addEventListener('click', (e) => { if (!proyector) return; const r = e.currentTarget.getBoundingClientRect(); proyector.irA(Math.floor(((e.clientX - r.left) / r.width) * proyector.pasos.length)); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrarPaneles(); });
+pintarTodo();
+window.__sala = { get estado() { return s; } };
+
+</script>
+</body></html>

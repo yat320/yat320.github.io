@@ -1,0 +1,713 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/5hfAZqWxvTx9orXr5sKUF4 (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Los activos más valiosos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: encabezado corto, controles en una fila, el mapa a todo el ancho, detalle y ranking debajo. */
+:root {
+  --bg: #fcfcfb;
+  --panel: #f3f3ef;
+  --line: #deddd6;
+  --fg: #0b0b0b;
+  --fg-2: #52514e;
+  --fg-3: #77766f;
+  --s1: #2a78d6;  /* empresas de EE.UU. */
+  --s2: #eb6834;  /* empresas del resto del mundo */
+  --s3: #1baf7a;  /* refugios: metales y cripto */
+  --ink-1: #ffffff;
+  --ink-2: #0b0b0b;
+  --ink-3: #0b0b0b;
+  --focus: #0b0b0b;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1a19; --panel: #232322; --line: #3a3a37;
+    --fg: #f0efec; --fg-2: #c3c2b7; --fg-3: #9b9a91;
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+    --ink-1: #ffffff; --ink-2: #0b0b0b; --ink-3: #0b0b0b;
+    --focus: #f0efec;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1a19; --panel: #232322; --line: #3a3a37;
+  --fg: #f0efec; --fg-2: #c3c2b7; --fg-3: #9b9a91;
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70;
+  --ink-1: #ffffff; --ink-2: #0b0b0b; --ink-3: #0b0b0b;
+  --focus: #f0efec;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 48px;
+  display: grid;
+  gap: 20px;
+}
+header { display: grid; gap: 6px; }
+h1 {
+  font-weight: 800;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+.sub { color: var(--fg-2); margin: 0; max-width: 68ch; }
+.sub strong { color: var(--fg); font-weight: 600; }
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+
+.summary {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--fg);
+  border-radius: 999px;
+  padding: 6px 12px 6px 10px;
+  font: inherit; font-size: 14px;
+  text-align: left; flex-wrap: wrap; row-gap: 0;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--fg-3); }
+.chip:focus-visible, .btn:focus-visible, .cell:focus-visible, .row:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--focus); outline-offset: 2px;
+}
+.chip[aria-pressed="false"] { opacity: .5; }
+.chip[aria-pressed="false"] .dot { background: transparent !important; box-shadow: inset 0 0 0 2px var(--fg-3); }
+.chip .val { color: var(--fg-2); font-family: var(--font-data); font-size: 13px; }
+.dot { width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.btn {
+  border: 1px solid var(--line); background: transparent; color: var(--fg);
+  border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 14px; cursor: pointer;
+}
+.btn:hover { background: var(--panel); }
+.btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.btn.primary:hover { opacity: .88; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.controls .spacer { flex: 1; }
+.hidden-list { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--fg-2); font-size: 14px; }
+.hidden-list .btn { padding: 2px 10px; font-size: 13px; }
+
+#map {
+  position: relative;
+  width: 100%;
+  border-radius: 6px;
+  overflow: clip;
+  background: var(--bg);
+  touch-action: manipulation;
+}
+.group-label {
+  position: absolute;
+  font-size: 12px; font-weight: 600;
+  letter-spacing: .04em; text-transform: uppercase;
+  color: var(--fg-2);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  padding: 0 2px;
+  line-height: 20px;
+}
+.group-label .num { text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--fg-3); }
+.cell {
+  position: absolute;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  padding: 6px 7px;
+  display: flex; flex-direction: column; gap: 1px;
+  transition: filter .12s;
+}
+.cell:hover { filter: brightness(1.08); }
+.cell.sel { box-shadow: inset 0 0 0 3px var(--bg), 0 0 0 2px var(--focus); z-index: 2; }
+.cell.g1 { background: var(--s1); color: var(--ink-1); }
+.cell.g2 { background: var(--s2); color: var(--ink-2); }
+.cell.g3 { background: var(--s3); color: var(--ink-3); }
+.cell .n { font-weight: 600; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cell .v { font-family: var(--font-data); font-variant-numeric: tabular-nums; opacity: .9; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+#tip {
+  position: fixed; pointer-events: none; z-index: 20;
+  background: var(--fg); color: var(--bg);
+  border-radius: 6px; padding: 8px 10px; font-size: 13px; line-height: 1.35;
+  max-width: 240px;
+}
+#tip b { font-weight: 600; }
+
+.detail {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+  display: grid; gap: 10px;
+  background: var(--panel);
+}
+.detail h2 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.01em; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.detail .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.fact { display: grid; gap: 2px; min-width: 0; }
+.fact .k { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-3); }
+.fact .x { font-family: var(--font-data); font-size: 1.05rem; }
+.detail p { margin: 0; color: var(--fg-2); max-width: 70ch; }
+.detail .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--fg-3); font-weight: 600; }
+td.r, th.r { text-align: right; font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+tr.row { cursor: pointer; }
+tr.row:hover td { background: var(--panel); }
+tr.row.off td { color: var(--fg-3); text-decoration: line-through; }
+tr.row.sel td { background: var(--panel); font-weight: 600; }
+td .nm { display: inline-flex; align-items: center; gap: 8px; }
+
+details.update { border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; }
+details.update summary { cursor: pointer; font-weight: 600; }
+details.update[open] summary { margin-bottom: 10px; }
+details.update ol { margin: 0 0 10px; padding-left: 20px; color: var(--fg-2); }
+details.update ol li { margin-bottom: 4px; }
+textarea {
+  width: 100%; min-height: 120px; box-sizing: border-box;
+  background: var(--bg); color: var(--fg);
+  border: 1px solid var(--line); border-radius: 8px; padding: 10px;
+  font-family: var(--font-data); font-size: 12px;
+}
+.msg { font-size: 14px; color: var(--fg-2); min-height: 1.4em; margin: 6px 0 0; }
+a { color: var(--s1); }
+footer { color: var(--fg-3); font-size: 13px; display: grid; gap: 6px; }
+footer p { margin: 0; max-width: 90ch; }
+@media (prefers-reduced-motion: reduce) { .cell { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Los activos más valiosos del mundo</h1>
+    <p class="sub" id="sub">Cada rectángulo es tan grande como lo que vale. Tocá uno para ver el detalle o sacarlo del mapa.</p>
+  </header>
+
+  <div class="summary" id="groups" role="group" aria-label="Mostrar u ocultar grupos"></div>
+
+  <div class="controls">
+    <button class="btn" id="toggleGold" type="button">Sacar el oro</button>
+    <button class="btn" id="reset" type="button">Mostrar todo</button>
+    <span class="spacer"></span>
+    <div class="hidden-list" id="hiddenList"></div>
+  </div>
+
+  <div id="map" aria-label="Mapa de rectángulos de los activos más valiosos"></div>
+
+  <section class="detail" id="detail" aria-live="polite"></section>
+
+  <section style="display:grid;gap:10px">
+    <h3>Ranking</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th class="r">#</th><th>Activo</th><th>Grupo</th><th>País</th><th class="r">Vale (US$)</th><th class="r">% del mapa</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="update" id="updateBox">
+    <summary>Actualizar con los datos de companiesmarketcap.com</summary>
+    <ol>
+      <li>Abrí <a href="https://companiesmarketcap.com/assets-by-market-cap/" target="_blank" rel="noopener">companiesmarketcap.com/assets-by-market-cap</a> en la compu.</li>
+      <li>Seleccioná la tabla con el mouse, desde el "1" del oro hasta la fila 50, y copiala (Ctrl+C).</li>
+      <li>Pegala acá abajo y apretá "Actualizar mapa". También acepta el CSV que baja el sitio.</li>
+    </ol>
+    <textarea id="paste" placeholder="Pegá acá la tabla copiada…"></textarea>
+    <div class="controls" style="margin-top:8px">
+      <button class="btn primary" id="apply" type="button">Actualizar mapa</button>
+      <button class="btn" id="sample" type="button">Volver a los datos de ejemplo</button>
+    </div>
+    <p class="msg" id="msg"></p>
+  </details>
+
+  <footer>
+    <p id="srcNote"></p>
+    <p>Los ETF (fondos como VOO o SPY) quedan afuera: son canastas de estas mismas empresas y se contarían dos veces. Los bonos del Tesoro de EE.UU. tampoco aparecen, porque no cotizan como una acción; valen unos 28 billones, casi como el oro.</p>
+    <p>"Billón" acá es el billón castellano: un millón de millones (lo que en inglés es <i>trillion</i>).</p>
+  </footer>
+</div>
+<div id="tip" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+(function () {
+  // Valores en miles de millones de US$. Aproximados al 21-10-2026, juntados de varias fuentes.
+  const SAMPLE = [
+    { name: "Oro", g: 3, country: "—", v: 28700, note: "Calculado: unas 216.000 toneladas extraídas en la historia × US$ 4.130 la onza (20-10-2026)." },
+    { name: "Nvidia", g: 1, country: "EE.UU.", v: 5450, note: "Chips para inteligencia artificial. Es la empresa más valiosa del mundo." },
+    { name: "Apple", g: 1, country: "EE.UU.", v: 4950 },
+    { name: "Alphabet (Google)", g: 1, country: "EE.UU.", v: 4200 },
+    { name: "Microsoft", g: 1, country: "EE.UU.", v: 3900 },
+    { name: "Plata", g: 3, country: "—", v: 3250, note: "Calculado con US$ 57,5 la onza (21-10-2026). En enero de 2026 tocó un récord de US$ 121 y se desplomó." },
+    { name: "Amazon", g: 1, country: "EE.UU.", v: 2600 },
+    { name: "TSMC", g: 2, country: "Taiwán", v: 2200, note: "Fabrica los chips que diseñan Nvidia y Apple. Las fuentes no coinciden: entre 2,0 y 2,45 billones." },
+    { name: "SpaceX", g: 1, country: "EE.UU.", v: 2100, note: "Aparece en dos rankings de octubre de 2026. Dato menos seguro que el resto." },
+    { name: "Meta", g: 1, country: "EE.UU.", v: 1840 },
+    { name: "Broadcom", g: 1, country: "EE.UU.", v: 1710 },
+    { name: "Bitcoin", g: 3, country: "—", v: 1660, note: "Calculado: unos 19,9 millones de bitcoins × US$ 83.400 (21-10-2026)." },
+    { name: "Saudi Aramco", g: 2, country: "Arabia Saudita", v: 1640, note: "La petrolera estatal saudita. Es la energética más grande del mundo." },
+    { name: "Tesla", g: 1, country: "EE.UU.", v: 1510 },
+    { name: "Eli Lilly", g: 1, country: "EE.UU.", v: 1110, note: "Laboratorio. Creció con los remedios para adelgazar." },
+    { name: "Micron", g: 1, country: "EE.UU.", v: 1100 },
+    { name: "Berkshire Hathaway", g: 1, country: "EE.UU.", v: 1090, note: "La empresa de inversiones de Warren Buffett." },
+    { name: "Samsung", g: 2, country: "Corea del Sur", v: 1000, note: "Las fuentes no coinciden: entre 0,84 y 1,27 billones." },
+    { name: "SK Hynix", g: 2, country: "Corea del Sur", v: 1000 },
+    { name: "AMD", g: 1, country: "EE.UU.", v: 920 },
+    { name: "JPMorgan", g: 1, country: "EE.UU.", v: 885, note: "El banco más grande de EE.UU." },
+    { name: "Walmart", g: 1, country: "EE.UU.", v: 855 },
+    { name: "Visa", g: 1, country: "EE.UU.", v: 720 },
+    { name: "Exxon Mobil", g: 1, country: "EE.UU.", v: 680 },
+    { name: "ASML", g: 2, country: "Países Bajos", v: 630, note: "Hace las máquinas con las que se fabrican los chips. Nadie más las sabe hacer." },
+    { name: "Intel", g: 1, country: "EE.UU.", v: 528 },
+    { name: "Mastercard", g: 1, country: "EE.UU.", v: 520 },
+    { name: "Tencent", g: 2, country: "China", v: 475, note: "La empresa china más valiosa de la lista: WeChat y videojuegos." }
+  ];
+  const SAMPLE_NOTE = 'Datos de ejemplo: valores aproximados al 21 de octubre de 2026, juntados de <a href="https://www.fool.com/research/largest-companies-by-market-cap/" target="_blank" rel="noopener">Motley Fool</a>, <a href="https://www.kitco.com/price/precious-metals" target="_blank" rel="noopener">Kitco</a> y otros rankings, porque no pude leer companiesmarketcap.com directamente. Las fuentes difieren unos puntos entre sí. Para tener la lista exacta, usá "Actualizar con los datos de companiesmarketcap.com".';
+
+  const GROUPS = {
+    1: { name: "Empresas de EE.UU.", short: "EE.UU." },
+    2: { name: "Empresas del resto del mundo", short: "Resto del mundo" },
+    3: { name: "Refugios: metales y cripto", short: "Refugios" }
+  };
+
+  const STORE = "mapa-activos-v1";
+  let data = SAMPLE.map((d, i) => ({ ...d, id: "s" + i }));
+  let sourceNote = SAMPLE_NOTE;
+  let fromPaste = false;
+  const hidden = new Set();
+  const groupOff = new Set();
+  let selected = null;
+
+  // ---------- formato ----------
+  const nf = (n, d) => n.toLocaleString("es-AR", { minimumFractionDigits: d, maximumFractionDigits: d });
+  function money(b) {
+    if (b >= 1000) return "US$ " + nf(b / 1000, b >= 10000 ? 1 : 2) + " billones";
+    if (b >= 1) return "US$ " + nf(b, 0) + " mil millones";
+    return "US$ " + nf(b * 1000, 0) + " millones";
+  }
+  function moneyShort(b) {
+    if (b >= 1000) return nf(b / 1000, b >= 10000 ? 1 : 2) + " bill.";
+    return nf(b, 0) + " mil M";
+  }
+  const pct = x => nf(x * 100, x < 0.01 ? 2 : 1) + "%";
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---------- estado visible ----------
+  const visible = () => data.filter(d => !hidden.has(d.id) && !groupOff.has(d.g));
+  const total = () => visible().reduce((s, d) => s + d.v, 0);
+
+  // ---------- mapa ----------
+  const map = document.getElementById("map");
+  const tip = document.getElementById("tip");
+
+  function mapHeight(w) {
+    if (w < 600) return Math.round(w * 1.55);
+    return Math.round(Math.max(480, Math.min(720, w * 0.6)));
+  }
+
+  function renderMap() {
+    const w = map.clientWidth;
+    const h = mapHeight(w);
+    map.style.height = h + "px";
+    map.innerHTML = "";
+    const items = visible();
+    if (!items.length) {
+      map.innerHTML = '<p style="padding:24px;color:var(--fg-2)">No queda nada en el mapa. Apretá "Mostrar todo".</p>';
+      return;
+    }
+    const tot = total();
+    const byGroup = d3.groups(items, d => d.g).map(([g, children]) => ({ g, children }));
+    const root = d3.hierarchy({ children: byGroup })
+      .sum(d => d.v || 0)
+      .sort((a, b) => b.value - a.value);
+    d3.treemap()
+      .tile(d3.treemapSquarify.ratio(1.3))
+      .size([w, h])
+      .paddingOuter(0)
+      .paddingTop(d => d.depth === 1 ? 22 : 0)
+      .paddingInner(d => d.depth === 0 ? 8 : 2)
+      .round(true)(root);
+
+    const frag = document.createDocumentFragment();
+    for (const gnode of root.children || []) {
+      const gl = document.createElement("div");
+      gl.className = "group-label";
+      gl.style.left = gnode.x0 + "px";
+      gl.style.top = gnode.y0 + "px";
+      gl.style.width = (gnode.x1 - gnode.x0) + "px";
+      const G = GROUPS[gnode.data.g];
+      gl.innerHTML = esc(G.short) + ' <span class="num">' + pct(gnode.value / tot) + "</span>";
+      frag.appendChild(gl);
+    }
+    for (const leaf of root.leaves()) {
+      const d = leaf.data;
+      const cw = leaf.x1 - leaf.x0, ch = leaf.y1 - leaf.y0;
+      if (cw <= 0 || ch <= 0) continue;
+      const el = document.createElement("div");
+      el.className = "cell g" + d.g + (selected === d.id ? " sel" : "");
+      el.style.left = leaf.x0 + "px";
+      el.style.top = leaf.y0 + "px";
+      el.style.width = cw + "px";
+      el.style.height = ch + "px";
+      el.tabIndex = 0;
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", d.name + ", " + money(d.v) + ", " + pct(d.v / tot) + " del mapa");
+      el.dataset.id = d.id;
+      const size = Math.max(11, Math.min(30, Math.sqrt(cw * ch) / 7));
+      if (cw > 38 && ch > 22) {
+        const n = document.createElement("div");
+        n.className = "n";
+        n.style.fontSize = size + "px";
+        n.textContent = d.name;
+        el.appendChild(n);
+        if (ch > size * 1.2 + 26 && cw > 56) {
+          const v = document.createElement("div");
+          v.className = "v";
+          v.style.fontSize = Math.max(11, size * 0.6) + "px";
+          v.textContent = moneyShort(d.v) + " · " + pct(d.v / tot);
+          el.appendChild(v);
+        }
+      }
+      frag.appendChild(el);
+    }
+    map.appendChild(frag);
+  }
+
+  map.addEventListener("click", e => {
+    const c = e.target.closest(".cell");
+    if (!c) return;
+    select(c.dataset.id);
+  });
+  map.addEventListener("keydown", e => {
+    const c = e.target.closest(".cell");
+    if (c && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(c.dataset.id); }
+  });
+  map.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse") { tip.hidden = true; return; }
+    const c = e.target.closest(".cell");
+    if (!c) { tip.hidden = true; return; }
+    const d = data.find(x => x.id === c.dataset.id);
+    tip.innerHTML = "<b>" + esc(d.name) + "</b><br>" + money(d.v) + "<br>" + pct(d.v / total()) + " del mapa";
+    tip.hidden = false;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + tw > window.innerWidth - 8) x = e.clientX - tw - 14;
+    if (y + th > window.innerHeight - 8) y = e.clientY - th - 14;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  });
+  map.addEventListener("pointerleave", () => { tip.hidden = true; });
+
+  // ---------- grupos ----------
+  function renderGroups() {
+    const box = document.getElementById("groups");
+    const all = data.filter(d => !hidden.has(d.id));
+    const tot = all.filter(d => !groupOff.has(d.g)).reduce((s, d) => s + d.v, 0);
+    box.innerHTML = "";
+    for (const g of [1, 2, 3]) {
+      const sum = all.filter(d => d.g === g).reduce((s, d) => s + d.v, 0);
+      if (!data.some(d => d.g === g)) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "chip";
+      b.setAttribute("aria-pressed", groupOff.has(g) ? "false" : "true");
+      const share = groupOff.has(g) || !tot ? "oculto" : pct(sum / tot);
+      b.innerHTML = '<span class="dot" style="background:var(--s' + g + ')"></span>' + esc(GROUPS[g].name) +
+        ' <span class="val">' + moneyShort(sum) + " · " + share + "</span>";
+      b.addEventListener("click", () => {
+        groupOff.has(g) ? groupOff.delete(g) : groupOff.add(g);
+        update();
+      });
+      box.appendChild(b);
+    }
+  }
+
+  // ---------- ocultos ----------
+  function renderHidden() {
+    const box = document.getElementById("hiddenList");
+    box.innerHTML = "";
+    const hs = data.filter(d => hidden.has(d.id));
+    if (!hs.length) return;
+    const lab = document.createElement("span");
+    lab.textContent = "Sacaste:";
+    box.appendChild(lab);
+    for (const d of hs) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "btn";
+      b.textContent = d.name + " ↺";
+      b.title = "Volver a poner " + d.name;
+      b.addEventListener("click", () => { hidden.delete(d.id); update(); });
+      box.appendChild(b);
+    }
+  }
+
+  // ---------- detalle ----------
+  function renderDetail() {
+    const box = document.getElementById("detail");
+    const d = data.find(x => x.id === selected);
+    const tot = total();
+    const btc = data.find(x => /bitcoin/i.test(x.name));
+    if (!d) {
+      const top = visible().slice().sort((a, b) => b.v - a.v)[0];
+      box.innerHTML = '<h2>Total del mapa: <span class="num">' + money(tot) + "</span></h2>" +
+        "<p>" + (top ? "El más grande que se ve es <strong>" + esc(top.name) + "</strong>, con el " + pct(top.v / tot) + " del total. " : "") +
+        "Tocá cualquier rectángulo para ver cuánto vale y compararlo. Probá \"Sacar el oro\": el resto se agranda y se ve mejor la pelea entre empresas.</p>";
+      return;
+    }
+    const isOff = hidden.has(d.id) || groupOff.has(d.g);
+    const rank = data.slice().sort((a, b) => b.v - a.v).findIndex(x => x.id === d.id) + 1;
+    let cmp = "";
+    if (btc && btc.id !== d.id) {
+      const r = d.v / btc.v;
+      cmp = r >= 1 ? nf(r, r >= 10 ? 0 : 1) + " veces el bitcoin" : nf(1 / r, 1) + " veces más chico que el bitcoin";
+    } else if (btc) {
+      const gold = data.find(x => /^(oro|gold)$/i.test(x.name));
+      cmp = gold ? nf(gold.v / d.v, 0) + " veces más chico que el oro" : "—";
+    }
+    box.innerHTML =
+      '<h2><span class="dot" style="background:var(--s' + d.g + ')"></span>' + esc(d.name) + "</h2>" +
+      '<div class="facts">' +
+        '<div class="fact"><span class="k">Vale</span><span class="x">' + money(d.v) + "</span></div>" +
+        '<div class="fact"><span class="k">Puesto en la lista</span><span class="x">' + rank + " de " + data.length + "</span></div>" +
+        '<div class="fact"><span class="k">Del mapa actual</span><span class="x">' + (isOff ? "oculto" : pct(d.v / tot)) + "</span></div>" +
+        '<div class="fact"><span class="k">Comparado</span><span class="x">' + esc(cmp) + "</span></div>" +
+      "</div>" +
+      "<p>" + esc(GROUPS[d.g].name) + (d.country && d.country !== "—" ? " · " + esc(d.country) : "") + (d.note ? ". " + esc(d.note) : ".") + "</p>" +
+      '<div class="actions">' +
+        (hidden.has(d.id)
+          ? '<button class="btn" type="button" data-act="show">Volver a ponerlo en el mapa</button>'
+          : '<button class="btn" type="button" data-act="hide">Sacarlo del mapa</button>') +
+        '<button class="btn" type="button" data-act="close">Cerrar</button>' +
+      "</div>";
+    box.querySelector('[data-act="close"]').addEventListener("click", () => { selected = null; update(); });
+    const t = box.querySelector('[data-act="hide"],[data-act="show"]');
+    t.addEventListener("click", () => {
+      hidden.has(d.id) ? hidden.delete(d.id) : hidden.add(d.id);
+      update();
+    });
+  }
+
+  // ---------- tabla ----------
+  function renderTable() {
+    const tb = document.getElementById("tbody");
+    const tot = total();
+    tb.innerHTML = "";
+    data.slice().sort((a, b) => b.v - a.v).forEach((d, i) => {
+      const off = hidden.has(d.id) || groupOff.has(d.g);
+      const tr = document.createElement("tr");
+      tr.className = "row" + (off ? " off" : "") + (selected === d.id ? " sel" : "");
+      tr.tabIndex = 0;
+      tr.innerHTML =
+        '<td class="r">' + (i + 1) + "</td>" +
+        '<td><span class="nm"><span class="dot" style="background:var(--s' + d.g + ')"></span>' + esc(d.name) + "</span></td>" +
+        "<td>" + esc(GROUPS[d.g].short) + "</td>" +
+        "<td>" + esc(d.country || "—") + "</td>" +
+        '<td class="r">' + moneyShort(d.v) + "</td>" +
+        '<td class="r">' + (off ? "—" : pct(d.v / tot)) + "</td>";
+      tr.addEventListener("click", () => select(d.id));
+      tr.addEventListener("keydown", e => { if (e.key === "Enter") select(d.id); });
+      tb.appendChild(tr);
+    });
+  }
+
+  function select(id) {
+    selected = selected === id ? null : id;
+    update();
+  }
+
+  function update() {
+    const gold = data.find(x => /^(oro|gold)$/i.test(x.name));
+    const tg = document.getElementById("toggleGold");
+    tg.hidden = !gold;
+    if (gold) tg.textContent = hidden.has(gold.id) ? "Volver a poner el oro" : "Sacar el oro";
+    document.getElementById("srcNote").innerHTML = sourceNote;
+    document.getElementById("sub").innerHTML =
+      "Cada rectángulo es tan grande como lo que vale. Entre los " + data.length +
+      " activos de la lista suman <strong class=\"num\">" + money(data.reduce((s, d) => s + d.v, 0)) +
+      "</strong>. Tocá uno para ver el detalle o sacarlo del mapa.";
+    renderGroups();
+    renderHidden();
+    renderMap();
+    renderDetail();
+    renderTable();
+  }
+
+  document.getElementById("toggleGold").addEventListener("click", () => {
+    const gold = data.find(x => /^(oro|gold)$/i.test(x.name));
+    if (!gold) return;
+    hidden.has(gold.id) ? hidden.delete(gold.id) : hidden.add(gold.id);
+    update();
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    hidden.clear(); groupOff.clear(); selected = null; update();
+  });
+
+  // ---------- pegar datos del sitio ----------
+  const METALS = { gold: "Oro", silver: "Plata", platinum: "Platino", palladium: "Paladio", copper: "Cobre" };
+  const CRYPTO_SYM = /^(BTC|ETH|USDT|XRP|BNB|SOL|USDC|DOGE|TRX|ADA|HYPE|LINK|XLM|BCH|LTC|AVAX|TON|SUI|XMR)$/i;
+  const CRYPTO_NAME = /^(bitcoin|ethereum|tether|xrp|bnb|solana|usd coin|usdc|dogecoin|tron|cardano)$/i;
+  const ETF = /\b(ETF|Trust|Fund|Vanguard|iShares|SPDR|Invesco|Index)\b/i;
+  const US = /^(USA|US|United States|U\.S\.|EE\.? ?UU\.?)$/i;
+  const COUNTRY_ES = {
+    "taiwan": "Taiwán", "s. arabia": "Arabia Saudita", "saudi arabia": "Arabia Saudita", "south korea": "Corea del Sur",
+    "s. korea": "Corea del Sur", "china": "China", "netherlands": "Países Bajos", "japan": "Japón", "germany": "Alemania",
+    "france": "Francia", "switzerland": "Suiza", "denmark": "Dinamarca", "uk": "Reino Unido", "united kingdom": "Reino Unido",
+    "india": "India", "canada": "Canadá", "hong kong": "Hong Kong", "brazil": "Brasil", "ireland": "Irlanda", "spain": "España"
+  };
+
+  function classify(name, sym, country) {
+    const key = name.trim().toLowerCase();
+    if (METALS[key]) return { g: 3, name: METALS[key], country: "—" };
+    if (CRYPTO_NAME.test(key) || (sym && CRYPTO_SYM.test(sym))) return { g: 3, name, country: "—" };
+    if (ETF.test(name)) return null;
+    const c = (country || "").trim();
+    if (US.test(c)) return { g: 1, name, country: "EE.UU." };
+    return { g: 2, name, country: COUNTRY_ES[c.toLowerCase()] || c || "—" };
+  }
+
+  function parseCap(s) {
+    const m = String(s).replace(/,/g, "").match(/\$?\s*([\d.]+)\s*([TBM])\b/i);
+    if (!m) return null;
+    const n = parseFloat(m[1]);
+    const u = m[2].toUpperCase();
+    return u === "T" ? n * 1000 : u === "B" ? n : n / 1000;
+  }
+
+  function splitCSV(line) {
+    const out = []; let cur = ""; let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (ch === '"') { if (q && line[i + 1] === '"') { cur += '"'; i++; } else q = !q; }
+      else if (ch === "," && !q) { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+    out.push(cur);
+    return out;
+  }
+
+  function parseCSV(text) {
+    const lines = text.trim().split(/\r?\n/);
+    const head = splitCSV(lines[0]).map(h => h.trim().toLowerCase());
+    const iN = head.findIndex(h => h === "name");
+    const iS = head.findIndex(h => h === "symbol");
+    const iC = head.findIndex(h => h.startsWith("marketcap"));
+    const iK = head.findIndex(h => h === "country");
+    const rows = [];
+    for (const ln of lines.slice(1)) {
+      const c = splitCSV(ln);
+      const raw = parseFloat(c[iC]);
+      if (!c[iN] || !isFinite(raw)) continue;
+      rows.push({ name: c[iN], sym: iS >= 0 ? c[iS] : "", v: raw / 1e9, country: iK >= 0 ? c[iK] : "" });
+    }
+    return rows;
+  }
+
+  // Tabla copiada del navegador: celdas separadas por tabs o saltos de línea.
+  // Cada fila: rango, nombre, símbolo, "$5.236 T", precio, variación, gráfico, país.
+  function parseTable(text) {
+    const cells = text.split(/[\t\r\n]+/).map(s => s.trim()).filter(Boolean);
+    const isInt = s => /^\d{1,4}$/.test(s);
+    const isJunk = s => /^[-+]?\$/.test(s) || /%$/.test(s) || /^[-+]?[\d.,]+$/.test(s) || /^(price|today|market cap|rank|name|country|price \(30 days\))$/i.test(s);
+    const rows = [];
+    let buf = [];
+    for (let i = 0; i < cells.length; i++) {
+      const cell = cells[i];
+      const cap = /^\$\s*[\d.,]+\s*[TBM]$/i.test(cell) ? parseCap(cell) : null;
+      if (cap == null) { buf.push(cell); continue; }
+      let start = 0;
+      for (let k = buf.length - 1; k >= 0; k--) if (isInt(buf[k])) { start = k + 1; break; }
+      const words = buf.slice(start).filter(s => !isJunk(s));
+      buf = [];
+      if (!words.length) continue;
+      const name = words.length >= 2 ? words[words.length - 2] : words[0];
+      const sym = words.length >= 2 ? words[words.length - 1] : "";
+      let country = "";
+      for (let j = i + 1; j < Math.min(cells.length, i + 6); j++) {
+        const s = cells[j];
+        if (isInt(s)) break;
+        if (/^\$\s*[\d.,]+\s*[TBM]$/i.test(s)) break;
+        if (!isJunk(s)) { country = s; break; }
+      }
+      rows.push({ name, sym, v: cap, country });
+    }
+    return rows;
+  }
+
+  function loadRows(rows, note) {
+    let etfs = 0;
+    const out = [];
+    for (const r of rows) {
+      const c = classify(r.name, r.sym, r.country);
+      if (!c) { etfs++; continue; }
+      if (!(r.v > 0)) continue;
+      out.push({ id: "p" + out.length, name: c.name, g: c.g, country: c.country, v: r.v });
+    }
+    return { out, etfs };
+  }
+
+  function applyText(text, persist) {
+    const msg = document.getElementById("msg");
+    if (!text.trim()) { msg.textContent = "Pegá la tabla primero."; return false; }
+    const first = text.trim().split(/\r?\n/)[0].toLowerCase();
+    const rows = first.includes("marketcap") && first.includes(",") ? parseCSV(text) : parseTable(text);
+    const { out, etfs } = loadRows(rows);
+    if (out.length < 3) {
+      msg.textContent = "No pude leer la tabla. Copiala de nuevo desde el número 1 hasta la última fila que quieras, incluyendo la columna Market Cap.";
+      return false;
+    }
+    data = out.slice(0, 60);
+    fromPaste = true;
+    const today = new Date().toLocaleDateString("es-AR");
+    sourceNote = 'Datos pegados de <a href="https://companiesmarketcap.com/assets-by-market-cap/" target="_blank" rel="noopener">companiesmarketcap.com</a> el ' + today + ".";
+    hidden.clear(); groupOff.clear(); selected = null;
+    msg.textContent = "Listo: " + data.length + " activos cargados" + (etfs ? " (" + etfs + " ETF dejados afuera)" : "") + ". Revisá en el ranking que los grupos estén bien.";
+    if (persist) { try { localStorage.setItem(STORE, text); } catch (e) {} }
+    update();
+    return true;
+  }
+
+  document.getElementById("apply").addEventListener("click", () => {
+    applyText(document.getElementById("paste").value, true);
+  });
+  document.getElementById("sample").addEventListener("click", () => {
+    data = SAMPLE.map((d, i) => ({ ...d, id: "s" + i }));
+    sourceNote = SAMPLE_NOTE; fromPaste = false;
+    hidden.clear(); groupOff.clear(); selected = null;
+    try { localStorage.removeItem(STORE); } catch (e) {}
+    document.getElementById("msg").textContent = "Volviste a los datos de ejemplo.";
+    update();
+  });
+
+  // ---------- arranque ----------
+  try {
+    const saved = localStorage.getItem(STORE);
+    if (saved) applyText(saved, false);
+  } catch (e) {}
+  update();
+  let rt;
+  new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(renderMap, 80); }).observe(map);
+})();
+</script>
+
+</body></html>

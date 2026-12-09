@@ -1,0 +1,411 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/1ZwAxDaT4SrNZ7RqPhPB1T (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pixels Pet Value</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: una mesa de trabajo. Arriba el ranking (la respuesta), abajo los dos editores (stats y pets). Bordes rectos de 2px, como tiles. */
+:root {
+  --bg: #edf2ec;
+  --panel: #fbfdfa;
+  --ink: #15231c;
+  --muted: #5a6b61;
+  --line: #b9c7bc;
+  --accent: #1c7f55;
+  --accent-ink: #ffffff;
+  --best: #b97a00;
+  --best-bg: #fff3d1;
+  --danger: #a8322a;
+  --bar-bg: #dbe5dc;
+  --display: "Pixelify Sans", "Trebuchet MS", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1612; --panel: #17211b; --ink: #e2ece4; --muted: #94a69a; --line: #34463a;
+    --accent: #4ccb8c; --accent-ink: #082013; --best: #f0b93a; --best-bg: #33290d;
+    --danger: #f08379; --bar-bg: #24332a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1612; --panel: #17211b; --ink: #e2ece4; --muted: #94a69a; --line: #34463a;
+  --accent: #4ccb8c; --accent-ink: #082013; --best: #f0b93a; --best-bg: #33290d;
+  --danger: #f08379; --bar-bg: #24332a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.5; }
+.wrap { max-width: 980px; margin: 0 auto; padding-inline: 16px; padding-block: 24px 48px; display: flex; flex-direction: column; gap: 24px; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: flex-end; justify-content: space-between; }
+h1 { font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1.05; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 21px; margin: 0; }
+.lead { margin: 6px 0 0; color: var(--muted); max-width: 60ch; }
+.unofficial { font-size: 12px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+.panel { background: var(--panel); border: 2px solid var(--line); padding: 16px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.panel-head { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 24px; align-items: start; }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } h1 { font-size: 28px; } }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; background: var(--panel); border: 2px solid var(--line); padding: 6px 12px; }
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+button.ghost { border-color: transparent; color: var(--danger); padding: 4px 8px; }
+button.ghost:hover { border-color: var(--danger); }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px; }
+input[type="text"], input[type="number"] { background: var(--bg); border: 2px solid var(--line); padding: 5px 8px; width: 100%; min-width: 0; }
+input[type="number"] { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.seg { display: inline-flex; border: 2px solid var(--line); }
+.seg button { border: 0; padding: 5px 12px; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.note { background: var(--best-bg); border: 2px solid var(--best); padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.rank { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rank li { display: grid; grid-template-columns: 34px minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 6px 14px; align-items: center; border: 2px solid var(--line); padding: 10px 12px; }
+.rank li.best { border-color: var(--best); background: var(--best-bg); }
+.pos { font-family: var(--display); font-size: 22px; color: var(--muted); }
+.best .pos { color: var(--best); }
+.pname { font-weight: 600; overflow-wrap: anywhere; }
+.badge { display: inline-block; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--best); font-weight: 600; }
+.bar { height: 8px; background: var(--bar-bg); margin-top: 6px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 17px; }
+.lbl { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 560px) { .rank li { grid-template-columns: 34px minmax(0, 1fr) minmax(0, 1fr); } .rank li .who { grid-column: 2 / -1; } .rank li .c1 { grid-column: 2; } }
+.stat-row { display: grid; grid-template-columns: minmax(0, 1.3fr) 76px minmax(0, 1.2fr) auto; gap: 8px; align-items: center; }
+.stat-head { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
+.wval { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding: 0 6px 6px 0; white-space: nowrap; }
+td { padding: 0 6px 8px 0; }
+td.n { width: 84px; min-width: 72px; }
+td.nm { min-width: 130px; }
+.empty { color: var(--muted); border: 2px dashed var(--line); padding: 16px; }
+.unit-row { display: flex; gap: 8px; align-items: center; }
+.unit-row input { width: 80px; }
+.how { color: var(--muted); font-size: 13px; max-width: 70ch; margin: 0; }
+.tip code { font-family: var(--mono); overflow-wrap: anywhere; background: var(--bg); padding: 6px 8px; border: 2px solid var(--line); display: block; user-select: all; }
+footer { color: var(--muted); font-size: 12px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <div class="unofficial" id="t-unofficial"></div>
+      <h1>Pixels Pet Value</h1>
+      <p class="lead" id="t-lead"></p>
+    </div>
+    <div class="seg" role="group" aria-label="Language">
+      <button type="button" id="lang-es" aria-pressed="false">ES</button>
+      <button type="button" id="lang-en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <div class="note" id="example-note" hidden>
+    <span id="t-example"></span>
+    <button type="button" id="clear-all"></button>
+  </div>
+
+  <section class="panel" aria-labelledby="t-rank">
+    <div class="panel-head">
+      <h2 id="t-rank"></h2>
+      <div class="seg" role="group" id="sort-group">
+        <button type="button" id="sort-value" aria-pressed="true"></button>
+        <button type="button" id="sort-score" aria-pressed="false"></button>
+      </div>
+    </div>
+    <ol class="rank" id="rank"></ol>
+    <p class="how" id="t-how"></p>
+  </section>
+
+  <div class="grid">
+    <section class="panel" aria-labelledby="t-stats">
+      <div class="panel-head">
+        <h2 id="t-stats"></h2>
+        <button type="button" id="add-stat"></button>
+      </div>
+      <div class="stat-row stat-head">
+        <span id="t-sname"></span><span id="t-smax"></span><span id="t-sweight"></span><span></span>
+      </div>
+      <div id="stats" style="display:flex;flex-direction:column;gap:8px"></div>
+      <div class="unit-row">
+        <label for="unit" id="t-unit"></label>
+        <input type="text" id="unit" maxlength="8">
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="t-pets">
+      <div class="panel-head">
+        <h2 id="t-pets"></h2>
+        <button type="button" class="primary" id="add-pet"></button>
+      </div>
+      <div class="scroll"><table id="pets"></table></div>
+    </section>
+  </div>
+
+  <section class="panel tip" id="tip" hidden>
+    <h2 id="t-tip"></h2>
+    <p class="how" id="t-tiptext"></p>
+    <code id="tip-addr"></code>
+    <div><button type="button" id="tip-copy"></button></div>
+  </section>
+
+  <footer id="t-footer"></footer>
+</div>
+
+<script>
+(function () {
+  // Dirección de Ronin para propinas. Vacía = el bloque no se muestra.
+  var TIP_ADDRESS = "";
+  var KEY = "pixels-pet-value-v1";
+
+  var T = {
+    es: {
+      unofficial: "Herramienta de la comunidad · no oficial",
+      lead: "Cargá los pets que estás mirando, decí qué stats te importan y mirá cuál rinde más por lo que cuesta.",
+      example: "Estos son datos de ejemplo, inventados. Reemplazalos por pets reales.",
+      clear: "Vaciar todo",
+      rank: "Ranking",
+      sortValue: "Por valor",
+      sortScore: "Por puntaje",
+      how: "Puntaje: cada stat se pasa a porcentaje de su máximo y se promedia según el peso que le diste (0 a 100). Valor: puntaje dividido por el precio.",
+      stats: "Stats y pesos",
+      addStat: "+ Stat",
+      sname: "Stat", smax: "Máx.", sweight: "Peso",
+      unit: "Moneda del precio",
+      pets: "Pets",
+      addPet: "+ Agregar pet",
+      name: "Nombre", price: "Precio",
+      score: "Puntaje", perUnit: "Puntos por", costPoint: "por punto",
+      bestValue: "Mejor compra", bestScore: "Mayor puntaje",
+      noPets: "Todavía no hay pets. Agregá el primero con el botón de arriba.",
+      noPrice: "sin precio",
+      del: "Quitar",
+      newStat: "Nuevo stat", newPet: "Pet",
+      tip: "¿Te sirvió?",
+      tipText: "Si esta herramienta te ahorró una mala compra, podés mandar una propina en $PIXEL a esta dirección de Ronin.",
+      copy: "Copiar dirección", copied: "Copiada",
+      footer: "Tus datos se guardan solo en este navegador. No se conecta a ninguna billetera ni al juego."
+    },
+    en: {
+      unofficial: "Community tool · unofficial",
+      lead: "Add the pets you are looking at, say which stats matter to you, and see which one gives the most for its price.",
+      example: "This is made-up example data. Replace it with real pets.",
+      clear: "Clear all",
+      rank: "Ranking",
+      sortValue: "By value",
+      sortScore: "By score",
+      how: "Score: each stat becomes a percentage of its maximum, averaged by the weight you set (0 to 100). Value: score divided by price.",
+      stats: "Stats and weights",
+      addStat: "+ Stat",
+      sname: "Stat", smax: "Max", sweight: "Weight",
+      unit: "Price currency",
+      pets: "Pets",
+      addPet: "+ Add pet",
+      name: "Name", price: "Price",
+      score: "Score", perUnit: "Points per", costPoint: "per point",
+      bestValue: "Best buy", bestScore: "Top score",
+      noPets: "No pets yet. Add the first one with the button above.",
+      noPrice: "no price",
+      del: "Remove",
+      newStat: "New stat", newPet: "Pet",
+      tip: "Was this useful?",
+      tipText: "If this tool saved you from a bad buy, you can send a $PIXEL tip to this Ronin address.",
+      copy: "Copy address", copied: "Copied",
+      footer: "Your data stays in this browser only. It does not connect to any wallet or to the game."
+    }
+  };
+
+  function uid() { return Math.random().toString(36).slice(2, 9); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function num(v) { var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function $(id) { return document.getElementById(id); }
+
+  function defaults() {
+    var lang = (navigator.language || "en").toLowerCase().indexOf("es") === 0 ? "es" : "en";
+    return {
+      lang: lang, unit: "RON", sort: "value", example: true,
+      stats: [
+        { id: "s1", name: "Speed", max: 100, w: 3 },
+        { id: "s2", name: "Luck", max: 100, w: 2 }
+      ],
+      pets: [
+        { id: "p1", name: "Ejemplo A", price: 40, v: { s1: 100, s2: 35 } },
+        { id: "p2", name: "Ejemplo B", price: 42, v: { s1: 70, s2: 90 } },
+        { id: "p3", name: "Ejemplo C", price: 25, v: { s1: 55, s2: 50 } }
+      ]
+    };
+  }
+
+  var state = defaults();
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) {
+      var saved = JSON.parse(raw);
+      if (saved && Array.isArray(saved.stats) && Array.isArray(saved.pets)) state = saved;
+    }
+  } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function t(k) { return T[state.lang][k]; }
+  function touched() { if (state.example) { state.example = false; $("example-note").hidden = true; } }
+
+  function score(p) {
+    var sumW = 0, acc = 0;
+    state.stats.forEach(function (s) {
+      var w = num(s.w), max = num(s.max);
+      if (w <= 0 || max <= 0) return;
+      var r = num(p.v[s.id]) / max;
+      r = Math.max(0, Math.min(1, r));
+      sumW += w; acc += w * r;
+    });
+    return sumW > 0 ? (acc / sumW) * 100 : 0;
+  }
+  function fmt(n, d) { return n.toLocaleString(state.lang === "es" ? "es-AR" : "en-US", { minimumFractionDigits: d, maximumFractionDigits: d }); }
+
+  function renderText() {
+    ["unofficial", "lead", "example", "rank", "how", "stats", "sname", "smax", "sweight", "unit", "pets", "tip", "footer"].forEach(function (k) {
+      var el = $("t-" + k); if (el) el.textContent = t(k);
+    });
+    $("t-tiptext").textContent = t("tipText");
+    $("clear-all").textContent = t("clear");
+    $("sort-value").textContent = t("sortValue");
+    $("sort-score").textContent = t("sortScore");
+    $("add-stat").textContent = t("addStat");
+    $("add-pet").textContent = t("addPet");
+    $("tip-copy").textContent = t("copy");
+    $("lang-es").setAttribute("aria-pressed", String(state.lang === "es"));
+    $("lang-en").setAttribute("aria-pressed", String(state.lang === "en"));
+    $("sort-value").setAttribute("aria-pressed", String(state.sort === "value"));
+    $("sort-score").setAttribute("aria-pressed", String(state.sort === "score"));
+    $("example-note").hidden = !state.example;
+    $("unit").value = state.unit;
+    document.documentElement.lang = state.lang;
+  }
+
+  function renderStats() {
+    $("stats").innerHTML = state.stats.map(function (s) {
+      return '<div class="stat-row" data-id="' + s.id + '">' +
+        '<input type="text" id="sn-' + s.id + '" data-f="name" value="' + esc(s.name) + '" aria-label="' + esc(t("sname")) + '" maxlength="24">' +
+        '<input type="number" id="sm-' + s.id + '" data-f="max" value="' + esc(s.max) + '" min="1" step="any" aria-label="' + esc(t("smax")) + '">' +
+        '<span style="display:flex;gap:8px;align-items:center;min-width:0"><input type="range" id="sw-' + s.id + '" data-f="w" min="0" max="5" step="1" value="' + esc(s.w) + '" aria-label="' + esc(t("sweight")) + '"><span class="wval" id="swv-' + s.id + '">' + esc(s.w) + '</span></span>' +
+        '<button type="button" class="ghost" data-del="' + s.id + '" aria-label="' + esc(t("del")) + '">✕</button>' +
+        '</div>';
+    }).join("");
+  }
+
+  function renderPets() {
+    if (!state.pets.length) { $("pets").innerHTML = '<tr><td><div class="empty">' + esc(t("noPets")) + '</div></td></tr>'; return; }
+    var head = '<tr><th>' + esc(t("name")) + '</th>' + state.stats.map(function (s) { return '<th>' + esc(s.name) + '</th>'; }).join("") +
+      '<th>' + esc(t("price")) + ' (' + esc(state.unit) + ')</th><th></th></tr>';
+    var rows = state.pets.map(function (p) {
+      return '<tr data-id="' + p.id + '">' +
+        '<td class="nm"><input type="text" id="pn-' + p.id + '" data-f="name" value="' + esc(p.name) + '" maxlength="40" aria-label="' + esc(t("name")) + '"></td>' +
+        state.stats.map(function (s) {
+          var v = p.v[s.id]; if (v === undefined) v = "";
+          return '<td class="n"><input type="number" id="pv-' + p.id + '-' + s.id + '" data-s="' + s.id + '" value="' + esc(v) + '" min="0" step="any" aria-label="' + esc(s.name) + '"></td>';
+        }).join("") +
+        '<td class="n"><input type="number" id="pp-' + p.id + '" data-f="price" value="' + esc(p.price) + '" min="0" step="any" aria-label="' + esc(t("price")) + '"></td>' +
+        '<td><button type="button" class="ghost" data-del="' + p.id + '" aria-label="' + esc(t("del")) + '">✕</button></td>' +
+        '</tr>';
+    }).join("");
+    $("pets").innerHTML = head + rows;
+  }
+
+  function renderRank() {
+    if (!state.pets.length) { $("rank").innerHTML = '<li style="display:block" class="empty">' + esc(t("noPets")) + '</li>'; return; }
+    var list = state.pets.map(function (p) {
+      var sc = score(p), pr = num(p.price);
+      return { p: p, sc: sc, pr: pr, val: pr > 0 ? sc / pr : null };
+    });
+    list.sort(function (a, b) {
+      if (state.sort === "score") return b.sc - a.sc;
+      if (a.val === null && b.val === null) return b.sc - a.sc;
+      if (a.val === null) return 1;
+      if (b.val === null) return -1;
+      return b.val - a.val;
+    });
+    var bestOk = state.sort === "score" ? list[0].sc > 0 : list[0].val !== null && list[0].val > 0;
+    $("rank").innerHTML = list.map(function (r, i) {
+      var best = i === 0 && bestOk;
+      var third = r.val === null
+        ? '<span class="lbl">' + esc(t("noPrice")) + '</span>'
+        : '<div class="num">' + fmt(r.val, 2) + '</div><div class="lbl">' + esc(t("perUnit")) + ' ' + esc(state.unit) + '</div>';
+      var priceLine = r.val === null ? "" : '<div class="lbl">' + fmt(r.pr, 2) + ' ' + esc(state.unit) + (r.sc > 0 ? ' · ' + fmt(r.pr / r.sc, 3) + ' ' + esc(t("costPoint")) : '') + '</div>';
+      return '<li' + (best ? ' class="best"' : '') + '>' +
+        '<span class="pos">' + (i + 1) + '</span>' +
+        '<div class="who">' + (best ? '<span class="badge">' + esc(t(state.sort === "score" ? "bestScore" : "bestValue")) + '</span><br>' : '') +
+          '<span class="pname">' + esc(r.p.name || "—") + '</span>' + priceLine + '</div>' +
+        '<div class="c1"><div class="num">' + fmt(r.sc, 1) + '</div><div class="lbl">' + esc(t("score")) + '</div><div class="bar"><i style="width:' + Math.round(r.sc) + '%"></i></div></div>' +
+        '<div>' + third + '</div>' +
+        '</li>';
+    }).join("");
+  }
+
+  function renderAll() { renderText(); renderStats(); renderPets(); renderRank(); }
+
+  $("stats").addEventListener("input", function (e) {
+    var row = e.target.closest("[data-id]"); if (!row) return;
+    var s = state.stats.filter(function (x) { return x.id === row.dataset.id; })[0]; if (!s) return;
+    var f = e.target.dataset.f;
+    if (f === "name") s.name = e.target.value;
+    else if (f === "max") s.max = num(e.target.value);
+    else if (f === "w") { s.w = num(e.target.value); $("swv-" + s.id).textContent = s.w; }
+    touched(); save(); renderRank();
+  });
+  $("stats").addEventListener("change", function (e) { if (e.target.dataset.f === "name") renderPets(); });
+  $("stats").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]"); if (!b) return;
+    state.stats = state.stats.filter(function (x) { return x.id !== b.dataset.del; });
+    touched(); save(); renderStats(); renderPets(); renderRank();
+  });
+  $("add-stat").addEventListener("click", function () {
+    state.stats.push({ id: uid(), name: t("newStat"), max: 100, w: 1 });
+    touched(); save(); renderStats(); renderPets(); renderRank();
+  });
+
+  $("pets").addEventListener("input", function (e) {
+    var row = e.target.closest("[data-id]"); if (!row) return;
+    var p = state.pets.filter(function (x) { return x.id === row.dataset.id; })[0]; if (!p) return;
+    if (e.target.dataset.s) p.v[e.target.dataset.s] = e.target.value === "" ? "" : num(e.target.value);
+    else if (e.target.dataset.f === "name") p.name = e.target.value;
+    else if (e.target.dataset.f === "price") p.price = e.target.value === "" ? "" : num(e.target.value);
+    touched(); save(); renderRank();
+  });
+  $("pets").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-del]"); if (!b) return;
+    state.pets = state.pets.filter(function (x) { return x.id !== b.dataset.del; });
+    touched(); save(); renderPets(); renderRank();
+  });
+  $("add-pet").addEventListener("click", function () {
+    var p = { id: uid(), name: t("newPet") + " " + (state.pets.length + 1), price: "", v: {} };
+    state.pets.push(p);
+    touched(); save(); renderPets(); renderRank();
+    var el = $("pn-" + p.id); if (el) { el.focus(); el.select(); }
+  });
+
+  $("unit").addEventListener("input", function (e) { state.unit = e.target.value || "RON"; save(); renderPets(); renderRank(); });
+  $("clear-all").addEventListener("click", function () { state.pets = []; state.example = false; save(); renderAll(); });
+  $("sort-value").addEventListener("click", function () { state.sort = "value"; save(); renderText(); renderRank(); });
+  $("sort-score").addEventListener("click", function () { state.sort = "score"; save(); renderText(); renderRank(); });
+  $("lang-es").addEventListener("click", function () { state.lang = "es"; save(); renderAll(); });
+  $("lang-en").addEventListener("click", function () { state.lang = "en"; save(); renderAll(); });
+
+  if (TIP_ADDRESS) {
+    $("tip").hidden = false;
+    $("tip-addr").textContent = TIP_ADDRESS;
+    $("tip-copy").addEventListener("click", function () {
+      var done = function () { $("tip-copy").textContent = t("copied"); setTimeout(function () { $("tip-copy").textContent = t("copy"); }, 1600); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents($("tip-addr"));
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      };
+      try { navigator.clipboard.writeText(TIP_ADDRESS).then(done, fallback); } catch (e) { fallback(); }
+    });
+  }
+
+  renderAll();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,177 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/VPhrkXHF6vcTaosANnuzTG (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>Mes 1 · 25 tildes</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style id="pagecss">
+/* Layout: una columna angosta — contador, panel del día con sus grupos, calendario con puntos por grupo */
+:root{
+  --bg:#F2F4F1; --surface:#FFFFFF; --ink:#18211F; --muted:#5E6B67; --line:#D5DBD7;
+  --accent:#0E6B5C; --accent-ink:#FFFFFF; --soft:#DCEBE6; --warn:#B4532A;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121816; --surface:#1A2220; --ink:#E8EEEB; --muted:#93A29D; --line:#2C3835;
+  --accent:#3FB59C; --accent-ink:#0B1513; --soft:#1F3530; --warn:#E08A62; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121816; --surface:#1A2220; --ink:#E8EEEB; --muted:#93A29D; --line:#2C3835;
+  --accent:#3FB59C; --accent-ink:#0B1513; --soft:#1F3530; --warn:#E08A62; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:560px;margin:0 auto;padding-block:24px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;flex-direction:column;gap:26px}
+.eyebrow{font-family:var(--display);text-transform:uppercase;letter-spacing:.12em;font-size:13px;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:700;font-size:44px;line-height:1;margin:6px 0 0;text-wrap:balance}
+h2{font-family:var(--display);font-size:24px;margin:0;font-weight:700}
+.score{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.score b{font-family:var(--display);font-size:88px;line-height:.9;font-weight:700;color:var(--accent)}
+.score span{font-family:var(--display);font-size:28px;color:var(--muted)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.status{font-size:15px;color:var(--muted);margin-top:8px}
+.status.done{color:var(--accent);font-weight:600}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.panel-head .eyebrow{letter-spacing:.08em}
+.groups{display:flex;flex-direction:column;gap:8px}
+.g{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;background:var(--bg)}
+.g input{width:24px;height:24px;accent-color:var(--accent);flex:none;margin:0}
+.g div{min-width:0}
+.g strong{display:block;font-weight:600}
+.g span{font-size:14px;color:var(--muted)}
+.g.on{border-color:var(--accent);background:var(--soft)}
+.week{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:15px}
+.week b{font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font-family:var(--display);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:center}
+.day{aspect-ratio:1;max-width:100%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:8px;font:600 15px var(--body);font-variant-numeric:tabular-nums;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0}
+.day small{font-size:10px;color:var(--muted);font-weight:500;text-transform:uppercase;line-height:1}
+.dots{display:flex;gap:3px}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.day.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.day.on small{color:var(--accent-ink);opacity:.8}
+.day.on .dots i{background:var(--accent-ink);opacity:.4}
+.day.on .dots i.on{opacity:1}
+.day.today{outline:2.5px solid var(--warn);outline-offset:1px}
+.day.sel{box-shadow:0 0 0 3px var(--ink)}
+.day:disabled{cursor:default;opacity:.45}
+.day:focus-visible,.g:focus-within{outline:3px solid var(--warn);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted);margin:0}
+.save{font-size:13px;color:var(--muted);text-align:center;min-height:1.2em}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Barlow:wght@400;500;600&amp;display=swap">
+<main class="wrap" id="app">
+  <header><div class="eyebrow">20 oct → 19 nov 2026</div><h1>Mes 1: la base</h1></header>
+  <section>
+    <div class="score"><b id="count">0</b><span>/ 25 tildes</span></div>
+    <div class="bar"><i id="fill" style="width:0%"></i></div>
+    <div class="status" id="status">Cargando…</div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2 id="dtitle">Hoy</h2><span class="eyebrow" id="dstate"></span></div>
+    <div class="groups" id="groups"></div>
+    <div class="week" id="week"></div>
+    <p class="hint">El día suma tilde con piso + equilibrio. La caminata es aparte: sin ella, los 5 minutos en casa igual valen.</p>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:10px">
+    <div class="cal" id="cal"></div>
+    <p class="hint">Tocá un día para ver o corregir lo que marcaste. Cada punto es un grupo.</p>
+  </section>
+  <div class="save" id="save"></div>
+</main>
+<script id="state" type="application/json">{"days":{"2026-10-20":{"c":true,"p":true},"2026-10-23":{"c":true,"p":true,"e":true},"2026-10-27":{"c":true,"p":true,"e":true},"2026-10-26":{"c":true}}}</script>
+<script id="main">
+(function(){
+  var state; try{state=JSON.parse(document.getElementById('state').textContent)}catch(e){state={days:{}}}
+  var START=new Date(2026,9,20), N=31, GOAL=25;
+  /* Grupos del mes. "cuenta": los que tienen que estar para sumar la tilde. */
+  var GROUPS=[
+    {id:"c",name:"Caminata",desc:"30 min a paso firme",cuenta:false},
+    {id:"p",name:"Piso",desc:"Sentarte y levantarte",cuenta:true},
+    {id:"e",name:"Equilibrio",desc:"30 s en un pie, cada pierna",cuenta:true}];
+  var WEEKS=[[1,7,"Semana 1","Levantate del piso usando las manos, sin drama. 3 veces."],
+             [8,14,"Semana 2","Probá levantarte usando una sola mano. 3 veces."],
+             [15,21,"Semana 3","Piso: pasá a 5 veces."],
+             [22,31,"Semana 4","Piso 5 veces. Equilibrio con ojos cerrados, cerca de una pared."]];
+  var MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  var DIAS=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+  function key(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  var todayK=key(new Date()), firstK=key(START), lastK=key(new Date(2026,9,19+N));
+  var LS="mes1-tildes-v2";
+  if(!Object.keys(state.days||{}).length){try{var l=JSON.parse(localStorage.getItem(LS)||"null");if(l&&l.days)state=l}catch(e){}}
+  /* versión anterior: un día marcado = true */
+  Object.keys(state.days).forEach(function(k){if(state.days[k]===true)state.days[k]={p:true,e:true}});
+  var sel=todayK<firstK?firstK:(todayK>lastK?lastK:todayK);
+  function counts(k){var d=state.days[k]||{};return GROUPS.every(function(g){return !g.cuenta||d[g.id]})}
+  function idx(k){for(var n=0;n<N;n++)if(key(new Date(2026,9,20+n))===k)return n+1;return 0}
+
+  function render(){
+    var cal=document.getElementById('cal'); cal.innerHTML="";
+    ["Lu","Ma","Mi","Ju","Vi","Sá","Do"].forEach(function(t){var h=document.createElement('div');h.className="dow";h.textContent=t;cal.appendChild(h)});
+    var lead=(START.getDay()+6)%7; for(var i=0;i<lead;i++)cal.appendChild(document.createElement('div'));
+    var count=0;
+    for(var n=0;n<N;n++){
+      var d=new Date(2026,9,20+n), k=key(d), rec=state.days[k]||{}, on=counts(k);
+      if(on)count++;
+      var b=document.createElement('button');
+      b.className="day"+(on?" on":"")+(k===todayK?" today":"")+(k===sel?" sel":"");
+      b.disabled=k>todayK; b.dataset.k=k;
+      b.setAttribute('aria-label',d.getDate()+" de "+MES[d.getMonth()]+(on?", con tilde":""));
+      var dots=GROUPS.map(function(g){return '<i class="'+(rec[g.id]?"on":"")+'"></i>'}).join("");
+      b.innerHTML=(d.getDate()===1||n===0?"<small>"+MES[d.getMonth()]+"</small>":"")+d.getDate()+'<span class="dots">'+dots+'</span>';
+      b.onclick=function(){sel=this.dataset.k;render()};
+      cal.appendChild(b);
+    }
+    document.getElementById('count').textContent=count;
+    document.getElementById('fill').style.width=Math.min(100,count/GOAL*100)+"%";
+    var st=document.getElementById('status'), ti=idx(todayK);
+    if(count>=GOAL){st.textContent="Meta del mes cumplida. Lo que venga es extra.";st.className="status done"}
+    else if(todayK<firstK){st.textContent="Arranca el 20 de octubre.";st.className="status"}
+    else if(todayK>lastK){st.textContent="Mes terminado: "+count+" tildes.";st.className="status"}
+    else{st.textContent="Faltan "+(GOAL-count)+" · quedan "+(N-ti+1)+" días (contando hoy).";st.className="status"}
+
+    var sd=new Date(sel+"T12:00:00"), si=idx(sel), rec=state.days[sel]||{};
+    document.getElementById('dtitle').textContent=sel===todayK?"Hoy":(DIAS[sd.getDay()]+" "+sd.getDate()+" de "+MES[sd.getMonth()]);
+    document.getElementById('dstate').textContent=sel>todayK?"Todavía no llegó":(counts(sel)?"Con tilde ✓":"Sin tilde");
+    var gw=document.getElementById('groups'); gw.innerHTML="";
+    GROUPS.forEach(function(g){
+      var lab=document.createElement('label'); lab.className="g"+(rec[g.id]?" on":""); lab.htmlFor="g-"+g.id;
+      lab.innerHTML='<input type="checkbox" id="g-'+g.id+'"'+(rec[g.id]?" checked":"")+(sel>todayK?" disabled":"")+'><div><strong>'+g.name+'</strong><span>'+g.desc+'</span></div>';
+      lab.querySelector('input').onchange=function(){
+        var r=state.days[sel]||{}; if(this.checked)r[g.id]=true; else delete r[g.id];
+        if(Object.keys(r).length)state.days[sel]=r; else delete state.days[sel];
+        render(); save()};
+      gw.appendChild(lab);
+    });
+    var w=WEEKS[0], di=Math.max(si,1);
+    WEEKS.forEach(function(x){if(di>=x[0]&&di<=x[1])w=x});
+    document.getElementById('week').innerHTML="<b>"+w[2]+"</b> · "+w[3];
+  }
+
+  var store=null, timer=null, msg=document.getElementById('save');
+  function save(){
+    try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+    if(!store){msg.textContent="Guardado en este dispositivo.";return}
+    msg.textContent="Guardando…"; clearTimeout(timer); timer=setTimeout(publish,1200);
+  }
+  var TEMPLATE=document.getElementById('app').outerHTML;
+  function publish(){
+    var reset=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+    var json=JSON.stringify(state).replace(/</g,"\\u003c");
+    var html='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+reset+'</style></head><body>'+
+      document.querySelector('title').outerHTML+'\n<meta name="claude:viewport-fit-sides" content="cover">\n<style id="pagecss">'+document.getElementById('pagecss').textContent+'</style>\n'+
+      document.querySelector('link[rel=stylesheet]').outerHTML+'\n'+TEMPLATE+
+      '\n<script id="state" type="application/json">'+json+'<\/script>\n<script id="main">'+document.getElementById('main').textContent+'<\/script>\n</body></html>';
+    store.publish(html).then(function(){msg.textContent="Guardado."}).catch(function(e){
+      msg.textContent=(e&&e.code==="conflict")?"Se actualizó desde otro lado.":"No se pudo guardar online; queda en este dispositivo."});
+  }
+  render();
+  if(window.claude&&window.claude.use){window.claude.use("artifact").then(function(a){store=a;if(!a)msg.textContent="Guardado en este dispositivo."}).catch(function(){})}
+})();
+</script>
+</body></html>

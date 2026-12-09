@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/TywZRPMiEdXxyViHYdYhnX (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ficha de sesión</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--fg:#1f2421;--mut:#6a706b;--line:#dcd8cc;--acc:#0f6b5c;--accfg:#fff;--warn:#a4410f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141816;--card:#1c211f;--fg:#ebe9e2;--mut:#98a09a;--line:#2f3632;--acc:#4cc2a8;--accfg:#06241d;--warn:#f0a070;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141816;--card:#1c211f;--fg:#ebe9e2;--mut:#98a09a;--line:#2f3632;--acc:#4cc2a8;--accfg:#06241d;--warn:#f0a070;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1{font-size:1.4rem;margin:0}
+h2{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.8rem;color:var(--mut);min-width:0}
+input,select,textarea{font:inherit;font-size:1rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-width:0;width:100%;box-sizing:border-box}
+textarea{min-height:70px;resize:vertical}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:8px;padding:9px 14px;cursor:pointer}
+button.p{background:var(--acc);color:var(--accfg);border-color:var(--acc);font-weight:600}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.timer{font-size:2rem;font-variant-numeric:tabular-nums;font-weight:700}
+ul{margin:8px 0 0;padding-left:18px}li{margin:3px 0}
+.tot{font-size:1.5rem;font-weight:700;color:var(--acc)}
+pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit;font-size:.92rem;line-height:1.45}
+.note{font-size:.8rem;color:var(--mut)}.warn{color:var(--warn)}
+</style>
+<main>
+<h1>Ficha de sesión</h1>
+<p class="note" style="margin:0">Soporte remoto en español · todo se guarda solo en este navegador</p>
+
+<section class="card"><h2>Cliente y cita</h2>
+<div class="grid">
+<label>Cliente<input id="cli" placeholder="Nombre"></label>
+<label>Contacto<input id="con" placeholder="WhatsApp / mail"></label>
+<label>Fecha y hora (Argentina)<input id="cita" type="datetime-local"></label>
+<label>Modalidad<select id="mod"><option value="hora">Por hora</option><option value="res">Por resultado</option><option value="plan">Plan mensual</option></select></label>
+</div>
+<p class="note" id="tz"></p></section>
+
+<section class="card"><h2>Tarifas (editables)</h2>
+<div class="grid">
+<label>Hora (ARS)<input id="rh" type="number" value="22500"></label>
+<label>Recargo nocturno %<input id="rn" type="number" value="50"></label>
+<label>Precio por resultado (ARS)<input id="rr" type="number" value="35000"></label>
+<label>Plan mensual (ARS)<input id="rp" type="number" value="60000"></label>
+</div>
+<label style="flex-direction:row;align-items:center;gap:8px;margin-top:10px"><input id="noc" type="checkbox" style="width:auto"> Sesión nocturna (aplica recargo, solo por hora)</label></section>
+
+<section class="card"><h2>Sesión</h2>
+<div class="row"><span class="timer" id="t">00:00:00</span>
+<button class="p" id="go">Iniciar</button><button id="rs">Reiniciar</button></div>
+<label style="margin-top:10px">Problema reportado<textarea id="prob"></textarea></label>
+<label style="margin-top:10px">Resultado / solución<textarea id="sol"></textarea></label></section>
+
+<section class="card"><h2>Pasos y capturas</h2>
+<div class="row"><input id="step" placeholder="Qué hiciste o viste (ej: captura del Administrador de dispositivos)" style="flex:1 1 200px"><button id="add">Agregar</button></div>
+<ul id="steps"></ul></section>
+
+<section class="card"><h2>Presupuesto</h2>
+<div class="tot" id="tot">$0</div><div class="note" id="det"></div></section>
+
+<section class="card"><h2>Resumen para el cliente</h2>
+<pre id="out"></pre>
+<div class="row" style="margin-top:10px"><button class="p" id="cp">Copiar resumen</button><span class="note" id="msg"></span></div>
+<p class="note">Enviar siempre el resumen escrito: es la base de la confianza. Y no grabes la sesión sin avisar al cliente.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const F=['cli','con','cita','mod','rh','rn','rr','rp','prob','sol'];
+let S={steps:[],secs:0,noc:false},run=null,last=0;
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('ficha')||'{}'))}catch(e){}
+function save(){F.forEach(k=>S[k]=$(k).value);S.noc=$('noc').checked;try{localStorage.setItem('ficha',JSON.stringify(S))}catch(e){}}
+F.forEach(k=>{if(S[k]!=null)$(k).value=S[k]});$('noc').checked=!!S.noc;
+const ars=n=>'$'+Math.round(n).toLocaleString('es-AR');
+const hms=s=>[s/3600|0,(s/60|0)%60,s%60].map(x=>String(x).padStart(2,'0')).join(':');
+function tz(){const v=$('cita').value;if(!v){$('tz').textContent='';return}
+const d=new Date(v+'-03:00');const p=d.toLocaleString('es-AR',{timeZone:'America/Los_Angeles',weekday:'short',hour:'2-digit',minute:'2-digit'});
+$('tz').textContent='Costa Oeste de EE.UU. (Pacífico): '+p+' · no cambia por horario de verano en Argentina, pero sí en EE.UU.'}
+function calc(){const h=S.secs/3600,m=$('mod').value;let t=0,d='';
+const rh=+$('rh').value,rn=+$('rn').value,rr=+$('rr').value,rp=+$('rp').value;
+if(m=='hora'){const r=rh*($('noc').checked?1+rn/100:1);t=Math.max(h,0.25)*r;d=`${h.toFixed(2)} h (mínimo 15 min) × ${ars(r)}`}
+else if(m=='res'){t=rr;d='Precio fijo por resolver el problema; si no se resuelve, no se cobra'}
+else{t=rp;d='Cuota mensual: incluye las horas acordadas del plan'}
+return{t,d,h}}
+function text(){const c=calc();const L=['Resumen de sesión'+($('cli').value?' – '+$('cli').value:''),''];
+if($('prob').value)L.push('Problema: '+$('prob').value);
+if(S.steps.length){L.push('','Qué hicimos:');S.steps.forEach((s,i)=>L.push((i+1)+'. '+s))}
+if($('sol').value)L.push('','Resultado: '+$('sol').value);
+L.push('','Tiempo: '+hms(S.secs),'Total: '+ars(c.t)+' ('+c.d+')');return L.join('\n')}
+function render(){$('t').textContent=hms(S.secs);const c=calc();$('tot').textContent=ars(c.t);$('det').textContent=c.d;
+$('steps').innerHTML='';S.steps.forEach((s,i)=>{const li=document.createElement('li');li.textContent=s;li.onclick=()=>{S.steps.splice(i,1);save();render()};li.title='Tocar para borrar';$('steps').appendChild(li)});
+$('out').textContent=text();tz()}
+F.concat(['noc']).forEach(k=>$(k).addEventListener('input',()=>{save();render()}));
+$('add').onclick=()=>{const v=$('step').value.trim();if(!v)return;S.steps.push(v);$('step').value='';save();render()};
+$('step').addEventListener('keydown',e=>{if(e.key=='Enter')$('add').click()});
+$('go').onclick=()=>{if(run){clearInterval(run);run=null;$('go').textContent='Continuar'}else{last=Date.now();run=setInterval(()=>{const n=Date.now();S.secs+=Math.round((n-last)/1000);last=n;save();render()},1000);$('go').textContent='Pausar'}};
+$('rs').onclick=()=>{if(run){clearInterval(run);run=null}S.secs=0;$('go').textContent='Iniciar';save();render()};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(text());$('msg').textContent='Copiado'}catch(e){const r=document.createRange();r.selectNodeContents($('out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('msg').textContent='Seleccionado: copiá a mano'}};
+render();
+</script>
+
+</body></html>

@@ -1,0 +1,358 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/SgfEzPUEvAsHKubFvjZxrB (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Presupuesto Dictado</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: una columna tipo talonario. Arriba el dictado, abajo la hoja del presupuesto editable. */
+:root{
+  --bg:#eef1f4; --sheet:#fbfcfd; --ink:#16202b; --muted:#5b6876; --line:#cfd6dd;
+  --accent:#0b6e6e; --on-accent:#ffffff; --warn:#b4530a; --warn-bg:#fdf1e3;
+  --display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161c; --sheet:#18212a; --ink:#e6ecf1; --muted:#93a1ae; --line:#2c3944;
+    --accent:#4fc3c0; --on-accent:#06201f; --warn:#f0a455; --warn-bg:#33240f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161c; --sheet:#18212a; --ink:#e6ecf1; --muted:#93a1ae; --line:#2c3944;
+  --accent:#4fc3c0; --on-accent:#06201f; --warn:#f0a455; --warn-bg:#33240f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;padding-inline:16px;padding-block:20px 48px}
+.wrap{max-width:760px;margin-inline:auto;display:flex;flex-direction:column;gap:20px}
+h1{font-family:var(--display);font-weight:700;font-size:34px;line-height:1;margin:0;letter-spacing:.01em;text-wrap:balance}
+.lead{color:var(--muted);margin:6px 0 0;max-width:60ch}
+label,.lbl{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+input,textarea{font:inherit;color:var(--ink);background:var(--sheet);border:1px solid var(--line);border-radius:4px;padding:8px 10px;width:100%;min-width:0}
+textarea{min-height:120px;resize:vertical}
+input:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+button{font:inherit;font-weight:600;border-radius:4px;border:1px solid var(--line);background:var(--sheet);color:var(--ink);padding:9px 14px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.row-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.status{color:var(--muted);font-size:13px;min-height:1.4em}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--warn);background:var(--warn-bg);border-radius:3px;padding:2px 7px}
+.dictado{display:flex;flex-direction:column;gap:10px}
+details{border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-top:4px solid var(--accent);padding:20px;display:flex;flex-direction:column;gap:18px}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px}
+.sheet-head h2{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.06em;margin:0}
+.nro{font-family:var(--mono);color:var(--muted)}
+.items{display:flex;flex-direction:column;gap:8px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) 64px 120px 116px 36px;gap:8px;align-items:center}
+.item .sub{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.item button{padding:6px 0;color:var(--muted)}
+.item input.falta{border-color:var(--warn);background:var(--warn-bg)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 64px 120px 116px 36px;gap:8px}
+.cols span{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cols span.r{text-align:right}
+.totals{display:grid;grid-template-columns:1fr auto;gap:6px 24px;justify-content:end;border-top:1px solid var(--line);padding-top:14px;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.totals .k{text-align:right;font-family:var(--body);color:var(--muted)}
+.totals .v{text-align:right}
+.totals .big{font-size:20px;font-weight:500;color:var(--ink)}
+.aviso{color:var(--warn);font-size:13px}
+.aviso ul{margin:4px 0 0;padding-left:18px}
+@media (max-width:560px){
+  .cols{display:none}
+  .item{grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) 36px;border-bottom:1px dashed var(--line);padding-bottom:8px}
+  .item .desc{grid-column:1/-1}
+  .item .sub{grid-column:1/4;grid-row:3;font-size:13px;color:var(--muted)}
+  .item button{grid-row:2;grid-column:4}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Presupuesto Dictado</h1>
+    <p class="lead">Contá el trabajo como se lo contarías a alguien. Sale el presupuesto armado, lo revisás y lo guardás en PDF.</p>
+  </header>
+
+  <section class="dictado">
+    <div>
+      <label for="dictado">El trabajo, en tus palabras</label>
+      <textarea id="dictado" placeholder="Tocá el micrófono del teclado y dictalo, o escribilo."></textarea>
+    </div>
+    <div class="row-actions">
+      <button class="primary" id="armar" type="button">Armar presupuesto</button>
+      <button id="limpiar" type="button">Empezar de cero</button>
+      <span class="status" id="estado" role="status"></span>
+    </div>
+    <details id="misdatos">
+      <summary>Mis datos y condiciones</summary>
+      <div class="grid">
+        <div><label for="emisor">Tu nombre o negocio</label><input id="emisor" autocomplete="off"></div>
+        <div><label for="contacto">Contacto</label><input id="contacto" autocomplete="off" placeholder="Teléfono o mail"></div>
+        <div><label for="tarifa">Mano de obra por hora ($)</label><input id="tarifa" class="num" inputmode="numeric"></div>
+        <div><label for="sena">Seña (%)</label><input id="sena" class="num" inputmode="numeric"></div>
+        <div><label for="validez">Validez (días)</label><input id="validez" class="num" inputmode="numeric"></div>
+        <div><label for="numero">Próximo número</label><input id="numero" class="num" inputmode="numeric"></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="sheet" aria-label="Presupuesto">
+    <div class="sheet-head">
+      <h2>PRESUPUESTO</h2>
+      <span><span class="tag" id="tagEjemplo">Ejemplo con números inventados</span> <span class="nro" id="nroVista"></span></span>
+    </div>
+    <div class="grid" style="margin-top:0">
+      <div><label for="cliente">Cliente</label><input id="cliente" autocomplete="off"></div>
+      <div><label for="equipo">Equipo</label><input id="equipo" autocomplete="off"></div>
+    </div>
+    <div><label for="trabajo">Trabajo</label><input id="trabajo" autocomplete="off"></div>
+
+    <div>
+      <div class="cols" aria-hidden="true"><span>Detalle</span><span class="r">Cant.</span><span class="r">Precio unit.</span><span class="r">Subtotal</span><span></span></div>
+      <div class="items" id="items" style="margin-top:6px"></div>
+      <div style="margin-top:10px"><button id="agregar" type="button">+ Agregar ítem</button></div>
+    </div>
+
+    <div class="aviso" id="aviso" hidden></div>
+
+    <div class="totals">
+      <span class="k">Total</span><span class="v big" id="tTotal"></span>
+      <span class="k" id="kSena">Seña</span><span class="v" id="tSena"></span>
+      <span class="k">Saldo al entregar</span><span class="v" id="tSaldo"></span>
+    </div>
+
+    <div><label for="notas">Notas para el cliente</label><textarea id="notas" style="min-height:64px"></textarea></div>
+
+    <div class="row-actions">
+      <button class="primary" id="pdf" type="button" hidden>Guardar PDF</button>
+      <button id="copiar" type="button">Copiar como texto</button>
+      <span class="status" id="estado2" role="status"></span>
+    </div>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var KEY = "presupuesto-dictado-v1";
+  var cfg = { emisor:"", contacto:"", tarifa:25000, sena:50, validez:7, numero:1 };
+  try { var s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) for (var k in cfg) if (s[k] !== undefined) cfg[k] = s[k]; } catch(e){}
+  function saveCfg(){ try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch(e){} }
+
+  var EJEMPLO_TXT = "Para Marta, notebook Lenovo que anda muy lenta. Le cambio el disco por un SSD de 240 que sale 45 mil, dos horas de mano de obra, y le clono el sistema para que no pierda nada.";
+  var items = [
+    { d:"SSD 240 GB", c:1, p:45000 },
+    { d:"Mano de obra: cambio de disco y clonado del sistema", c:2, p:cfg.tarifa }
+  ];
+  var esEjemplo = true;
+
+  function num(v){ if (v === null || v === undefined) return null; var t = String(v).replace(/\./g,"").replace(",",".").replace(/[^0-9.\-]/g,""); if (t === "") return null; var n = Number(t); return isFinite(n) ? n : null; }
+  function plata(n){ return "$ " + Math.round(n).toLocaleString("es-AR"); }
+  function total(){ return items.reduce(function(a,i){ return a + (i.c || 0) * (i.p || 0); }, 0); }
+  function faltan(){ return items.filter(function(i){ return i.p === null || i.c === null; }).length; }
+
+  function pintarTotales(){
+    var t = total(), pct = Math.min(100, Math.max(0, cfg.sena || 0)), s = t * pct / 100;
+    $("tTotal").textContent = plata(t);
+    $("kSena").textContent = "Seña (" + pct + "%)";
+    $("tSena").textContent = plata(s);
+    $("tSaldo").textContent = plata(t - s);
+    $("nroVista").textContent = "N° " + String(cfg.numero).padStart(4,"0");
+    var f = faltan();
+    $("pdf").disabled = f > 0 || items.length === 0;
+    $("copiar").disabled = f > 0 || items.length === 0;
+    $("estado2").textContent = f > 0 ? "Falta completar " + f + (f === 1 ? " precio" : " precios") + " antes de guardar." : "";
+  }
+
+  function fila(it){
+    var row = document.createElement("div"); row.className = "item";
+    var d = document.createElement("input"); d.className = "desc"; d.value = it.d; d.setAttribute("aria-label","Detalle");
+    var c = document.createElement("input"); c.className = "num"; c.inputMode = "decimal"; c.value = it.c === null ? "" : it.c; c.setAttribute("aria-label","Cantidad");
+    var p = document.createElement("input"); p.className = "num"; p.inputMode = "numeric"; p.value = it.p === null ? "" : it.p; p.placeholder = "precio"; p.setAttribute("aria-label","Precio unitario");
+    var sub = document.createElement("span"); sub.className = "sub";
+    var x = document.createElement("button"); x.type = "button"; x.textContent = "×"; x.setAttribute("aria-label","Quitar ítem");
+    function upd(){ p.classList.toggle("falta", it.p === null); c.classList.toggle("falta", it.c === null); sub.textContent = (it.p === null || it.c === null) ? "sin precio" : plata(it.c * it.p); pintarTotales(); }
+    d.oninput = function(){ it.d = d.value; };
+    c.oninput = function(){ it.c = num(c.value); upd(); };
+    p.oninput = function(){ it.p = num(p.value); upd(); };
+    x.onclick = function(){ items.splice(items.indexOf(it),1); pintarItems(); };
+    row.append(d,c,p,sub,x); upd(); return row;
+  }
+  function pintarItems(){ var box = $("items"); box.textContent = ""; items.forEach(function(it){ box.append(fila(it)); }); pintarTotales(); }
+
+  function dejarEjemplo(){ if (!esEjemplo) return; esEjemplo = false; $("tagEjemplo").hidden = true; }
+
+  // Datos fijos
+  ["emisor","contacto"].forEach(function(id){ $(id).value = cfg[id]; $(id).oninput = function(){ cfg[id] = $(id).value; saveCfg(); }; });
+  ["tarifa","sena","validez","numero"].forEach(function(id){ $(id).value = cfg[id]; $(id).oninput = function(){ var n = num($(id).value); if (n !== null) { cfg[id] = n; saveCfg(); pintarTotales(); } }; });
+
+  // Estado inicial: ejemplo marcado
+  $("dictado").value = EJEMPLO_TXT;
+  $("cliente").value = "Marta"; $("equipo").value = "Notebook Lenovo"; $("trabajo").value = "Cambio de disco a SSD";
+  $("notas").value = "El repuesto se compra una vez recibida la seña.";
+  pintarItems();
+  ["cliente","equipo","trabajo","notas"].forEach(function(id){ $(id).addEventListener("input", dejarEjemplo); });
+
+  $("agregar").onclick = function(){ dejarEjemplo(); items.push({ d:"", c:1, p:null }); pintarItems(); };
+  $("limpiar").onclick = function(){
+    dejarEjemplo(); items = []; ["dictado","cliente","equipo","trabajo","notas"].forEach(function(id){ $(id).value = ""; });
+    $("aviso").hidden = true; pintarItems(); $("estado").textContent = ""; $("dictado").focus();
+  };
+
+  // IA: del texto dictado a los ítems
+  var MSG = {
+    not_granted:"Sin permiso para usar Claude en esta página. Podés cargar los ítems a mano.",
+    sampling_disabled:"Claude no está disponible en esta cuenta. Cargá los ítems a mano.",
+    rate_limited:"Llegaste al límite de uso por ahora. Probá de nuevo en un rato.",
+    session_expired:"Se venció la sesión. Volvé a iniciar sesión y probá de nuevo.",
+    refused:"Claude no pudo procesar ese texto. Cambialo y probá de nuevo.",
+    invalid_json:"La respuesta no salió bien armada. Tocá Armar presupuesto otra vez.",
+    prompt_too_large:"El texto es demasiado largo. Acortalo."
+  };
+  var sample = null, ctl = null;
+  $("armar").disabled = true; $("estado").textContent = "Conectando con Claude…";
+  var cl = window.claude && window.claude.use ? window.claude : null;
+  (cl ? cl.use("sample") : Promise.resolve(null)).then(function(fn){
+    sample = fn;
+    if (fn) { $("armar").disabled = false; $("estado").textContent = ""; }
+    else { $("armar").hidden = true; $("estado").textContent = "El armado automático no está disponible en esta vista. Cargá los ítems a mano."; }
+  });
+
+  function prompt(txt){
+    return "Sos un asistente que arma presupuestos para un técnico independiente en Argentina. " +
+      "A partir del texto dictado, devolvé SOLO un objeto JSON con esta forma:\n" +
+      '{"cliente":string,"equipo":string,"trabajo":string,"items":[{"descripcion":string,"cantidad":number,"precio_unitario":number|null}],"notas":string,"faltantes":[string]}\n\n' +
+      "Reglas:\n" +
+      "- Montos en pesos argentinos como número entero sin puntos. \"45 mil\" es 45000, \"un millón doscientos\" es 1200000.\n" +
+      "- La mano de obra va como un ítem con cantidad = horas y precio_unitario = " + cfg.tarifa + ", salvo que el texto diga otro valor o un precio cerrado.\n" +
+      "- NUNCA inventes ni estimes un precio. Si un ítem no tiene precio en el texto, poné precio_unitario null y nombralo en faltantes.\n" +
+      "- No agregues ítems que el texto no menciona. Si algo va incluido sin cargo, sumalo a la descripción del ítem que corresponde.\n" +
+      "- trabajo: título corto de lo que se hace. notas: solo condiciones o aclaraciones que diga el texto, si no cadena vacía.\n" +
+      "- Corregí errores obvios de dictado (marcas, medidas). Campos sin dato: cadena vacía.\n\n" +
+      "Texto dictado:\n" + txt.slice(0, 6000);
+  }
+
+  $("armar").onclick = function(){
+    if (ctl) { ctl.abort(); return; }
+    var txt = $("dictado").value.trim();
+    if (!txt) { $("estado").textContent = "Primero dictá o escribí el trabajo."; return; }
+    ctl = new AbortController();
+    $("armar").textContent = "Cancelar"; $("estado").textContent = "Armando…";
+    sample.json(prompt(txt), { signal: ctl.signal, cache: false }).then(function(r){
+      if (!r || !Array.isArray(r.items)) throw { code:"invalid_json" };
+      dejarEjemplo();
+      $("cliente").value = String(r.cliente || ""); $("equipo").value = String(r.equipo || "");
+      $("trabajo").value = String(r.trabajo || ""); $("notas").value = String(r.notas || "");
+      items = r.items.map(function(i){
+        var c = Number(i.cantidad), p = i.precio_unitario;
+        return { d:String(i.descripcion || ""), c: isFinite(c) && c > 0 ? c : 1, p: (typeof p === "number" && isFinite(p)) ? p : null };
+      });
+      pintarItems();
+      var av = $("aviso"), fl = Array.isArray(r.faltantes) ? r.faltantes.filter(Boolean) : [];
+      av.textContent = "";
+      if (fl.length) { av.append("Faltó decir el precio de:"); var ul = document.createElement("ul"); fl.forEach(function(f){ var li = document.createElement("li"); li.textContent = String(f); ul.append(li); }); av.append(ul); }
+      av.hidden = fl.length === 0;
+      $("estado").textContent = "Listo. Revisá los números antes de mandarlo.";
+    }).catch(function(e){
+      var code = e && e.code;
+      if (code === "cancelled") { $("estado").textContent = ""; return; }
+      $("estado").textContent = MSG[code] || "No se pudo armar. Probá de nuevo.";
+      if (code === "not_granted" || code === "sampling_disabled") $("armar").hidden = true;
+    }).finally(function(){ ctl = null; $("armar").textContent = "Armar presupuesto"; });
+  };
+
+  // Salidas
+  function fechas(){ var h = new Date(), v = new Date(h.getTime() + (cfg.validez || 0) * 864e5); var f = function(d){ return d.toLocaleDateString("es-AR"); }; return { hoy:f(h), vence:f(v) }; }
+  function nro(){ return String(cfg.numero).padStart(4,"0"); }
+
+  function comoTexto(){
+    var f = fechas(), t = total(), s = t * (cfg.sena || 0) / 100, L = [];
+    L.push("PRESUPUESTO N° " + nro() + " · " + f.hoy);
+    if (cfg.emisor) L.push(cfg.emisor + (cfg.contacto ? " · " + cfg.contacto : ""));
+    if ($("cliente").value) L.push("Cliente: " + $("cliente").value);
+    if ($("equipo").value) L.push("Equipo: " + $("equipo").value);
+    if ($("trabajo").value) L.push("Trabajo: " + $("trabajo").value);
+    L.push("");
+    items.forEach(function(i){ L.push("- " + i.d + (i.c !== 1 ? " (" + i.c + " x " + plata(i.p) + ")" : "") + ": " + plata(i.c * i.p)); });
+    L.push(""); L.push("TOTAL: " + plata(t));
+    if (cfg.sena > 0) { L.push("Seña (" + cfg.sena + "%): " + plata(s)); L.push("Saldo al entregar: " + plata(t - s)); }
+    L.push("Válido hasta el " + f.vence + ".");
+    if ($("notas").value.trim()) { L.push(""); L.push($("notas").value.trim()); }
+    return L.join("\n");
+  }
+
+  $("copiar").onclick = function(){
+    var txt = comoTexto();
+    navigator.clipboard.writeText(txt).then(function(){ $("estado2").textContent = "Copiado."; }).catch(function(){
+      $("notas").value = txt; $("notas").select(); $("estado2").textContent = "No se pudo copiar solo: quedó seleccionado en Notas, copialo desde ahí.";
+    });
+  };
+
+  function armarPdf(){
+    var doc = new window.jspdf.jsPDF({ unit:"mm", format:"a4" });
+    var M = 18, W = 210 - M * 2, R = 210 - M, y = 24, f = fechas();
+    var cX = 118, pX = 158;
+    doc.setFont("helvetica","bold"); doc.setFontSize(22); doc.text("PRESUPUESTO", M, y);
+    doc.setFont("helvetica","normal"); doc.setFontSize(10);
+    doc.text("N° " + nro(), R, y - 5, { align:"right" }); doc.text("Fecha: " + f.hoy, R, y, { align:"right" });
+    y += 8;
+    if (cfg.emisor) { doc.setFont("helvetica","bold"); doc.setFontSize(11); doc.text(cfg.emisor, M, y); y += 5; }
+    if (cfg.contacto) { doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.text(cfg.contacto, M, y); y += 5; }
+    doc.setDrawColor(120); doc.line(M, y, R, y); y += 8;
+    doc.setFontSize(10);
+    [["Cliente", $("cliente").value], ["Equipo", $("equipo").value], ["Trabajo", $("trabajo").value]].forEach(function(p){
+      if (!p[1]) return;
+      doc.setFont("helvetica","bold"); doc.text(p[0] + ":", M, y);
+      doc.setFont("helvetica","normal"); var ls = doc.splitTextToSize(p[1], W - 22); doc.text(ls, M + 22, y); y += 5 * ls.length + 1;
+    });
+    y += 5;
+    doc.setFont("helvetica","bold"); doc.setFontSize(9);
+    doc.text("DETALLE", M, y); doc.text("CANT.", cX, y, { align:"right" }); doc.text("PRECIO UNIT.", pX, y, { align:"right" }); doc.text("SUBTOTAL", R, y, { align:"right" });
+    y += 2; doc.line(M, y, R, y); y += 6;
+    doc.setFont("helvetica","normal"); doc.setFontSize(10);
+    items.forEach(function(i){
+      var ls = doc.splitTextToSize(i.d || "-", 84), h = 5 * ls.length + 2;
+      if (y + h > 270) { doc.addPage(); y = 24; }
+      doc.text(ls, M, y); doc.text(String(i.c).replace(".",","), cX, y, { align:"right" });
+      doc.text(plata(i.p), pX, y, { align:"right" }); doc.text(plata(i.c * i.p), R, y, { align:"right" });
+      y += h;
+    });
+    if (y > 235) { doc.addPage(); y = 24; }
+    doc.line(M, y, R, y); y += 8;
+    var t = total(), s = t * (cfg.sena || 0) / 100;
+    doc.setFont("helvetica","bold"); doc.setFontSize(13);
+    doc.text("TOTAL", pX, y, { align:"right" }); doc.text(plata(t), R, y, { align:"right" }); y += 7;
+    doc.setFont("helvetica","normal"); doc.setFontSize(10);
+    if (cfg.sena > 0) {
+      doc.text("Seña (" + cfg.sena + "%)", pX, y, { align:"right" }); doc.text(plata(s), R, y, { align:"right" }); y += 5;
+      doc.text("Saldo al entregar", pX, y, { align:"right" }); doc.text(plata(t - s), R, y, { align:"right" }); y += 5;
+    }
+    y += 6; doc.text("Presupuesto válido hasta el " + f.vence + ".", M, y); y += 7;
+    var n = $("notas").value.trim();
+    if (n) { var nl = doc.splitTextToSize(n, W); if (y + 5 * nl.length > 280) { doc.addPage(); y = 24; } doc.text(nl, M, y); }
+    return doc.output("blob");
+  }
+
+  var downloads = null;
+  (cl ? cl.use("downloads") : Promise.resolve(null)).then(function(d){ downloads = d; $("pdf").hidden = !d || !window.jspdf; });
+  $("pdf").onclick = function(){
+    var nombre = ($("cliente").value || "cliente").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") || "cliente";
+    var blob; try { blob = armarPdf(); } catch(e){ $("estado2").textContent = "No se pudo generar el PDF."; return; }
+    $("pdf").disabled = true;
+    downloads.save({ filename:"presupuesto-" + nro() + "-" + nombre + ".pdf", data: blob }).then(function(){
+      $("estado2").textContent = "PDF guardado."; cfg.numero = (cfg.numero || 0) + 1; saveCfg(); $("numero").value = cfg.numero; pintarTotales();
+    }).catch(function(e){
+      var c = e && e.code;
+      if (c === "declined") $("estado2").textContent = "No se guardó.";
+      else if (c === "rate_limited") $("estado2").textContent = "Esperá un momento y probá de nuevo.";
+      else { $("pdf").hidden = true; $("estado2").textContent = "Guardar PDF no está disponible acá. Usá Copiar como texto."; }
+    }).finally(function(){ $("pdf").disabled = faltan() > 0 || items.length === 0; });
+  };
+})();
+</script>
+
+</body></html>

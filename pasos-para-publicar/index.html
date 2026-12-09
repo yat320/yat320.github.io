@@ -1,0 +1,218 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/FBhS7hEK2rYpvXRc9zX73N (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pasos para publicar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: lista de chequeo de cabina, una columna; cada proyecto es una tarjeta con su barra y sus pasos tildables */
+:root {
+  --bg: #eef2f0;
+  --card: #ffffff;
+  --ink: #15211d;
+  --muted: #5b6b65;
+  --line: #d3ddd8;
+  --go: #1d7a56;
+  --go-soft: #dcefe6;
+  --warn: #9a6a00;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e1513; --card: #16201d; --ink: #e2ebe7; --muted: #93a49d; --line: #2a3833;
+  --go: #5fd3a5; --go-soft: #173129; --warn: #e3b54a; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #0e1513; --card: #16201d; --ink: #e2ebe7; --muted: #93a49d; --line: #2a3833;
+  --go: #5fd3a5; --go-soft: #173129; --warn: #e3b54a; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--body); }
+.wrap { max-width: 680px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 20px; }
+header { display: flex; flex-direction: column; gap: 6px; }
+.eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 800 clamp(30px, 7vw, 42px)/1.05 var(--display); margin: 0; text-wrap: balance; }
+.lead { color: var(--muted); margin: 0; max-width: 60ch; }
+.total { display: flex; align-items: center; gap: 12px; font: 500 13px/1 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.bar { flex: 1; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--go); transition: width .3s; }
+.sync { font: 500 12px/1.3 var(--mono); color: var(--muted); }
+.sync.warn { color: var(--warn); }
+
+section.proj { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.proj-head { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.proj-head h2 { font: 800 22px/1.15 var(--display); margin: 0; }
+.proj-head .where { grid-column: 1 / -1; color: var(--muted); font-size: 14px; margin: 0; }
+.chip { align-self: start; font: 500 12px/1 var(--mono); padding: 6px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chip.done { background: var(--go-soft); color: var(--go); border-color: transparent; }
+.proj.next .chip:not(.done) { color: var(--ink); border-color: var(--ink); }
+
+ol.steps { list-style: none; margin: 0; padding: 0; }
+.step { display: grid; grid-template-columns: 32px 1fr; gap: 12px; padding: 12px 18px; border-top: 1px solid var(--line); }
+.step:first-child { border-top: 0; }
+.step input { appearance: none; width: 28px; height: 28px; margin: 2px 0 0; border: 2px solid var(--muted); border-radius: 7px; cursor: pointer; display: grid; place-items: center; background: var(--card); }
+.step input:checked { background: var(--go); border-color: var(--go); }
+.step input:checked::after { content: ""; width: 8px; height: 14px; border: solid var(--card); border-width: 0 3px 3px 0; transform: translateY(-2px) rotate(45deg); }
+.step input:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.step label { cursor: pointer; font-weight: 700; display: block; }
+.step .how { color: var(--muted); font-size: 15px; margin: 2px 0 0; min-width: 0; }
+.step.checked label { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1px; }
+.step .body { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.step a { color: var(--go); font-weight: 700; overflow-wrap: anywhere; }
+.copy { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.copy code { font: 500 13px/1.4 var(--mono); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; overflow-wrap: anywhere; user-select: all; }
+.copy button { font: 700 13px/1 var(--body); color: var(--ink); background: var(--card); border: 1px solid var(--muted); border-radius: 8px; padding: 8px 12px; min-height: 34px; cursor: pointer; }
+.copy button:focus-visible { outline: 3px solid var(--go); outline-offset: 2px; }
+.tag { font: 500 11px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+footer { color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Semana del 14 al 18 de octubre</span>
+    <h1>Pasos para publicar</h1>
+    <p class="lead">Lo que se hace a mano, en orden: primero lo que está más cerca de que alguien de afuera lo use. Tildá cada paso cuando lo hagas; queda guardado.</p>
+    <div class="total"><span id="totalTxt">0 de 0</span><div class="bar"><i id="totalBar"></i></div></div>
+    <span class="sync" id="sync">Cargando lo que ya tildaste…</span>
+  </header>
+  <main id="list"></main>
+  <footer>El domingo 18 a las 11 es la revisión: cuántos quedaron publicados y quién los usó.</footer>
+</div>
+
+<script>
+(() => {
+'use strict';
+// Cada proyecto con sus pasos a mano. id fijo por paso: es lo que se guarda.
+const PROJECTS = [
+  { id: 'narigon', name: 'Narigón en itch.io', where: 'El juego de romper bloques, versión 0.9.1 con 16 niveles.', steps: [
+    { id: 'n1', t: 'Crear la cuenta en itch.io', how: 'Con tu mail; confirmalo.', link: 'https://itch.io/register' },
+    { id: 'n2', t: 'Subir un proyecto nuevo', how: 'Arriba a la derecha → Upload new project. Title: Narigón. Kind of project: HTML.', link: 'https://itch.io/game/new' },
+    { id: 'n3', t: 'Subir el zip del juego', how: 'Uploads → narigon-0.9.1-itch.zip y tildá “This file will be played in the browser”.' },
+    { id: 'n4', t: 'Tamaño y celular', how: 'Embed options: 360 × 640 y tildá Mobile friendly.' },
+    { id: 'n5', t: 'Portada, captura y descripción', how: 'Cover image: narigon-portada.png. Screenshots: la captura. Short description:', copy: 'Rompé bloques con la nariz. 16 niveles, poderes, se juega con el dedo.' },
+    { id: 'n6', t: 'Hacerlo público', how: 'Visibility: Public → Save. Copiá el link (tu-usuario.itch.io/narigon).' },
+    { id: 'n7', t: 'Mandárselo a 2 personas', how: 'Y preguntales después si lo pudieron jugar sin ayuda.' },
+  ]},
+  { id: 'parking', name: 'Parking en Render', where: 'La demo de control de cochera. Los cambios para Render ya están en main.', steps: [
+    { id: 'p1', t: 'Registrarte en Render con GitHub', how: 'Gratis, no pide tarjeta.', link: 'https://dashboard.render.com/register' },
+    { id: 'p2', t: 'Crear el Blueprint', how: 'New → Blueprint → conectá GitHub si lo pide → elegí parking-control-mvp.', link: 'https://dashboard.render.com/blueprints' },
+    { id: 'p3', t: 'Confirmar plan Free y desplegar', how: 'Que diga Free → Deploy Blueprint. La primera vez tarda unos minutos.' },
+    { id: 'p4', t: 'Pasarle el link a Claude', how: 'El que aparece arriba en el servicio (parking-control-mvp.onrender.com o parecido). Lo prueba y te confirma.' },
+    { id: 'p5', t: 'Mandárselo a 1 persona', how: 'Avisale que la primera visita tarda un minuto en despertar.' },
+  ]},
+  { id: 'agi', name: 'Race to AGI', where: 'Ya está publicado en GitHub Pages; falta que lo use alguien.', steps: [
+    { id: 'r1', t: 'Abrirlo en el celular', how: 'Que cargue y se pueda jugar la Prehistoria.', link: 'https://yat320.github.io/race-to-agi/' },
+    { id: 'r2', t: 'Mandárselo a 2 personas', how: 'Que lo jueguen 5 minutos y te cuenten dónde se trabaron.' },
+  ]},
+  { id: 'gpu', name: 'BestValueGPU', where: 'Precios de placas de video; la página anda, falta ver si Pages está prendido.', steps: [
+    { id: 'b1', t: 'Abrir la página', how: 'Si abre con la tabla de placas, saltá el paso siguiente.', link: 'https://yat320.github.io/argentina-bestvaluegpu/' },
+    { id: 'b2', t: 'Si dio 404: prender Pages', how: 'Settings → Pages → Deploy from a branch → main / (root) → Save.', link: 'https://github.com/yat320/argentina-bestvaluegpu/settings/pages' },
+    { id: 'b3', t: 'Mandárselo a 1 persona', how: 'Alguien que esté por comprar una placa.' },
+  ]},
+];
+const ALL = PROJECTS.flatMap(p => p.steps.map(s => s.id));
+
+let done = {};          // { stepId: true }
+let saveDoc = null;     // ref del documento cuando hay db
+let writing = Promise.resolve();
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function build() {
+  const list = $('list');
+  list.textContent = '';
+  list.style.display = 'flex'; list.style.flexDirection = 'column'; list.style.gap = '16px';
+  for (const p of PROJECTS) {
+    const sec = el('section', 'proj'); sec.id = 'p-' + p.id;
+    const head = el('div', 'proj-head');
+    head.append(el('h2', null, p.name), el('span', 'chip'), el('p', 'where', p.where));
+    sec.append(head);
+    const ol = el('ol', 'steps');
+    for (const s of p.steps) {
+      const li = el('li', 'step'); li.dataset.id = s.id;
+      const cb = el('input'); cb.type = 'checkbox'; cb.id = 'c-' + s.id;
+      cb.addEventListener('change', () => toggle(s.id, cb.checked));
+      const body = el('div', 'body');
+      const lab = el('label', null, s.t); lab.htmlFor = cb.id;
+      body.append(lab, el('p', 'how', s.how));
+      if (s.copy) {
+        const row = el('div', 'copy');
+        const code = el('code', null, s.copy);
+        const btn = el('button', null, 'Copiar'); btn.type = 'button';
+        btn.addEventListener('click', () => {
+          const ok = () => { btn.textContent = 'Copiado'; setTimeout(() => btn.textContent = 'Copiar', 1500); };
+          const pick = () => { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); btn.textContent = 'Seleccionado: copiá'; };
+          try { navigator.clipboard.writeText(s.copy).then(ok, pick); } catch (e) { pick(); }
+        });
+        row.append(code, btn); body.append(row);
+      }
+      if (s.link) { const a = el('a', null, s.link.replace(/^https:\/\//, '')); a.href = s.link; a.target = '_blank'; a.rel = 'noopener'; body.append(a); }
+      li.append(cb, body); ol.append(li);
+    }
+    sec.append(ol); list.append(sec);
+  }
+}
+
+function render() {
+  let next = null;
+  for (const p of PROJECTS) {
+    const n = p.steps.filter(s => done[s.id]).length, all = p.steps.length;
+    const sec = $('p-' + p.id), chip = sec.querySelector('.chip');
+    chip.textContent = n === all ? 'Publicado' : `${n} de ${all}`;
+    chip.classList.toggle('done', n === all);
+    if (!next && n < all) next = sec;
+    sec.classList.remove('next');
+    for (const s of p.steps) {
+      const on = !!done[s.id];
+      $('c-' + s.id).checked = on;
+      sec.querySelector(`[data-id="${s.id}"]`).classList.toggle('checked', on);
+    }
+  }
+  if (next) next.classList.add('next');
+  const n = ALL.filter(id => done[id]).length;
+  $('totalTxt').textContent = `${n} de ${ALL.length} pasos`;
+  $('totalBar').style.width = (100 * n / ALL.length) + '%';
+}
+
+function setSync(txt, warn) { const s = $('sync'); s.textContent = txt; s.classList.toggle('warn', !!warn); }
+
+function localLoad() { try { return JSON.parse(localStorage.getItem('pasos-publicar') || '{}') || {}; } catch (e) { return {}; } }
+function localSave() { try { localStorage.setItem('pasos-publicar', JSON.stringify(done)); } catch (e) {} }
+
+function toggle(id, on) {
+  done = { ...done }; if (on) done[id] = true; else delete done[id];
+  render(); localSave();
+  if (saveDoc) {
+    const body = { done: { ...done }, actualizado: new Date().toISOString() };
+    writing = writing.then(() => saveDoc.set(body)).then(
+      () => setSync('Guardado: lo ves igual desde cualquier dispositivo.'),
+      e => setSync(e && e.code === 'invalid_argument' ? 'Solo lectura: no podés tildar en esta página.' : 'No se pudo guardar. Quedó tildado en este navegador.', true));
+  }
+}
+
+build();
+done = localLoad();
+render();
+setSync('Guardado en este navegador.');
+
+(async () => {
+  const db = window.claude && window.claude.use ? await window.claude.use('db') : null;
+  if (!db) { setSync('Guardado solo en este navegador.'); return; }
+  saveDoc = db.doc('checklist/estado');
+  saveDoc.onSnapshot(snap => {
+    if (snap.metadata.hasPendingWrites) return;
+    const d = snap.exists ? snap.data() : null;
+    if (d && d.done && typeof d.done === 'object') { done = { ...d.done }; localSave(); render(); }
+    setSync('Guardado: lo ves igual desde cualquier dispositivo.');
+  }, () => setSync('No se pudo conectar. Lo que tildes queda en este navegador.', true));
+})();
+})();
+</script>
+
+</body></html>

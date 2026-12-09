@@ -1,0 +1,306 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/7wnsxh3NM2wN16UcU3vRnC (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Primer Diagnóstico</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: orden de trabajo de taller. Izquierda lo que entra (mensaje del cliente),
+   derecha lo que sale (diagnóstico, presupuesto, mensajes listos). Una columna en el celu. */
+:root {
+  --bg: #e9edea; --panel: #f7f9f7; --ink: #17211d; --muted: #5b6a63; --line: #c6d0ca;
+  --accent: #f2b400; --accent-ink: #201800; --field: #ffffff;
+  --alta: #b3261e; --media: #8a5a00; --baja: #2f6b4f;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111815; --panel: #19231f; --ink: #e6ece8; --muted: #94a59c; --line: #2f3d37;
+  --accent: #f2b400; --accent-ink: #201800; --field: #0e1412;
+  --alta: #ff8a80; --media: #f0c060; --baja: #7fd0a6; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #111815; --panel: #19231f; --ink: #e6ece8; --muted: #94a59c; --line: #2f3d37;
+  --accent: #f2b400; --accent-ink: #201800; --field: #0e1412;
+  --alta: #ff8a80; --media: #f0c060; --baja: #7fd0a6; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); padding-inline: 16px; padding-block: 20px 48px }
+.wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px }
+header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; border-bottom: 3px solid var(--ink); padding-bottom: 10px }
+h1 { font: 800 clamp(26px, 5vw, 38px)/1 var(--display); margin: 0; letter-spacing: -.02em }
+header p { margin: 0; color: var(--muted) }
+.cols { display: grid; gap: 20px; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start }
+@media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr) } }
+section { background: var(--panel); border: 1px solid var(--line); padding: 16px; display: grid; gap: 14px; min-width: 0 }
+h2 { font: 600 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 }
+label { display: grid; gap: 4px; font-size: 13px; color: var(--muted) }
+input, select, textarea { font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--line); border-radius: 2px; padding: 8px 10px; width: 100%; min-width: 0 }
+textarea { min-height: 150px; resize: vertical }
+input.num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 1px }
+.row { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)) }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center }
+button { font: 600 14px var(--body); border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 8px 14px; border-radius: 2px; cursor: pointer }
+button.go { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-ink) }
+button:disabled { opacity: .5; cursor: default }
+.note { font-size: 13px; color: var(--muted); margin: 0 }
+.warn { border-left: 4px solid var(--accent); padding: 6px 10px; background: var(--field); font-size: 14px; margin: 0 }
+.tag { font: 600 11px var(--mono); letter-spacing: .08em; text-transform: uppercase; background: var(--ink); color: var(--bg); padding: 3px 7px; justify-self: start }
+.resumen { font: 600 19px/1.3 var(--display); margin: 0; text-wrap: balance }
+ol, ul { margin: 0; padding-left: 20px; display: grid; gap: 8px }
+.causa b { font-weight: 600 }
+.prob { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; border: 1px solid currentColor; padding: 1px 6px; margin-left: 6px; white-space: nowrap }
+.prob.alta { color: var(--alta) } .prob.media { color: var(--media) } .prob.baja { color: var(--baja) }
+.causa span.c { display: block; color: var(--muted); font-size: 14px }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+td { padding: 7px 0; border-bottom: 1px solid var(--line); vertical-align: middle }
+td:last-child { text-align: right; font-family: var(--mono); padding-left: 10px }
+section > * { min-width: 0 }
+td small { display: block; color: var(--muted) }
+td input.num { width: 120px; max-width: 100% }
+tr.total td { border-bottom: 0; border-top: 2px solid var(--ink); font-weight: 600; font-size: 17px }
+.horas { display: flex; gap: 6px; align-items: center; justify-content: flex-start; margin-top: 6px; font-family: var(--body); font-size: 13px; color: var(--muted) }
+.horas input.num { width: 64px }
+.msg { display: grid; gap: 6px }
+.msg textarea { min-height: 130px; font-size: 14px }
+.msg .actions { justify-content: space-between }
+.ok { color: var(--baja); font-size: 13px }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Primer Diagnóstico</h1>
+    <p>Pegás el mensaje del cliente y sale el diagnóstico, el presupuesto y la respuesta lista para mandar.</p>
+  </header>
+
+  <div class="cols">
+    <section aria-labelledby="h-in">
+      <h2 id="h-in">Lo que escribió el cliente</h2>
+      <label>Mensaje (tal cual llegó)
+        <textarea id="mensaje">Hola Juani, la notebook de mi marido tarda como 10 minutos en prender y después anda lentísima, se queda colgada abriendo el navegador. Es una HP de hace unos años. Cuánto me saldría arreglarla?</textarea>
+      </label>
+      <div class="row">
+        <label>Nombre del cliente <input id="cliente" value="Marta" autocomplete="off"></label>
+        <label>Equipo
+          <select id="equipo"><option>Notebook</option><option>PC de escritorio</option><option>All in one</option><option>Otro</option></select>
+        </label>
+        <label>Dónde se trabaja
+          <select id="lugar"><option value="taller">En mi casa (retiro)</option><option value="domicilio">A domicilio</option><option value="remoto">Remoto</option></select>
+        </label>
+      </div>
+      <label>Datos que ya sepas (opcional)
+        <input id="extra" placeholder="Ej: tiene disco mecánico de 500 GB, 4 GB de RAM" autocomplete="off">
+      </label>
+      <div class="row">
+        <label>Mano de obra por hora ($) <input id="tarifa" class="num" inputmode="numeric" value="25000"></label>
+        <label>Visita a domicilio ($) <input id="visita" class="num" inputmode="numeric" value="0"></label>
+      </div>
+      <div class="actions">
+        <button class="go" id="btn-go">Diagnosticar</button>
+        <button id="btn-stop" hidden>Cortar</button>
+        <span id="estado" class="note" role="status"></span>
+      </div>
+      <p class="note" id="aviso">El mensaje y el nombre que vienen cargados son un ejemplo. Borralos y pegá el tuyo.</p>
+    </section>
+
+    <section aria-labelledby="h-out">
+      <span class="tag" id="tag-ejemplo">Ejemplo</span>
+      <h2 id="h-out">Diagnóstico</h2>
+      <p class="resumen" id="resumen"></p>
+      <ol id="causas"></ol>
+      <p class="warn" id="datos" hidden></p>
+
+      <h2>Presupuesto</h2>
+      <table>
+        <tbody id="filas"></tbody>
+      </table>
+      <p class="note">Los repuestos van sin precio: cargá el que consigas hoy. La seña es el total de repuestos, antes de comprarlos.</p>
+
+      <div class="msg">
+        <h2>Para preguntarle antes de cotizar</h2>
+        <textarea id="msg-preg" aria-label="Mensaje con preguntas"></textarea>
+        <div class="actions"><span class="ok" id="ok-preg" role="status"></span><button data-copy="msg-preg" data-ok="ok-preg">Copiar</button></div>
+      </div>
+      <div class="msg">
+        <h2>Presupuesto por escrito</h2>
+        <textarea id="msg-pres" aria-label="Mensaje con el presupuesto"></textarea>
+        <div class="actions"><span class="ok" id="ok-pres" role="status"></span><button data-copy="msg-pres" data-ok="ok-pres">Copiar</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const plata = (n) => "$" + Math.round(n).toLocaleString("es-AR");
+const num = (v) => { const n = Number(String(v).replace(/[^\d]/g, "")); return Number.isFinite(n) ? n : 0; };
+const el = (tag, props = {}, kids = []) => { const e = Object.assign(document.createElement(tag), props); kids.forEach((k) => e.append(k)); return e; };
+
+// Resultado de ejemplo que se ve al abrir. No sale de un cliente real.
+let caso = {
+  resumen: "Notebook HP muy lenta al arrancar: casi seguro disco mecánico gastado o saturado.",
+  causas: [
+    { causa: "Disco rígido mecánico degradado o muy lento", probabilidad: "alta", como_confirmar: "Leer el SMART (CrystalDiskInfo) y mirar el uso de disco al 100 % en el Administrador de tareas." },
+    { causa: "Poca RAM para el Windows y el navegador actuales", probabilidad: "media", como_confirmar: "Ver cuánta RAM tiene instalada y cuánta queda libre recién prendida." },
+    { causa: "Programas de inicio o malware", probabilidad: "baja", como_confirmar: "Revisar el inicio y pasar un antimalware una vez descartado el disco." }
+  ],
+  preguntas: ["¿Qué modelo exacto de HP es? (está en la etiqueta de abajo)", "¿Hace ruido o tira algún cartel al prender?", "¿Tienen fotos o documentos ahí que no estén guardados en otro lado?"],
+  horas_min: 2, horas_max: 3,
+  trabajo: "Cambio a disco sólido, clonado o instalación limpia de Windows y puesta a punto",
+  repuestos: [{ nombre: "SSD SATA 2,5\" (240 a 480 GB)", nota: "Capacidad según lo que tenga ocupado hoy" }],
+  riesgo_datos: "Si el disco está fallando, primero se copian los datos. Avisar que puede sumar tiempo."
+};
+let precios = [0];
+let esEjemplo = true;
+
+function prompt() {
+  return `Sos el asistente de primer diagnóstico de un técnico independiente de PC y notebooks en Mar del Plata, Argentina. Él repara y mantiene equipos de clientes particulares y da soporte remoto. Te paso el mensaje de un cliente y vos armás un primer diagnóstico para el técnico.
+
+Reglas:
+- Escribí en español rioplatense, directo, sin relleno.
+- Causas probables ordenadas de más a menos probable, máximo 4. Cada una con cómo confirmarla en la práctica.
+- Preguntas para el cliente: solo las que cambian el diagnóstico o el presupuesto, máximo 4, en lenguaje que entienda alguien no técnico.
+- horas_min y horas_max: horas reales de mano de obra para la causa más probable, en pasos de 0.5. Sin achicar para que quede barato.
+- repuestos: solo los que hagan falta para la causa más probable. NO pongas precios ni montos en ningún campo: el técnico busca el precio real.
+- Si el daño es de plásticos o carcasa de notebook, no propongas reconstruir: proponé el repuesto.
+- riesgo_datos: una oración si hay riesgo de perder información del cliente; si no hay, string vacío.
+- Si el mensaje no alcanza para diagnosticar, decilo en el resumen y concentrate en las preguntas.
+
+Respondé SOLO con un objeto JSON con esta forma:
+{"resumen": string (una oración), "causas": [{"causa": string, "probabilidad": "alta"|"media"|"baja", "como_confirmar": string}], "preguntas": [string], "horas_min": number, "horas_max": number, "trabajo": string (qué se le haría, una línea, para poner en el presupuesto), "repuestos": [{"nombre": string, "nota": string}], "riesgo_datos": string}
+
+Equipo: ${$("equipo").value}
+Dónde se trabaja: ${$("lugar").selectedOptions[0].textContent}
+Datos que ya tiene el técnico: ${$("extra").value.trim() || "ninguno"}
+
+Mensaje del cliente:
+"""
+${$("mensaje").value.trim().slice(0, 6000)}
+"""`;
+}
+
+function limpiar(d) {
+  const s = (v) => (typeof v === "string" ? v.trim() : "");
+  const h = (v, def) => { const n = Number(v); return Number.isFinite(n) && n >= 0 && n <= 40 ? n : def; };
+  const hmin = h(d?.horas_min, 1), hmax = Math.max(hmin, h(d?.horas_max, hmin));
+  return {
+    resumen: s(d?.resumen) || "Sin resumen.",
+    causas: (Array.isArray(d?.causas) ? d.causas : []).slice(0, 4).map((c) => ({
+      causa: s(c?.causa), como_confirmar: s(c?.como_confirmar),
+      probabilidad: ["alta", "media", "baja"].includes(c?.probabilidad) ? c.probabilidad : "media" })).filter((c) => c.causa),
+    preguntas: (Array.isArray(d?.preguntas) ? d.preguntas : []).map(s).filter(Boolean).slice(0, 4),
+    horas_min: hmin, horas_max: hmax, trabajo: s(d?.trabajo) || "Diagnóstico y reparación",
+    repuestos: (Array.isArray(d?.repuestos) ? d.repuestos : []).slice(0, 6).map((r) => ({ nombre: s(r?.nombre), nota: s(r?.nota) })).filter((r) => r.nombre),
+    riesgo_datos: s(d?.riesgo_datos)
+  };
+}
+
+function pintar() {
+  $("tag-ejemplo").hidden = !esEjemplo;
+  $("resumen").textContent = caso.resumen;
+  $("causas").replaceChildren(...caso.causas.map((c) => el("li", { className: "causa" }, [
+    el("b", { textContent: c.causa }), el("span", { className: "prob " + c.probabilidad, textContent: c.probabilidad }),
+    el("span", { className: "c", textContent: c.como_confirmar })])));
+  $("datos").hidden = !caso.riesgo_datos;
+  $("datos").textContent = caso.riesgo_datos ? "Datos del cliente: " + caso.riesgo_datos : "";
+
+  const filas = [];
+  const horas = el("div", { className: "horas" }, [
+    el("input", { className: "num", id: "h-min", inputMode: "decimal", value: caso.horas_min, ariaLabel: "Horas mínimas" }), "a",
+    el("input", { className: "num", id: "h-max", inputMode: "decimal", value: caso.horas_max, ariaLabel: "Horas máximas" }), "h"]);
+  filas.push(el("tr", {}, [el("td", {}, ["Mano de obra", el("small", { textContent: caso.trabajo }), horas]), el("td", { id: "c-mo" })]));
+  caso.repuestos.forEach((r, i) => filas.push(el("tr", {}, [
+    el("td", {}, [r.nombre, el("small", { textContent: r.nota })]),
+    el("td", {}, [el("input", { className: "num", id: "rep-" + i, inputMode: "numeric", placeholder: "precio", value: precios[i] || "", ariaLabel: "Precio de " + r.nombre })])])));
+  filas.push(el("tr", { id: "f-visita" }, [el("td", { textContent: "Visita a domicilio" }), el("td", { id: "c-visita" })]));
+  filas.push(el("tr", { className: "total" }, [el("td", { textContent: "Total" }), el("td", { id: "c-total" })]));
+  filas.push(el("tr", {}, [el("td", { textContent: "Seña (repuestos)" }), el("td", { id: "c-sena" })]));
+  $("filas").replaceChildren(...filas);
+  $("filas").querySelectorAll("input").forEach((i) => i.addEventListener("input", calcular));
+
+  const nombre = $("cliente").value.trim();
+  $("msg-preg").value = caso.preguntas.length
+    ? `Hola${nombre ? " " + nombre : ""}! Para pasarte un presupuesto que no cambie después necesito saber:\n\n` + caso.preguntas.map((p, i) => `${i + 1}. ${p}`).join("\n")
+    : "";
+  calcular();
+}
+
+function calcular() {
+  const tarifa = num($("tarifa").value), domicilio = $("lugar").value === "domicilio";
+  const visita = domicilio ? num($("visita").value) : 0;
+  const dec = (id, def) => { const n = Number(String($(id)?.value ?? "").replace(",", ".")); return Number.isFinite(n) && n >= 0 ? n : def; };
+  const hmin = dec("h-min", caso.horas_min), hmax = Math.max(hmin, dec("h-max", caso.horas_max));
+  precios = caso.repuestos.map((_, i) => num($("rep-" + i).value));
+  const rep = precios.reduce((a, b) => a + b, 0), falta = precios.some((p) => !p);
+  const rango = (a, b) => (a === b ? plata(a) : plata(a) + " a " + plata(b));
+  const moMin = hmin * tarifa, moMax = hmax * tarifa;
+  $("c-mo").textContent = rango(moMin, moMax);
+  $("f-visita").hidden = !domicilio;
+  $("c-visita").textContent = plata(visita);
+  $("c-total").textContent = rango(moMin + rep + visita, moMax + rep + visita) + (falta ? " + repuestos" : "");
+  $("c-sena").textContent = caso.repuestos.length ? (falta ? "falta precio" : plata(rep)) : "no hace falta";
+
+  const nombre = $("cliente").value.trim(), hs = hmin === hmax ? `${hmin} h` : `${hmin} a ${hmax} h`;
+  const lineas = [`Hola${nombre ? " " + nombre : ""}! Te paso el presupuesto:`, "", `Trabajo: ${caso.trabajo}.`, "",
+    `- Mano de obra (${hs}): ${rango(moMin, moMax)}`];
+  caso.repuestos.forEach((r, i) => lineas.push(`- ${r.nombre}: ${precios[i] ? plata(precios[i]) : "[FALTA PRECIO]"}`));
+  if (domicilio && visita) lineas.push(`- Visita a domicilio: ${plata(visita)}`);
+  lineas.push("", `Total: ${rango(moMin + rep + visita, moMax + rep + visita)}${falta ? " + repuestos" : ""}`);
+  if (caso.repuestos.length) lineas.push("", `Para comprar ${caso.repuestos.length > 1 ? "los repuestos" : "el repuesto"} necesito una seña de ${falta ? "[FALTA PRECIO]" : plata(rep)}. El resto se paga al entregar.`);
+  if (caso.riesgo_datos) lineas.push("", "Antes de tocar nada hago copia de lo que tengas guardado.");
+  lineas.push("", "Si te sirve, avisame y coordinamos.");
+  $("msg-pres").value = lineas.join("\n");
+}
+
+["tarifa", "visita", "lugar", "cliente"].forEach((id) => $(id).addEventListener("input", () => {
+  try { localStorage.setItem("pd-tarifa", $("tarifa").value); localStorage.setItem("pd-visita", $("visita").value); } catch {}
+  if (id === "cliente") pintar(); else calcular();
+}));
+try {
+  const t = localStorage.getItem("pd-tarifa"), v = localStorage.getItem("pd-visita");
+  if (t) $("tarifa").value = t; if (v) $("visita").value = v;
+} catch {}
+
+document.querySelectorAll("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+  const ta = $(b.dataset.copy), ok = $(b.dataset.ok);
+  try { await navigator.clipboard.writeText(ta.value); ok.textContent = "Copiado"; }
+  catch { ta.focus(); ta.select(); ok.textContent = "Seleccionado: copialo con Ctrl+C"; }
+  setTimeout(() => (ok.textContent = ""), 2500);
+}));
+
+const ERRORES = {
+  not_granted: "No diste permiso para usar Claude desde esta página. Recargá y aceptá para diagnosticar.",
+  rate_limited: "Llegaste al límite de uso por ahora. Probá de nuevo en un rato.",
+  session_expired: "Se venció la sesión. Volvé a entrar a Claude y recargá.",
+  invalid_json: "La respuesta vino mal armada. Tocá Diagnosticar de nuevo.",
+  refused: "Claude no quiso responder a ese mensaje. Revisá el texto pegado.",
+  prompt_too_large: "El mensaje es demasiado largo. Pegá solo la parte del problema."
+};
+let ctl = null;
+pintar();
+
+(async () => {
+  const sample = await window.claude?.use?.("sample") ?? null;
+  if (!sample) {
+    $("btn-go").disabled = true;
+    $("estado").textContent = "El diagnóstico solo funciona abriendo esta página desde Claude con tu cuenta.";
+    return;
+  }
+  $("btn-stop").onclick = () => ctl?.abort();
+  $("btn-go").onclick = async () => {
+    if ($("mensaje").value.trim().length < 10) { $("estado").textContent = "Pegá primero el mensaje del cliente."; return; }
+    ctl = new AbortController();
+    $("btn-go").disabled = true; $("btn-stop").hidden = false; $("estado").textContent = "Pensando… puede tardar hasta un minuto.";
+    try {
+      caso = limpiar(await sample.json(prompt(), { signal: ctl.signal }));
+      precios = []; esEjemplo = false; $("aviso").hidden = true; $("estado").textContent = "";
+      pintar();
+    } catch (e) {
+      $("estado").textContent = e?.code === "cancelled" ? "" : (ERRORES[e?.code] || "No se pudo consultar a Claude. Probá de nuevo.");
+    } finally { $("btn-go").disabled = false; $("btn-stop").hidden = true; }
+  };
+})();
+</script>
+
+</body></html>

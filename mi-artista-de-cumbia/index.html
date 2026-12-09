@@ -1,0 +1,527 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/7jfjSqvGV5JC4RHhSDWDrQ (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mi artista de cumbia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&family=DM+Mono:wght@500&display=swap">
+<style>
+/* Layout: ficha de artista en una columna; arriba nombre + tapa, después su sonido y la discografía como fichas de tema */
+:root {
+  --bg: #fdf6f9;
+  --surface: #ffffff;
+  --fg: #23122b;
+  --muted: #6e5a76;
+  --line: #ead9e6;
+  --hot: #d6176f;
+  --sun: #f2a516;
+  --calm: #4b58c9;
+  --chip: #f6e6f0;
+  --display: "Shrikhand", "Georgia", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #170c1d; --surface: #22142a; --fg: #f7ecf4; --muted: #b7a2bf; --line: #3a2644;
+    --hot: #ff4f9b; --sun: #ffc04a; --calm: #8d97ff; --chip: #33203c; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #170c1d; --surface: #22142a; --fg: #f7ecf4; --muted: #b7a2bf; --line: #3a2644;
+  --hot: #ff4f9b; --sun: #ffc04a; --calm: #8d97ff; --chip: #33203c; color-scheme: dark;
+}
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 48px 80px; display: grid; gap: 56px; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 30px; margin: 0; line-height: 1.1; text-wrap: balance; }
+h3 { margin: 0; font-size: 20px; }
+section { display: grid; gap: 20px; }
+.eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); margin: 0; }
+button, input, label.btn { font: inherit; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; }
+
+/* hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 28px; align-items: center; }
+.hero-text { display: grid; gap: 12px; min-width: 0; }
+.name {
+  font-family: var(--display); font-weight: 400; color: var(--hot);
+  font-size: clamp(44px, 11vw, 84px); line-height: 1; margin: 0;
+  background: transparent; border: 0; border-bottom: 3px dashed transparent; padding: 0 0 4px; width: 100%;
+  transform: rotate(-2deg); transform-origin: left;
+}
+.name::placeholder { color: var(--muted); opacity: .55; }
+.name:hover, .name:focus { border-bottom-color: var(--line); outline: none; }
+.name-hint { font-size: 14px; color: var(--muted); margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { font-family: var(--mono); font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--chip); }
+
+.cover {
+  aspect-ratio: 1; width: 100%; max-width: 100%; border-radius: 18px; overflow: hidden; position: relative;
+  background: repeating-linear-gradient(45deg, var(--chip) 0 14px, var(--surface) 14px 28px);
+  border: 2px dashed var(--line); display: grid; place-items: center; text-align: center;
+}
+.cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cover.has-img { border-style: solid; border-color: var(--hot); }
+.cover-empty { display: grid; gap: 8px; padding: 16px; justify-items: center; font-size: 14px; color: var(--muted); }
+.cover-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+input[type="file"] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  font-weight: 600; font-size: 14px; color: var(--fg); background: var(--surface);
+  border: 1.5px solid var(--line); border-radius: 999px; padding: 7px 14px;
+}
+.btn.primary { background: var(--hot); border-color: var(--hot); color: var(--surface); }
+.btn:hover { border-color: var(--hot); }
+.btn.done { border-color: var(--calm); color: var(--calm); }
+
+/* bloques para copiar */
+.copy { display: grid; gap: 8px; }
+.copy-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.copy-label { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
+pre {
+  margin: 0; font-family: var(--mono); font-size: 14px; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+  background: var(--chip); border-radius: 10px; padding: 14px 16px;
+}
+pre.lyrics { max-height: 340px; overflow: auto; }
+
+.steps { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.steps li::marker { color: var(--hot); font-weight: 600; }
+
+/* discografía */
+.disc { display: grid; gap: 28px; }
+.track {
+  display: grid; gap: 18px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 16px; padding: 24px;
+}
+.track-head { display: flex; gap: 16px; align-items: center; }
+.num {
+  flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center;
+  font-family: var(--display); font-size: 26px; color: var(--surface); background: var(--hot);
+}
+.track:nth-child(2) .num { background: var(--calm); }
+.track:nth-child(3) .num { background: var(--sun); color: var(--fg); }
+.track:nth-child(4) .num { background: var(--hot); }
+.track-cover { width: 100%; max-width: 420px; aspect-ratio: 1; object-fit: cover; border-radius: 12px; display: block; }
+.track-meta { display: grid; gap: 2px; min-width: 0; }
+.track-meta p { margin: 0; color: var(--muted); font-size: 15px; }
+.track a { color: var(--hot); font-weight: 600; }
+
+footer { color: var(--muted); font-size: 14px; }
+
+@media (max-width: 560px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .cover { max-width: 260px; }
+  .track { padding: 18px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .name { transition: transform .3s; }
+  .name:focus { transform: rotate(0deg); }
+}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <div class="eyebrow">Cantante de cumbia pop · hecho con IA</div>
+      <label for="artist-name" class="eyebrow" hidden>Nombre del artista</label>
+      <input class="name" id="artist-name" type="text" maxlength="28" placeholder="Tu nombre" autocomplete="off" spellcheck="false">
+      <p class="name-hint" id="name-hint">Tocá el nombre y escribí el tuyo. Queda guardado en este navegador.</p>
+      <div class="tags">
+        <span class="pill">Voz masculina</span>
+        <span class="pill">Cumbia pop</span>
+        <span class="pill">4 temas</span>
+      </div>
+      <p class="muted">Mi "otro yo": canta lo que viví, siempre con ganas de festejar.</p>
+    </div>
+
+    <div>
+      <div class="cover" id="cover">
+        <div class="cover-empty" id="cover-empty">
+          <span>Acá va su tapa</span>
+          <label class="btn primary" for="cover-file">Subir imagen</label>
+        </div>
+      </div>
+      <input type="file" id="cover-file" accept="image/*">
+      <div class="cover-actions" id="cover-actions" hidden style="margin-top:10px">
+        <label class="btn" for="cover-file">Cambiar</label>
+        <button class="btn" type="button" id="cover-remove">Usar la oficial</button>
+      </div>
+    </div>
+  </header>
+
+  <section aria-labelledby="sonido">
+    <h2 id="sonido">Su sonido</h2>
+    <p class="muted">Este estilo va igual en todas sus canciones, así suena siempre al mismo artista. Después, en cada tema, se le agrega lo propio de ese tema.</p>
+    <div class="copy">
+      <div class="copy-head"><span class="copy-label">ESTILO FIJO</span><button class="btn" type="button" data-copy="style-base">Copiar</button></div>
+      <pre id="style-base">cumbia pop argentina, voz masculina cálida y con fuerza, timbre rioplatense, canta con sonrisa, estribillos potentes con coros, acordeón, güiro, guitarra rasgueada, bajo saltarín, festiva</pre>
+    </div>
+    <h3>Para que la voz no cambie</h3>
+    <ol class="steps">
+      <li>Generá "Lo festejo yo" en Suno, en modo Custom, con su estilo y su letra.</li>
+      <li>De las versiones que te dé, elegí la voz que más te guste.</li>
+      <li>Guardala como <strong>Persona</strong> (suele estar en el menú de los tres puntitos) y ponele el nombre de tu artista.</li>
+      <li>En cada tema nuevo, elegí esa Persona antes de crear.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="temas">
+    <h2 id="temas">Sus temas</h2>
+    <div class="disc">
+      <article class="track">
+        <div class="track-head">
+          <div class="num" aria-hidden="true">1</div>
+          <div class="track-meta">
+            <h3>Lo festejo yo</h3>
+            <p>Festeja un logro sin decir cuál fue. 106 golpes por minuto. <a href="https://claude.ai/artifact/84QZmMCy9iU9QJR5xyZetj" target="_blank" rel="noopener">Ver acordes y pista</a></p>
+          </div>
+        </div>
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">ESTILO PARA SUNO</span><button class="btn" type="button" data-copy="s1-style">Copiar</button></div>
+          <pre id="s1-style">cumbia pop argentina, voz masculina cálida y con fuerza, timbre rioplatense, canta con sonrisa, estribillos potentes con coros, acordeón, güiro, guitarra rasgueada, bajo saltarín, festiva, 106 bpm, puente lento casi hablado, final explosivo</pre>
+        </div>
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">LETRA PARA SUNO</span><button class="btn" type="button" data-copy="s1-lyrics">Copiar</button></div>
+          <pre class="lyrics" id="s1-lyrics">[Intro]
+Oh-oh-oh
+
+[Verse 1]
+Hubo noches largas mirando el techo,
+con la duda en la cabeza y un nudo en el pecho.
+Me caí mil veces, me volví a parar,
+y aprendí solito a no aflojar.
+Paso a paso, sin hacer ruido,
+fui juntando fuerzas de lo que había perdido…
+
+[Chorus]
+Y hoy lo festejo yo, lo festejo yo,
+con el pecho abierto y los pies en el sol.
+Me costó, me costó, pero llegué,
+y esta noche bailo por lo que logré.
+¡Oh-oh-oh, lo festejo yo!
+¡Oh-oh-oh, nadie me lo dio!
+
+[Verse 2]
+Y un día cualquiera se abrió la puerta,
+lo que parecía lejos ahora era cierto.
+Me miré al espejo y me largué a reír,
+¡mirá dónde estoy, mirá lo que fui!
+Subí la música, prendí las luces,
+que esta noche el cuerpo solo se luce…
+
+[Chorus]
+Y hoy lo festejo yo, lo festejo yo,
+con el pecho abierto y los pies en el sol.
+Me costó, me costó, pero llegué,
+y esta noche bailo por lo que logré.
+¡Oh-oh-oh, lo festejo yo!
+¡Oh-oh-oh, nadie me lo dio!
+
+[Bridge - spoken, soft]
+Nadie vio las noches, nadie vio el esfuerzo,
+pero yo sí lo vi… y hoy me lo merezco.
+Uno… dos… tres…
+
+[Final Chorus - full energy]
+¡Y hoy lo festejo yo, lo festejo yo,
+con el pecho abierto y los pies en el sol!
+Me costó, me costó, pero llegué,
+y esta noche bailo por lo que logré.
+¡Oh-oh-oh, lo festejo yo!
+¡Oh-oh-oh, nadie me lo dio!
+¡Oh-oh-oh… lo festejo yo!
+
+[Outro]</pre>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track-head">
+          <div class="num" aria-hidden="true">2</div>
+          <div class="track-meta">
+            <h3>De la nada</h3>
+            <p>Sobre crear cosas: una idea, una noche, un mate y un botón. 104 golpes por minuto.</p>
+          </div>
+        </div>
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">ESTILO PARA SUNO</span><button class="btn" type="button" data-copy="s2-style">Copiar</button></div>
+          <pre id="s2-style">cumbia pop argentina, voz masculina cálida y con fuerza, timbre rioplatense, canta con sonrisa, estribillos potentes con coros, acordeón, güiro, guitarra rasgueada, bajo saltarín, festiva, 104 bpm, intro con teclado soñador, puente con palmas, final explosivo</pre>
+        </div>
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">LETRA PARA SUNO</span><button class="btn" type="button" data-copy="s2-lyrics">Copiar</button></div>
+          <pre class="lyrics" id="s2-lyrics">[Intro]
+Pa-ra-ra-rá
+
+[Verse 1]
+Me agarra a la noche, no me deja dormir,
+una chispa chiquita que me pide salir.
+Prendo la compu, me cebo un mate,
+y la cabeza arranca como un tren que no se bate.
+Pruebo, borro, vuelvo a empezar,
+que lo lindo de crear es no saber dónde va a terminar…
+
+[Chorus]
+De la nada, de la nada,
+una idea en la cabeza y la noche iluminada.
+Lo soñé, lo armé, lo prendí,
+y ahora suena fuerte lo que yo inventé.
+¡Pa-ra-ra-rá, lo hice yo!
+¡Pa-ra-ra-rá, de mi corazón!
+
+[Verse 2]
+Y de repente algo hace clic,
+lo que estaba en el aire ya está acá, ya está aquí.
+Le pongo nombre, le pongo color,
+le doy un ritmo de cumbia y le pongo mi voz.
+Lo que nadie veía, ahora se ve,
+y me río solo de lo que logré…
+
+[Chorus]
+De la nada, de la nada,
+una idea en la cabeza y la noche iluminada.
+Lo soñé, lo armé, lo prendí,
+y ahora suena fuerte lo que yo inventé.
+¡Pa-ra-ra-rá, lo hice yo!
+¡Pa-ra-ra-rá, de mi corazón!
+
+[Bridge - claps, half spoken]
+Una idea, una noche, un mate y un botón,
+y del silencio salió esta canción.
+Si yo pude, vos también,
+¡prendé la chispa y dale que va bien!
+
+[Final Chorus - full energy]
+¡De la nada, de la nada,
+una idea en la cabeza y la noche iluminada!
+Lo soñé, lo armé, lo prendí,
+y ahora suena fuerte lo que yo inventé.
+¡Pa-ra-ra-rá, lo hice yo!
+¡Pa-ra-ra-rá, de mi corazón!
+¡Pa-ra-ra-rá… de la nada!
+
+[Outro]</pre>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track-head">
+          <div class="num" aria-hidden="true">3</div>
+          <div class="track-meta">
+            <h3>La luz prendida</h3>
+            <p>Para mamá, por el Día de la Madre. Arranca íntimo con guitarra y estrofas casi rapeadas, y el estribillo es una cumbia lenta. 88 golpes por minuto. <a href="https://suno.com/s/1vj0kiLwvQuHviM2" target="_blank" rel="noopener">Escucharla en Suno</a></p>
+          </div>
+        </div>
+        <img class="track-cover" src="la-luz-prendida.jpg" alt="Tapa de La luz prendida: el artista con su guitarra mira de noche una casa con la ventana iluminada">
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">ESTILO PARA SUNO</span><button class="btn" type="button" data-copy="s3-style">Copiar</button></div>
+          <pre id="s3-style">cumbia pop argentina, voz masculina cálida y con fuerza, timbre rioplatense, emotiva, intro íntima con guitarra acústica sola, versos casi rapeados y susurrados, estribillo de cumbia lenta romántica con acordeón y güiro suave, la voz crece y se quiebra de emoción, puente intenso que explota con toda la banda, final a media voz con guitarra, 88 bpm</pre>
+        </div>
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">LETRA PARA SUNO</span><button class="btn" type="button" data-copy="s3-lyrics">Copiar</button></div>
+          <pre class="lyrics" id="s3-lyrics">[Intro - acoustic guitar, soft]
+
+[Verse 1 - half rapped, intimate]
+Llego tarde y la tele está bajita,
+un plato tapado esperando en la cocinita.
+La ropa doblada arriba de mi cama,
+como si el cansancio no supiera tu nombre, mamá.
+Nadie aplaude lo que hacés sin que se vea,
+pero yo lo vi todo, aunque nunca te lo dije…
+y hoy te lo digo.
+
+[Chorus - slow cumbia]
+Y vos, vieja, siempre con la luz prendida,
+esperándome despierta aunque te gane la vida.
+Si me pierdo, sé que vuelvo,
+porque hay una casa que me sabe de memoria.
+Mamá, mamá… sos mi lugar,
+la mesa del domingo donde todo vuelve a empezar.
+
+[Verse 2 - rapped, building up]
+Me hice grande sin pedirte permiso,
+pero tus manos siguen en cada piso que piso.
+El olor del domingo me encuentra donde esté,
+y si el mundo se me cae, sé bien a dónde volver.
+Ahora me toca a mí dejarte algo prendido,
+esta canción, vieja, es la luz que te devuelvo…
+¡y es para vos!
+
+[Chorus - slow cumbia]
+Y vos, vieja, siempre con la luz prendida,
+esperándome despierta aunque te gane la vida.
+Si me pierdo, sé que vuelvo,
+porque hay una casa que me sabe de memoria.
+Mamá, mamá… sos mi lugar,
+la mesa del domingo donde todo vuelve a empezar.
+
+[Bridge - almost a cappella, then explodes]
+Gracias por cada noche que no dormiste,
+por cada vez que te dolió y no me dijiste.
+Si algún día la casa se me apaga,
+voy a cerrar los ojos… y vas a estar ahí.
+
+[Final Chorus - full band, emotional]
+¡Y vos, vieja, siempre con la luz prendida,
+esperándome despierta aunque te gane la vida!
+Si me pierdo, sé que vuelvo,
+porque hay una casa que me sabe de memoria.
+Mamá, mamá… sos mi lugar,
+la mesa del domingo donde todo vuelve a empezar.
+
+[Outro - guitar, whispered]
+La luz prendida… mamá.</pre>
+        </div>
+      </article>
+
+      <article class="track">
+        <div class="track-head">
+          <div class="num" aria-hidden="true">4</div>
+          <div class="track-meta">
+            <h3>Arriba, arriba</h3>
+            <p>Para arrancar el día con todo, hablándome a mí mismo. Cumbia a los saltos, 112 golpes por minuto.</p>
+          </div>
+        </div>
+        <img class="track-cover" src="arriba-arriba.jpg" alt="Tapa de Arriba, arriba: el artista salta en la vereda de su barrio con el sol de la mañana y papelitos">
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">ESTILO PARA SUNO</span><button class="btn" type="button" data-copy="s4-style">Copiar</button></div>
+          <pre id="s4-style">cumbia pop argentina, voz masculina cálida y con fuerza, timbre rioplatense, canta con sonrisa, estribillos potentes con coros, acordeón, güiro, guitarra rasgueada, bajo saltarín, festiva, muy enérgica, 112 bpm, intro con sonido de despertador que se convierte en el ritmo, puente de pregunta y respuesta con coros de cancha, final explosivo</pre>
+        </div>
+        <div class="copy">
+          <div class="copy-head"><span class="copy-label">LETRA PARA SUNO</span><button class="btn" type="button" data-copy="s4-lyrics">Copiar</button></div>
+          <pre class="lyrics" id="s4-lyrics">[Intro - alarm clock turns into the beat]
+¡Arriba!
+
+[Verse 1]
+Suena la alarma y el sol en la persiana,
+el sueño me dice "quedate", pero yo tengo ganas.
+Me miro al espejo con cara de dormido,
+y me digo bajito: "mirá todo lo que has crecido".
+Ducha caliente, música a todo volumen,
+que los miedos se van con el agua y no vuelven…
+
+[Chorus]
+¡Arriba, arriba, que el día es tuyo!
+Abrí los ojos y sacá el orgullo.
+Mirate bien, sos lo que soñaste,
+y todo lo que tenés, vos te lo ganaste.
+¡Dale, dale, dale que sí!
+¡Hoy es un buen día pa' ser feliz!
+
+[Verse 2]
+Me pongo lo que quiero, me peino como sea,
+que el que brilla de adentro no necesita que lo vean.
+Abro la puerta y el barrio me saluda,
+hoy no hay pregunta que me gane la duda.
+Cada paso que doy es un paso que suma,
+y si me caigo, me levanto bailando una cumbia…
+
+[Chorus]
+¡Arriba, arriba, que el día es tuyo!
+Abrí los ojos y sacá el orgullo.
+Mirate bien, sos lo que soñaste,
+y todo lo que tenés, vos te lo ganaste.
+¡Dale, dale, dale que sí!
+¡Hoy es un buen día pa' ser feliz!
+
+[Bridge - call and response, crowd chants]
+¿Quién puede? ¡Yo puedo!
+¿Quién brilla? ¡Yo brillo!
+¿Quién se levanta? ¡Yo me levanto!
+¿Y quién es feliz? ¡Yo, yo, yo!
+
+[Final Chorus - full energy]
+¡Arriba, arriba, que el día es tuyo!
+Abrí los ojos y sacá el orgullo.
+Mirate bien, sos lo que soñaste,
+y todo lo que tenés, vos te lo ganaste.
+¡Dale, dale, dale que sí!
+¡Hoy es un buen día pa' ser feliz!
+¡Dale, dale, dale que sí!
+
+[Outro]
+¡Arriba!</pre>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>Las palabras entre corchetes, como [Chorus], no se cantan: le dicen a la app qué parte es cada una. El nombre, y la imagen si la cambiás, quedan guardados solo en este navegador.</footer>
+</div>
+
+<script>
+(function () {
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+
+  // nombre
+  var nameEl = document.getElementById('artist-name');
+  var saved = get('artist-name');
+  if (saved) { nameEl.value = saved; document.getElementById('name-hint').textContent = 'Podés cambiarlo cuando quieras.'; }
+  nameEl.addEventListener('input', function () { set('artist-name', nameEl.value.trim() || null); });
+
+  // tapa
+  var cover = document.getElementById('cover'), empty = document.getElementById('cover-empty');
+  var fileEl = document.getElementById('cover-file'), actions = document.getElementById('cover-actions');
+  function showCover(src) {
+    var old = cover.querySelector('img'); if (old) old.remove();
+    if (src) {
+      var img = document.createElement('img'); img.src = src; img.alt = 'Tapa del artista';
+      cover.appendChild(img); empty.hidden = true; actions.hidden = false; cover.classList.add('has-img');
+    } else {
+      empty.hidden = false; actions.hidden = true; cover.classList.remove('has-img');
+    }
+  }
+  var OFFICIAL = 'artista.jpg';
+  showCover(get('artist-cover') || OFFICIAL);
+  fileEl.addEventListener('change', function () {
+    var f = fileEl.files && fileEl.files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var size = 640, c = document.createElement('canvas'); c.width = size; c.height = size;
+        var s = Math.min(img.width, img.height);
+        c.getContext('2d').drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+        var data = c.toDataURL('image/jpeg', .85);
+        showCover(data); set('artist-cover', data);
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(f);
+    fileEl.value = '';
+  });
+  document.getElementById('cover-remove').addEventListener('click', function () { showCover(OFFICIAL); set('artist-cover', null); });
+
+  // copiar
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var el = document.getElementById(btn.getAttribute('data-copy'));
+      var text = el.textContent;
+      function ok() {
+        btn.textContent = 'Copiado'; btn.classList.add('done');
+        setTimeout(function () { btn.textContent = 'Copiar'; btn.classList.remove('done'); }, 1800);
+      }
+      function fallback() {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        btn.textContent = 'Seleccionado: copialo';
+        setTimeout(function () { btn.textContent = 'Copiar'; }, 2500);
+      }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fallback);
+        else fallback();
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+
+</body></html>

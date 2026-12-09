@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/QNHm1zK47aeVUz3Ejhot4r (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paso a Paso</title>
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--ink:#2b2622;--mut:#6f655c;--pri:#c4622d;--pri2:#fbe6d9;--ok:#3d8a5a;--line:#e8dfd5;
+--c1:#c4622d;--c2:#3b7bbf;--c3:#3d8a5a;--c4:#8a5bb5}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1d1a17;--card:#29241f;--ink:#f3ece5;--mut:#b5a99c;--pri:#e8834b;--pri2:#43301f;--line:#3d362f;--c1:#e8834b;--c2:#6fa6e0;--c3:#6cc08b;--c4:#b98ae0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+main{max-width:640px;margin:0 auto;padding:12px 16px}
+h1{font-size:1.4rem;margin:.4em 0}h2{font-size:1.15rem;margin:1em 0 .4em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.mut{color:var(--mut);font-size:.92rem}
+.btn{display:block;width:100%;min-height:54px;border:0;border-radius:14px;background:var(--pri);color:#fff;font:inherit;font-weight:600;margin:8px 0;padding:10px;cursor:pointer}
+.btn.sec{background:var(--pri2);color:var(--ink)}
+.btn.small{min-height:42px;font-size:.95rem}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.tag{display:inline-block;background:var(--pri2);border-radius:99px;padding:2px 10px;font-size:.85rem;margin:2px}
+.ex{background:#ffd54a;color:#3a2e00;font-weight:700;text-align:center;padding:8px;border-radius:12px;font-size:.95rem}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;max-width:130px;border:0;background:none;color:var(--mut);font:inherit;font-size:.78rem;padding:8px 2px;min-height:64px;cursor:pointer}
+nav button b{display:block;font-size:1.4rem}
+nav button.on{color:var(--pri);font-weight:700}
+input,textarea,select{width:100%;font:inherit;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+label{display:block;margin:10px 0 4px;font-weight:600}
+.q{margin:14px 0}.q p{margin:0 0 6px}
+.seg{display:flex;gap:6px}.seg button{flex:1;min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.seg button.on{border-color:var(--pri);background:var(--pri2);font-weight:700}
+.yn{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.yn .seg button{min-width:72px;min-height:56px;font-size:1rem}
+.who{display:flex;flex-wrap:wrap;gap:6px}.who button{flex:1 1 30%;min-height:50px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.who button.on{border-color:var(--pri);background:var(--pri2);font-weight:700}
+ul.t{padding-left:1.1em;margin:.3em 0}ul.t li{margin:.25em 0}
+.stage{border-left:6px solid var(--pri)}
+.legal{font-size:.88rem;background:var(--pri2);border-radius:12px;padding:10px 12px}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:.92rem;background:var(--bg);padding:10px;border-radius:12px;border:1px solid var(--line);max-height:320px;overflow:auto}
+.toast{position:fixed;left:16px;right:16px;bottom:96px;background:var(--ink);color:var(--bg);padding:14px;border-radius:12px;text-align:center;z-index:9;max-width:600px;margin:auto}
+svg text{fill:var(--mut);font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.pc{border:3px solid var(--ink);border-radius:12px;padding:6px;text-align:center;background:#fff;color:#000;position:relative}
+.pc .img{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3rem;overflow:hidden;border-radius:8px;background:#f3f3f3}
+.pc img{width:100%;height:100%;object-fit:cover}
+.pc b{display:block;font-size:1.1rem;margin-top:4px}
+.pc .x{position:absolute;top:-10px;right:-10px;width:32px;height:32px;border-radius:50%;border:0;background:#b33;color:#fff;font-size:1rem}
+@media print{nav,.noprint,.toast{display:none!important}body{background:#fff;padding:0}main{max-width:none}.cards{grid-template-columns:repeat(3,5.5cm);gap:.5cm}.pc{break-inside:avoid;height:6.5cm}.pc .x{display:none}#printArea{display:block!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav class="noprint" id="nav"></nav>
+<script>
+// ---------- Datos y contenido ----------
+const KEY='pasoapaso_v1';
+const STAGES=[
+ {n:1,name:'Pedir con imágenes',key:'imagen',short:'Pide algo que quiere dándote una imagen.',
+  why:'Muchos chicos todavía no tienen una forma clara de pedir. Una imagen que te entregan a vos es un primer "puente": te busca a vos para conseguir lo que quiere.',
+  hacer:['Tené cerca algo que le encanta, a la vista pero fuera de su alcance.','Poné la tarjeta de eso entre ustedes.','Cuando toca o te da la tarjeta, dáselo enseguida y nombralo: "¡galletita!".','Al principio puede ayudar otro adulto guiando su mano desde atrás, sin hablar.','Pocas tarjetas al principio: una sola está perfecto.'],
+  no:['No le pidas "decí galletita" para dárselo.','No preguntes "¿qué querés?" todo el tiempo: esperá.','No uses la tarjeta para cosas que no le interesan.','No lo hagas con la tablet o el celular: la tarjeta te la da a vos, y vos le das la cosa.'],
+  err:['Darle todo antes de que lo pida (nos adelantamos con amor, pero no le dejamos espacio).','Hacer sesiones largas: mejor muchos momentos cortos en el día.','Cambiar de tarjetas muy seguido.'],
+  next:'Cuando pide con imagen casi siempre que puede (varias veces por día, con distintos adultos), pasá a la etapa 2.'},
+ {n:2,name:'Pedir mirándote',key:'mirada',short:'Cuando pide, te busca con la mirada.',
+  why:'Pedir mirando a la persona es la base de la comunicación: entiende que vos sos quien hace que pasen las cosas.',
+  hacer:['Ponete a su altura, frente a frente.','Sostené lo que quiere cerca de tus ojos.','Esperá en silencio unos segundos con cara de expectativa.','Si te mira (aunque sea un instante), dáselo enseguida con alegría.','Seguí usando las tarjetas si las necesita.'],
+  no:['No le digas "mirame" ni le gires la cara.','No exijas que mire mucho tiempo: un vistazo cuenta.','No te enojes si no mira: esperá y probá de nuevo más tarde.'],
+  err:['Esperar demasiado y que se frustre (10 segundos alcanza; si no, dáselo igual).','Estar parado o de costado: estar a su altura cambia todo.'],
+  next:'Cuando te mira al pedir en la mayoría de los momentos, pasá a la etapa 3.'},
+ {n:3,name:'Juegos de "¡otra vez!"',key:'busco',short:'Disfruta un juego con vos y te busca para que siga.',
+  why:'En estos juegos lo divertido sos vos. El chico aprende que estar con otra persona es lindo, y busca que el juego siga.',
+  hacer:['Elegí un juego corto que le guste mucho (cosquillas, hamaca, burbujas).','Hacelo 2 o 3 veces seguidas, siempre igual, con la misma palabra ("¡y... ya!").','Frená en el mejor momento y esperá con cara de expectativa.','Cualquier señal de "otra vez" (te mira, se acerca, te toca, un sonido) cuenta: seguí enseguida.'],
+  no:['No le preguntes "¿querés otra vez?" antes de esperar.','No cambies el juego cada vez: la repetición ayuda.','No sigas si está incómodo o cansado.'],
+  err:['Hacer el juego sin pausa (no le dejamos lugar para pedir).','Usar juguetes que le atrapan tanto que se olvida de vos.'],
+  next:'Cuando te busca para seguir en casi todos los juegos, y lo hace con distintos adultos, pasá a la etapa 4.'},
+ {n:4,name:'Compartir: "¡mirá!"',key:'mostro',short:'Te muestra o señala algo solo para compartirlo.',
+  why:'Compartir algo interesante ("¡mirá, un perro!") sin querer nada a cambio se llama atención conjunta. Es muy importante para el lenguaje.',
+  hacer:['Mostrale vos cosas con entusiasmo: señalá, mirá, y volvé a mirarlo a él.','Seguí lo que a él le interesa: mirá lo que mira y ponele palabras.','Prepará "sorpresas": algo que aparece, una caja con algo adentro.','Cuando te muestra algo, festejalo y comentalo ("¡sí, un auto rojo!").'],
+  no:['No le pidas que señale para darle cosas (eso es pedir, no compartir).','No lo llenes de preguntas ("¿qué es?, ¿de qué color?").','No esperes que pase rápido: es la etapa que más tarda.'],
+  err:['Hablar sin parar: dejá silencios.','Llevar siempre vos el juego; mejor seguilo a él.'],
+  next:'Seguí con esta etapa y contale al profesional lo que ves. Te va a orientar con los próximos pasos.'}
+];
+const BEH=[{k:'imagen',l:'¿Pidió con imagen?',s:'Pidió con imagen',c:'--c1'},{k:'mirada',l:'¿Te miró?',s:'Te miró',c:'--c2'},{k:'busco',l:'¿Te buscó para seguir?',s:'Te buscó para seguir',c:'--c3'},{k:'mostro',l:'¿Te mostró algo solo?',s:'Te mostró algo solo',c:'--c4'}];
+const QS=[
+ {k:'gestos',t:'¿Te pide cosas con gestos o llevándote de la mano?'},
+ {k:'imagen',t:'¿Te pide cosas dándote o tocando una imagen?'},
+ {k:'mira',t:'Cuando te pide algo, ¿te mira?'},
+ {k:'otra',t:'En juegos como cosquillas o hamaca, ¿te busca para que sigas?'},
+ {k:'senala',t:'¿Señala cosas que quiere?'},
+ {k:'muestra',t:'¿Te muestra o señala algo solo para que lo veas vos?'},
+ {k:'comosi',t:'¿Juega "como si" (darle de comer a un muñeco, hablar por un teléfono de juguete)?'}];
+const WHO=['Mamá','Papá','Abuela/o','Escuela','Terapeuta','Otro'];
+// Ideas: {g} = gustos. Cada idea: [titulo, texto, categoria opcional]
+const IDEAS={
+1:[['Su comida favorita','Poné {comida} en un frasco transparente cerca tuyo. Tarjeta en la mesa. Cuando te la da, le das un pedacito chiquito: así puede pedir otra vez.','comida'],
+['Pedacitos, no el paquete','En la merienda, dale {comida} de a poquito. Cada pedacito se pide con la tarjeta.','comida'],
+['Juguete en el estante','Poné {juguete} en un estante que ve pero no alcanza. Tarjeta a mano. Te la da → se lo das.','juguete'],
+['Piezas de a una','Si arma o encastra con {juguete}, quedate vos con las piezas. Cada pieza se pide con la tarjeta.','juguete'],
+['Burbujas','Abrí las burbujas, soplá una vez y cerralas. Tarjeta de "burbujas" a la vista. La da → soplás de nuevo.'],
+['Su personaje','Una figura o lámina de {personaje} guardada en una bolsa. Te pide con la tarjeta → la saca y juegan un ratito.','personaje'],
+['Frasco difícil','Algo que le guste dentro de un frasco que no puede abrir. Te tiene que dar la tarjeta para que lo abras.'],
+['Dos adultos','Un adulto sostiene lo que quiere frente al chico; el otro, atrás, guía suavemente su mano hacia la tarjeta y hacia el adulto. Sin hablar.'],
+['En el baño','Juguetes de baño fuera del alcance. Tarjeta pegada con cinta en el borde de la bañera.'],
+['Música','Si le gusta {tema}, tené una tarjeta de "música". La da → pones su canción un ratito.','tema']],
+2:[['A la altura de tus ojos','Sostené {comida} al lado de tu cara. Esperá en silencio. Si te mira, se lo das con una sonrisa grande.','comida'],
+['Frente a frente','Sentate en el piso frente a él con {juguete}. Esperá a que te mire antes de dárselo.','juguete'],
+['Burbujas en tu cara','Llevá el frasco de burbujas cerca de tu boca. Esperá su mirada y soplá.'],
+['Globo','Inflá un globo y frená. Cuando te mira, soltalo para que vuele por la sala.'],
+['Medias del pie','Sacale una media despacito y frená: "uno, dos..." esperá la mirada → "¡tres!".'],
+['Escondite de juguete','Escondé {juguete} detrás de tu espalda. Cuando te mira, aparece con un "¡acá está!".','juguete'],
+['{personaje} habla','Hacé que {personaje} aparezca al lado de tu cara y diga algo divertido cuando te mira.','personaje'],
+['Pausa en la canción','Cantá una canción que le guste y cortala justo antes del final. Esperá la mirada para terminarla.'],
+['Trompo o auto a cuerda','Dalo vuelta y frená. Mirada → arranca otra vez.']],
+3:[['Torre y ¡a tirarla!','Armen una torre con {juguete} y tírenla juntos. Volvé a armar y frená: esperá que te pida otra vez.','juguete'],
+['Cosquillas que vienen','"Ahí vienen... las... ¡cosquillas!" Repetí 2 veces y la tercera frená antes. Esperá que te busque.'],
+['Avioncito','Levantalo como avión (si le gusta). Bajalo, esperá su señal de "otra vez".'],
+['Sábana mágica','Sacudan una sábana entre dos adultos y que pase abajo. Pausa: esperá que pida.'],
+['Caballito','Sobre tus rodillas: "al paso, al trote, ¡al galope!". Frená y esperá.'],
+['Burbujas para explotar','Soplás, explotan juntos. Frená y esperá que te mire o se acerque.'],
+['Escondidas con manta','Te tapás con una manta. "¿Dónde está?" ¡Aparecés! Después esperá que te destape él.'],
+['Canción con gestos','Una canción corta con movimientos ("Saco una manito"). Cortá antes de una parte y esperá.'],
+['{personaje} salta','{personaje} salta y se cae con ruido gracioso. Repetí, frená y esperá que te pida.','personaje'],
+['Pelota de ida y vuelta','Rodá la pelota hacia él y esperá que te la devuelva para seguir.']],
+4:[['Caja sorpresa','Poné {juguete} adentro de una caja. Abrila despacito con cara de "¡oh!". Mirá el objeto y a él, y esperá.','juguete'],
+['Ventana','En la ventana o la vereda, señalá con entusiasmo: "¡mirá, un perro!". Mirá lo que señalás y volvé a mirarlo a él.'],
+['Libro de {tema}','Miren juntos un libro de {tema}. Señalá algo, esperá. Si él señala, festejá y nombralo.','tema'],
+['Algo raro en la casa','Poné algo fuera de lugar (un muñeco en la heladera). Esperá a que lo descubra y te lo muestre.'],
+['Bolsa misteriosa','Sacá cosas de una bolsa de a una con mucha expresión. Pausá y mirá su cara.'],
+['Seguí su mirada','Cuando mire algo, miralo vos también y ponele una palabra: "¡un auto!". Sin preguntas.'],
+['{comida} que aparece','Mientras cocinan, mostrá {comida} con sorpresa: "¡mirá!". Compartí la emoción.','comida'],
+['Fotos de la familia','Miren fotos juntos en papel. Señalá personas: "¡la abuela!". Esperá que él te muestre otras.'],
+['Linterna','En un cuarto oscuro, iluminá cosas en la pared. Esperá a que él te muestre alguna.'],
+['{personaje} se esconde','Escondé {personaje} a medias en la sala. Cuando lo encuentre, esperá a que te lo muestre.','personaje']]};
+const EMO={comida:'🍪',juguete:'🧸',personaje:'⭐',tema:'🎵'};
+
+let S=load();
+function blank(){return{example:false,child:{nick:'',age:'',likes:{comida:[],juguete:[],personaje:[],tema:[]},answers:{}},stage:1,stageManual:false,logs:[],cards:[],me:'Mamá',device:rid()}}
+function rid(){return Math.random().toString(36).slice(2,9)}
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.child)return d}catch(e){}return example()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('No se pudo guardar (¿memoria llena? probá con menos fotos)')}}
+function example(){
+ const d=blank();d.example=true;d.child={nick:'Tomi',age:'4',likes:{comida:['galletitas','banana'],juguete:['bloques de armar','autitos'],personaje:['Dinosaurio'],tema:['trenes']},answers:{gestos:2,imagen:1,mira:0,otra:1,senala:1,muestra:0,comosi:0}};
+ d.stage=1;const now=Date.now(),day=864e5;let seed=7;const r=()=>{seed=(seed*9301+49297)%233280;return seed/233280};
+ for(let i=34;i>=0;i--){const n=r()<.6?1:(r()<.5?2:0);for(let j=0;j<n;j++){const p=(34-i)/34;const who=['Mamá','Mamá','Papá','Escuela','Abuela/o'][Math.floor(r()*5)];
+  d.logs.push({id:rid(),t:now-i*day-j*3e6-36e5*9,who,imagen:r()<.15+p*.7,mirada:r()<.05+p*.35,busco:r()<.2+p*.3,mostro:r()<.05,note:i==20&&j==0?'Pidió la galletita con la tarjeta 3 veces seguidas.':(i==3&&j==0?'En la escuela usó la tarjeta de bloques.':''),dev:'ejemplo'})}}
+ d.cards=[{id:rid(),label:'galletitas',emoji:'🍪'},{id:rid(),label:'bloques',emoji:'🧱'},{id:rid(),label:'burbujas',emoji:'🫧'},{id:rid(),label:'autito',emoji:'🚗'}];
+ return d}
+
+// ---------- Lógica ----------
+function suggestStage(a){
+ const v=k=>a[k]??0;
+ if(v('imagen')<2)return{n:1,why:'Todavía no pide de forma clara con imágenes. Empezar por acá le da una forma simple y rápida de pedir.'};
+ if(v('mira')<2)return{n:2,why:'Ya pide con imágenes, pero no siempre te mira cuando pide. El próximo paso es que te busque con la mirada.'};
+ if(v('otra')<2)return{n:3,why:'Pide y te mira. Ahora el objetivo es que disfrute jugar con vos y te busque para seguir.'};
+ return{n:4,why:'Pide, te mira y te busca en los juegos. El paso siguiente es compartir: mostrarte cosas solo para que las veas.'};
+}
+function weekStart(t){const d=new Date(t);d.setHours(0,0,0,0);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getTime()}
+function weeks(n=6){const ws=[];let w=weekStart(Date.now());for(let i=0;i<n;i++){ws.unshift(w);w-=7*864e5}
+ return ws.map(w=>{const L=S.logs.filter(l=>weekStart(l.t)===w);const o={w,n:L.length};BEH.forEach(b=>o[b.k]=L.length?L.filter(l=>l[b.k]).length/L.length:null);return o})}
+function advice(){
+ const st=STAGES[S.stage-1];if(S.stage>=4)return null;
+ const cut=Date.now()-14*864e5;const L=S.logs.filter(l=>l.t>=cut);
+ if(L.length<8)return{ok:false,msg:'Registrá algunos momentos más en estas dos semanas para poder ver si conviene avanzar ('+L.length+' de 8).'};
+ const p=L.filter(l=>l[st.key]).length/L.length;const who=new Set(L.filter(l=>l[st.key]).map(l=>l.who)).size;
+ if(p>=.7&&who>=2)return{ok:true,msg:'En las últimas 2 semanas "'+BEH.find(b=>b.k===st.key).s.toLowerCase()+'" pasó en el '+Math.round(p*100)+'% de los momentos y con '+who+' adultos distintos. ¡Puede ser buen momento para pasar a la etapa '+(S.stage+1)+'! Si podés, consultalo con el profesional.'};
+ return{ok:false,msg:'Por ahora "'+BEH.find(b=>b.k===st.key).s.toLowerCase()+'" pasa en el '+Math.round(p*100)+'% de los momentos. Conviene seguir en esta etapa hasta llegar a 7 de cada 10, con más de un adulto. Es normal que lleve semanas o meses.'};
+}
+function likesAll(){const L=S.child.likes;return Object.values(L).flat()}
+function ideasFor(n){
+ const L=S.child.likes,def={comida:'su comida favorita',juguete:'su juguete favorito',personaje:'su personaje favorito',tema:'lo que le gusta'};
+ const day=Math.floor(Date.now()/864e5);
+ return IDEAS[n].map((it,i)=>{const f=s=>s.replace(/\{(\w+)\}/g,(m,k)=>{const a=L[k]||[];return a.length?a[(day+i)%a.length]:def[k]});
+  const has=it[2]?(L[it[2]]||[]).length>0:false;return{t:f(it[0]),d:f(it[1]),has}})
+  .sort((a,b)=>b.has-a.has)}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=t=>new Date(t).toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit'});
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+
+// ---------- Vistas ----------
+let view='inicio',tmp={};
+const NAV=[['inicio','🏠','Inicio'],['guia','🧭','Guía'],['registrar','✍️','Registrar'],['progreso','📈','Progreso'],['mas','☰','Más']];
+function go(v){view=v;tmp={};render();scrollTo(0,0)}
+function exBanner(){return S.example?`<div class="ex">EJEMPLO · Datos inventados para que veas cómo funciona<button class="btn small" onclick="startReal()">Empezar con mi chico</button></div>`:''}
+const LEGAL=`<div class="legal">Esta guía no reemplaza a un profesional. Si no tiene evaluación, consultá con pediatra, neuropediatra y fonoaudiología; también conviene un estudio de audición.</div>`;
+const PRIV=`<p class="mut">🔒 Todo se guarda solo en este dispositivo. Nada se manda a internet salvo que vos elijas compartir.</p>`;
+
+const V={
+inicio(){const st=STAGES[S.stage-1],c=S.child;const today=S.logs.filter(l=>new Date(l.t).toDateString()===new Date().toDateString()).length;const id=ideasFor(S.stage)[0];
+ return `${exBanner()}<h1>Hola 👋</h1>
+ ${c.nick?`<div class="card stage"><div class="mut">${esc(c.nick)} · ${esc(c.age)} años · Etapa ${st.n} de 4</div><h2 style="margin:.2em 0">${st.name}</h2><p style="margin:0">${st.short}</p></div>`:
+ `<div class="card"><p>Para empezar, contanos un poco del chico.</p><button class="btn" onclick="go('perfil')">Crear perfil</button></div>`}
+ <div class="card"><b>Idea para hoy</b><p style="margin:.3em 0 0"><b>${esc(id.t)}</b>: ${esc(id.d)}</p><button class="btn sec small" onclick="go('ideas')">Ver más ideas</button></div>
+ <button class="btn" onclick="go('registrar')">✍️ Registrar un momento de juego</button>
+ <p class="mut" style="text-align:center">Hoy: ${today} momento${today==1?'':'s'} registrado${today==1?'':'s'}</p>
+ <div class="card"><p style="margin:0">💛 <b>Lo que pide se lo da una persona, no la pantalla.</b> Esta app es para vos, el adulto. Usala antes o después de jugar, no con el chico.</p></div>
+ <div class="card"><p style="margin:0">⏳ El progreso puede tardar <b>meses</b>, y está bien. Hay semanas que parece que no avanza: es normal.</p></div>
+ ${LEGAL}${PRIV}`},
+perfil(){const c=tmp.c||(tmp.c=JSON.parse(JSON.stringify(S.child)));
+ const field=(k,l,ph)=>`<label>${l}</label><input placeholder="${ph}" value="${esc(c.likes[k].join(', '))}" oninput="tmp.c.likes.${k}=this.value.split(',').map(s=>s.trim()).filter(Boolean)">`;
+ return `${exBanner()}<h1>Perfil</h1><div class="card">
+ <label>Apodo</label><input value="${esc(c.nick)}" placeholder="Ej.: Tomi" oninput="tmp.c.nick=this.value"><p class="mut">Usá un apodo, no el nombre real.</p>
+ <label>Edad (años)</label><input type="number" min="1" max="12" inputmode="numeric" value="${esc(c.age)}" oninput="tmp.c.age=this.value">
+ <h2>¿Qué le gusta?</h2><p class="mut">Separá con comas.</p>
+ ${field('comida','🍪 Comidas','galletitas, banana')}${field('juguete','🧸 Juguetes','bloques, autitos')}${field('personaje','⭐ Personajes','')}${field('tema','🎵 Temas o cosas','trenes, música')}
+ </div><div class="card"><h2 style="margin-top:0">¿Qué ya hace?</h2><p class="mut">No hay respuestas buenas o malas. Pensá en las últimas semanas.</p>
+ ${QS.map(q=>`<div class="q"><p>${q.t}</p><div class="seg" data-q="${q.k}">${[['Sí',2],['A veces',1],['No',0]].map(([l,v])=>`<button class="${c.answers[q.k]===v?'on':''}" onclick="tmp.c.answers['${q.k}']=${v};this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${l}</button>`).join('')}</div></div>`).join('')}
+ </div><button class="btn" id="saveProfile" onclick="saveProfile()">Guardar y ver etapa sugerida</button>${PRIV}`},
+etapa(){const sg=suggestStage(S.child.answers);const st=STAGES[sg.n-1];
+ return `${exBanner()}<h1>Etapa sugerida</h1><div class="card stage" id="suggested"><div class="mut">Etapa ${st.n} de 4</div><h2 style="margin:.2em 0">${st.name}</h2><p>${sg.why}</p></div>
+ <p class="mut">Es solo una sugerencia según tus respuestas, no un diagnóstico. Vos lo conocés: podés elegir otra.</p>
+ ${STAGES.map(s=>`<button class="btn ${s.n==S.stage?'':'sec'}" onclick="setStage(${s.n})">${s.n==S.stage?'✓ ':''}${s.n}. ${s.name}</button>`).join('')}
+ <button class="btn sec" onclick="go('guia')">Ver qué hacer en esta etapa →</button>`},
+guia(){const n=tmp.n||S.stage,st=STAGES[n-1];
+ return `${exBanner()}<h1>Guía</h1><div class="seg">${STAGES.map(s=>`<button class="${s.n==n?'on':''}" onclick="tmp.n=${s.n};render()">${s.n}</button>`).join('')}</div>
+ <div class="card stage"><div class="mut">Etapa ${st.n}${st.n==S.stage?' · la de ahora':''}</div><h2 style="margin:.2em 0">${st.name}</h2><p style="margin:0">${st.why}</p></div>
+ <div class="card"><b>✅ Qué hacer</b><ul class="t">${st.hacer.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><b>🚫 Qué NO hacer</b><ul class="t">${st.no.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><b>⚠️ Errores comunes</b><ul class="t">${st.err.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+ <div class="card"><b>➡️ Cuándo pasar a la siguiente</b><p style="margin:.3em 0 0">${st.next}</p></div>
+ <button class="btn" onclick="go('ideas');tmp.n=${n};render()">Ideas de juego para esta etapa</button>
+ ${n!=S.stage?`<button class="btn sec" onclick="setStage(${n})">Cambiar a esta etapa</button>`:''}
+ <p class="mut">Estas etapas se basan en ideas de PECS (sistema de comunicación por intercambio de imágenes) y de la estimulación de la atención conjunta. Lo ideal es acompañarlo con un profesional formado en eso (fonoaudióloga/o, terapista ocupacional o psicóloga/o con formación en PECS o en intervenciones naturalistas).</p>${LEGAL}`},
+ideas(){const n=tmp.n||S.stage;const L=ideasFor(n);
+ return `${exBanner()}<h1>Ideas de juego</h1><div class="seg">${STAGES.map(s=>`<button class="${s.n==n?'on':''}" onclick="tmp.n=${s.n};render()">${s.n}</button>`).join('')}</div>
+ <p class="mut">Etapa ${n}: ${STAGES[n-1].name}. ${likesAll().length?'Adaptadas a lo que le gusta.':'Completá el perfil con lo que le gusta para adaptarlas.'} Momentos cortos (2 a 5 minutos), varias veces por día.</p>
+ ${L.map((x,i)=>`<div class="card"><b>${i+1}. ${esc(x.t)}</b>${x.has?' <span class="tag">a su gusto</span>':''}<p style="margin:.3em 0 0">${esc(x.d)}</p></div>`).join('')}
+ <button class="btn" onclick="go('registrar')">✍️ Registrar cómo fue</button>`},
+registrar(){const r=tmp.r||(tmp.r={who:S.me,note:''});const st=STAGES[S.stage-1];
+ return `${exBanner()}<h1>¿Cómo fue?</h1><p class="mut">Tocá rápido. Lo que no pasó, dejalo en "No".</p>
+ <div class="card">${BEH.map(b=>`<div class="yn"><span>${b.l}${b.k===st.key?' <span class="tag">etapa</span>':''}</span><div class="seg" id="r_${b.k}">${['Sí','No'].map(l=>`<button class="${(r[b.k]===true&&l=='Sí')||(r[b.k]!==true&&l=='No')?'on':''}" onclick="tmp.r.${b.k}=${l=='Sí'};render()">${l}</button>`).join('')}</div></div>`).join('')}</div>
+ <div class="card"><b>¿Quién estaba?</b><div class="who" style="margin-top:8px">${WHO.map(w=>`<button class="${r.who==w?'on':''}" onclick="tmp.r.who='${w}';render()">${w}</button>`).join('')}</div></div>
+ <details class="card"><summary><b>Nota (opcional)</b></summary><textarea rows="2" placeholder="Ej.: pidió la galletita 3 veces" oninput="tmp.r.note=this.value">${esc(r.note)}</textarea></details>
+ <button class="btn" id="saveLog" onclick="saveLog()">Guardar ✓</button>`},
+progreso(){const W=weeks(6),a=advice();
+ const ch=b=>{const w=300,h=110,bw=w/W.length;return `<svg viewBox="0 0 ${w} ${h+30}" width="100%" role="img" aria-label="${b.s} por semana">
+  <line x1="0" y1="${h}" x2="${w}" y2="${h}" stroke="var(--line)"/>
+  ${W.map((x,i)=>{const v=x[b.k];const bh=v==null?0:Math.max(2,v*h);return `${v==null?`<text x="${i*bw+bw/2}" y="${h-4}" text-anchor="middle">–</text>`:`<rect x="${i*bw+bw*.18}" y="${h-bh}" width="${bw*.64}" height="${bh}" rx="4" fill="var(${b.c})"/><text x="${i*bw+bw/2}" y="${h-bh-4}" text-anchor="middle">${Math.round(v*100)}%</text>`}<text x="${i*bw+bw/2}" y="${h+14}" text-anchor="middle">${fmt(x.w)}</text><text x="${i*bw+bw/2}" y="${h+27}" text-anchor="middle">${x.n} reg.</text>`}).join('')}</svg>`};
+ return `${exBanner()}<h1>Progreso</h1>
+ ${a?`<div class="card" id="advice" style="border-left:6px solid ${a.ok?'var(--ok)':'var(--line)'}">${a.ok?'🎉 ':'🌱 '}${a.msg}${a.ok?`<button class="btn small" onclick="setStage(${S.stage+1})">Pasar a la etapa ${S.stage+1}</button>`:''}</div>`:''}
+ <p class="mut">Cada barra: en qué parte de los momentos de esa semana pasó cada cosa. Semanas que empiezan el lunes.</p>
+ ${BEH.map(b=>`<div class="card"><b>${b.s}</b>${ch(b)}</div>`).join('')}
+ <div class="card"><b>Últimos registros</b>${S.logs.slice().sort((a,b)=>b.t-a.t).slice(0,8).map(l=>`<div class="yn"><span>${fmt(l.t)} · ${esc(l.who)}<br><span class="mut">${BEH.filter(b=>l[b.k]).map(b=>b.s).join(', ')||'—'}${l.note?' · '+esc(l.note):''}</span></span><button class="btn sec small" style="width:auto;padding:0 12px" onclick="delLog('${l.id}')" aria-label="Borrar">🗑</button></div>`).join('')||'<p class="mut">Todavía no hay registros.</p>'}</div>
+ <p class="mut">⏳ Subidas y bajadas son normales. Mirá la tendencia de varias semanas.</p>`},
+resumen(){const t=summary();return `${exBanner()}<h1>Resumen para el profesional</h1><p class="mut">Texto listo para mandar por WhatsApp o mail. Revisalo antes de enviarlo.</p>
+ <div class="seg" style="margin-bottom:8px">${[[14,'2 semanas'],[30,'1 mes'],[90,'3 meses']].map(([d,l])=>`<button class="${(tmp.d||30)==d?'on':''}" onclick="tmp.d=${d};render()">${l}</button>`).join('')}</div>
+ <pre id="sumText">${esc(t)}</pre><button class="btn" id="copyBtn" onclick="copySum()">📋 Copiar</button>
+ <a class="btn sec" style="text-align:center;text-decoration:none;line-height:34px" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Abrir en WhatsApp</a>`},
+compartir(){return `${exBanner()}<h1>Varios adultos</h1>
+ <div class="card"><p style="margin-top:0"><b>Cómo funciona:</b> cada adulto usa la app en su propio celular. Cada tanto, uno le manda al otro un <b>código</b> (un texto largo) por WhatsApp. El otro lo pega acá y se suman los registros. No se borra nada ni se repite nada.</p>
+ <p class="mut">Ejemplo: la maestra registra en la escuela, el viernes te manda su código, vos lo pegás y ves todo junto. Después vos le mandás el tuyo.</p></div>
+ <div class="card"><label style="margin-top:0">¿Quién sos vos en este celular?</label><div class="who">${WHO.map(w=>`<button class="${S.me==w?'on':''}" onclick="S.me='${w}';save();render()">${w}</button>`).join('')}</div></div>
+ <div class="card"><b>1. Mandar mis registros</b><button class="btn" onclick="shareCode()">📤 Copiar mi código</button><p class="mut">Incluye apodo, gustos, etapa y registros. No incluye fotos de tarjetas.</p></div>
+ <div class="card"><b>2. Sumar registros de otro adulto</b><textarea id="codeIn" rows="3" placeholder="Pegá acá el código que te mandaron"></textarea><button class="btn" onclick="importCode(document.getElementById('codeIn').value)">📥 Sumar registros</button>
+ <label class="btn sec small" style="text-align:center;line-height:24px">o abrir un archivo<input type="file" accept=".txt,.json" hidden onchange="importFile(this)"></label></div>
+ <div class="card"><b>Qué implica</b><ul class="t"><li>No hace falta cuenta ni internet.</li><li>No es automático: hay que pasarse el código cada tanto (por ejemplo, una vez por semana).</li><li>Quien tenga el código ve los datos: mandalo solo a gente de confianza.</li><li>Si borrás los datos del navegador, se pierden: copiá tu código y mandátelo a vos mismo por WhatsApp de vez en cuando, como copia.</li></ul></div>`},
+tarjetas(){return `${exBanner()}<h1>Tarjetas para imprimir</h1>
+ <p class="mut noprint">Para la etapa 1. Usá fotos reales de lo que le gusta (su galletita, su juguete). Imprimilas, recortalas y, si podés, plastificalas o forralas con cinta.</p>
+ <div class="card noprint"><label style="margin-top:0">Nombre de la tarjeta</label><input id="cLabel" placeholder="Ej.: galletita">
+ <label class="btn sec" style="text-align:center;line-height:34px">📷 Elegir foto<input id="cFile" type="file" accept="image/*" hidden onchange="tmp.f=this.files[0];this.parentNode.firstChild.textContent='📷 Foto elegida ✓ '"></label>
+ <button class="btn" onclick="addCard()">Agregar tarjeta</button>
+ ${likesAll().length?`<p class="mut">Sugerencias según lo que le gusta: ${likesAll().map(x=>`<button class="tag" style="border:0;font:inherit;font-size:.85rem" onclick="document.getElementById('cLabel').value='${esc(x).replace(/'/g,'')}'">${esc(x)}</button>`).join('')}</p>`:''}</div>
+ <div class="cards" id="printArea">${S.cards.map(c=>`<div class="pc"><div class="img">${c.img?`<img src="${c.img}" alt="">`:c.emoji||'🖼️'}</div><b>${esc(c.label)}</b><button class="x noprint" onclick="delCard('${c.id}')" aria-label="Borrar">✕</button></div>`).join('')}</div>
+ <button class="btn noprint" onclick="print()">🖨️ Imprimir</button><p class="mut noprint">Recordá: la tarjeta te la da a vos, y vos le das la cosa de verdad.</p>`},
+mas(){return `${exBanner()}<h1>Más</h1>
+ ${[['perfil','👤 Perfil y cuestionario'],['etapa','🪜 Etapa sugerida / cambiar etapa'],['ideas','💡 Ideas de juego'],['resumen','📋 Resumen para el profesional'],['compartir','👨‍👩‍👧 Varios adultos (compartir)'],['tarjetas','🖼️ Tarjetas para imprimir'],['acerca','ℹ️ Sobre esta guía']].map(([v,l])=>`<button class="btn sec" style="text-align:left;padding-left:16px" onclick="go('${v}')">${l}</button>`).join('')}
+ <button class="btn sec small" style="margin-top:24px" onclick="if(confirm('¿Borrar todos los datos de este dispositivo?')){localStorage.removeItem(KEY);S=example();go('inicio')}">Borrar todo y volver al ejemplo</button>${PRIV}`},
+acerca(){return `<h1>Sobre esta guía</h1>${LEGAL}
+ <div class="card"><p style="margin-top:0">Esta app es para los adultos que acompañan a chicos de 3 a 10 años con dificultades para comunicarse, con o sin diagnóstico. <b>No diagnostica</b> ni dice qué tiene el chico.</p>
+ <p>Las 4 etapas toman ideas de <b>PECS</b> (sistema de comunicación por intercambio de imágenes) y de la <b>estimulación de la atención conjunta</b>. Buscá un profesional formado en estos enfoques para que los adapte a tu chico.</p>
+ <p>💛 Lo que el chico pide se lo da una persona, no la pantalla.</p><p style="margin-bottom:0">⏳ El progreso puede tardar meses. Es normal.</p></div>${PRIV}`}
+};
+function render(){document.getElementById('app').innerHTML=V[view]();
+ const nv=['perfil','etapa','ideas','resumen','compartir','tarjetas','acerca'].includes(view)?'mas':view;
+ document.getElementById('nav').innerHTML=NAV.map(([v,i,l])=>`<button class="${v==nv?'on':''}" onclick="go('${v}')"><b>${i}</b>${l}</button>`).join('')}
+
+// ---------- Acciones ----------
+function startReal(){if(!confirm('Se borra el ejemplo y empezás con tu chico. ¿Seguimos?'))return;const me=S.me;S=blank();S.me=me;save();go('perfil')}
+function saveProfile(){const c=tmp.c;if(!c.nick.trim()){toast('Poné un apodo');return}
+ if(QS.some(q=>c.answers[q.k]==null)){toast('Faltan respuestas del cuestionario');return}
+ S.child=c;const sg=suggestStage(c.answers);if(!S.stageManual)S.stage=sg.n;save();go('etapa')}
+function setStage(n){S.stage=n;S.stageManual=true;save();toast('Etapa '+n+': '+STAGES[n-1].name);go('guia')}
+function saveLog(){const r=tmp.r;const l={id:rid(),t:Date.now(),who:r.who,note:(r.note||'').trim(),dev:S.device};BEH.forEach(b=>l[b.k]=!!r[b.k]);S.logs.push(l);S.me=r.who;save();toast('¡Guardado! 💛');go('progreso')}
+function delLog(id){if(confirm('¿Borrar este registro?')){S.logs=S.logs.filter(l=>l.id!==id);save();render()}}
+function summary(){const d=tmp.d||30,c=S.child,cut=Date.now()-d*864e5;const L=S.logs.filter(l=>l.t>=cut).sort((a,b)=>a.t-b.t);
+ const st=STAGES[S.stage-1];const pct=k=>L.length?Math.round(L.filter(l=>l[k]).length/L.length*100):0;
+ const byWho={};L.forEach(l=>byWho[l.who]=(byWho[l.who]||0)+1);
+ let t=`Resumen de observaciones${S.example?' (EJEMPLO, datos inventados)':''}\n${c.nick||'Sin apodo'}${c.age?', '+c.age+' años':''}\nPeríodo: ${L.length?fmt(L[0].t)+' al '+fmt(L[L.length-1].t):'sin registros'} (${L.length} momentos de juego registrados)\nEtapa en la que trabajamos: ${st.n}. ${st.name}\n\nEn qué parte de los momentos pasó:\n`;
+ BEH.forEach(b=>t+=`• ${b.s}: ${pct(b.k)}%\n`);
+ const W=weeks(Math.min(13,Math.ceil(d/7)+1)).filter(w=>w.n&&w.w+7*864e5>cut);
+ if(W.length>1)t+=`\n"${BEH.find(b=>b.k===st.key).s}" por semana: ${W.map(w=>fmt(w.w)+' '+Math.round(w[st.key]*100)+'%').join(' · ')}\n`;
+ t+=`\nQuién registró: ${Object.entries(byWho).map(([k,v])=>k+' ('+v+')').join(', ')||'—'}\n`;
+ const N=L.filter(l=>l.note);if(N.length)t+=`\nNotas:\n${N.map(l=>`• ${fmt(l.t)} (${l.who}): ${l.note}`).join('\n')}\n`;
+ if(likesAll().length)t+=`\nLe gusta: ${likesAll().join(', ')}\n`;
+ return t+`\nSon observaciones de la familia/escuela, no una evaluación. ¿Qué te parece? ¿Seguimos así o cambiamos algo?`}
+async function copyText(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();return ok}}
+async function copySum(){const ok=await copyText(summary());toast(ok?'¡Copiado! Pegalo en WhatsApp':'No se pudo copiar: mantené apretado el texto para copiarlo')}
+function packData(){const d={...S,cards:[]};delete d.device;return 'PASOAPASO:'+btoa(unescape(encodeURIComponent(JSON.stringify(d))))}
+async function shareCode(){const ok=await copyText(packData());toast(ok?'Código copiado. Mandalo por WhatsApp':'No se pudo copiar')}
+function downloadFile(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([packData()],{type:'text/plain'}));a.download='pasoapaso-'+(S.child.nick||'chico')+'.txt';a.click()}
+function importFile(inp){const f=inp.files[0];if(!f)return;f.text().then(importCode)}
+function importCode(code){code=(code||'').trim();try{const m=code.match(/PASOAPASO:([A-Za-z0-9+/=]+)/);if(!m)throw 0;
+ const d=JSON.parse(decodeURIComponent(escape(atob(m[1]))));if(!d.logs)throw 0;
+ if(S.example&&!d.example){if(!confirm('Tenés cargado el ejemplo. ¿Lo reemplazamos por los datos que te mandaron?'))return;const me=S.me,dev=S.device;S=blank();S.me=me;S.device=dev;S.child=d.child;S.stage=d.stage}
+ else if(!S.child.nick&&d.child){S.child=d.child;S.stage=d.stage}
+ const ids=new Set(S.logs.map(l=>l.id));let n=0;d.logs.forEach(l=>{if(!ids.has(l.id)){S.logs.push(l);n++}});save();toast(n?'Se sumaron '+n+' registros nuevos ✓':'No había registros nuevos');go('progreso')}
+ catch(e){toast('Ese código no se pudo leer. Revisá que esté completo.')}}
+function addCard(){const label=document.getElementById('cLabel').value.trim();if(!label){toast('Poné un nombre');return}
+ const done=img=>{S.cards.push({id:rid(),label,img,emoji:img?'':'🖼️'});save();tmp={};render()};
+ if(!tmp.f)return done('');const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const s=400,cv=document.createElement('canvas');cv.width=cv.height=s;const k=Math.min(im.width,im.height);cv.getContext('2d').drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,0,0,s,s);done(cv.toDataURL('image/jpeg',.8))};im.src=fr.result};fr.readAsDataURL(tmp.f)}
+function delCard(id){S.cards=S.cards.filter(c=>c.id!==id);save();render()}
+render();
+</script>
+</body>
+</html>
+
+</body></html>

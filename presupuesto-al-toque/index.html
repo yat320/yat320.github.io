@@ -1,0 +1,225 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/XjbxzPvi1cbPNCGnCYFhew (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Presupuesto al Toque</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+/* Layout: una orden de servicio de taller — dictado arriba, ticket editable abajo, una columna en el celu */
+:root{
+  --bg:#eef0f2; --paper:#ffffff; --ink:#18212b; --muted:#5d6a77; --line:#cfd5dc;
+  --accent:#e0661b; --accent-ink:#ffffff; --ok:#2f7d4f; --warn:#a8650a; --warn-bg:#fff4e0;
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --body:"Barlow",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12171d; --paper:#1b222b; --ink:#e7ecf1; --muted:#97a3b0; --line:#2f3a46;
+  --accent:#f07a30; --accent-ink:#14100c; --ok:#5fbf86; --warn:#f0b35a; --warn-bg:#2b2213; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12171d; --paper:#1b222b; --ink:#e7ecf1; --muted:#97a3b0; --line:#2f3a46;
+  --accent:#f07a30; --accent-ink:#14100c; --ok:#5fbf86; --warn:#f0b35a; --warn-bg:#2b2213; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:720px;margin:0 auto;display:grid;gap:20px}
+h1{font:700 2.1rem/1 var(--display);letter-spacing:.01em;margin:0;text-wrap:balance}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);margin:6px 0 0}
+.lbl{font:600 .75rem/1 var(--body);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:16px;display:grid;gap:12px}
+textarea,input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px;width:100%;box-sizing:border-box}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.field{display:grid;gap:6px;min-width:0}
+.hint{font-size:.88rem;color:var(--muted);margin:0}
+.ex{font:600 .7rem/1 var(--body);text-transform:uppercase;letter-spacing:.08em;background:var(--warn-bg);color:var(--warn);padding:3px 6px;border-radius:3px;justify-self:start}
+button{font:600 1rem var(--body);border-radius:4px;padding:12px 16px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+button.go{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font:700 1.15rem var(--display);letter-spacing:.04em;text-transform:uppercase}
+button:disabled{opacity:.55;cursor:wait}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.status{font-size:.92rem;color:var(--muted);min-height:1.2em;margin:0}
+.ticket{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:18px 16px;display:grid;gap:14px}
+.thead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
+.num{font:600 .95rem var(--mono);color:var(--accent)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;min-width:460px}
+th{text-align:left;font:600 .72rem var(--body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 4px}
+td{border-bottom:1px dashed var(--line);padding:6px 4px;vertical-align:middle}
+td input{padding:6px 8px;background:transparent}
+td.n input{text-align:right;font-family:var(--mono);font-size:.9rem}
+td.sub{text-align:right;font-family:var(--mono);font-size:.9rem;white-space:nowrap}
+td.x button{padding:4px 9px;font-size:.9rem;color:var(--muted)}
+tr.missing td.n input.price{border-color:var(--warn);background:var(--warn-bg)}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);padding-top:10px}
+.total b{font:700 1.8rem var(--display)}
+.total span{font:600 1.5rem var(--mono)}
+.faltan{background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:10px 12px;font-size:.92rem}
+.faltan ul{margin:6px 0 0;padding-left:18px}
+.cond{font-size:.88rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>Presupuesto <span>al toque</span></h1>
+    <p class="sub">Dictás el trabajo, sale el presupuesto armado con tus tarifas. Revisás los precios y lo mandás.</p>
+  </header>
+
+  <section class="card" aria-labelledby="l1">
+    <span class="lbl" id="l1">1 · Contá el trabajo</span>
+    <span class="ex" id="exTag">Ejemplo — borralo y dictá el tuyo</span>
+    <textarea id="dictado">Rubén, PC de escritorio del marido, anda lentísima, tiene disco mecánico de 500 gigas con unos 65 ocupados. Cambio a SSD Kingston A400 de 240 que sale 38 mil, clono el sistema, limpieza interna y pasta térmica, calculo unas 3 horas. Ya cobré la visita.</textarea>
+    <p class="hint">Tocá el micrófono del teclado del celu y hablá como le hablarías a un ayudante: equipo, falla, qué vas a hacer, repuestos y precios si los sabés.</p>
+    <div class="row">
+      <div class="field"><label class="lbl" for="tarifa">Tu hora ($)</label><input id="tarifa" inputmode="numeric" value="25000"></div>
+      <div class="field"><label class="lbl" for="visita">Visita a domicilio ($)</label><input id="visita" inputmode="numeric" value="20000"></div>
+      <div class="field"><label class="lbl" for="nombre">Firma</label><input id="nombre" value="Juani · Servicio técnico IT · Mar del Plata"></div>
+    </div>
+    <div class="actions"><button class="go" id="armar">Armar presupuesto</button></div>
+    <p class="status" id="status" role="status"></p>
+  </section>
+
+  <section class="ticket" id="ticket" hidden aria-labelledby="l2">
+    <div class="thead"><span class="lbl" id="l2">2 · Revisá y mandá</span><span class="num" id="num"></span></div>
+    <div class="meta">
+      <div class="field"><label class="lbl" for="cliente">Cliente</label><input id="cliente"></div>
+      <div class="field"><label class="lbl" for="equipo">Equipo</label><input id="equipo"></div>
+    </div>
+    <div class="field"><label class="lbl" for="diag">Diagnóstico / trabajo</label><textarea id="diag" style="min-height:70px"></textarea></div>
+    <div class="faltan" id="faltan" hidden><b>Antes de mandar, completá:</b><ul id="faltanList"></ul></div>
+    <div class="tbl"><table>
+      <thead><tr><th>Concepto</th><th style="width:64px">Cant.</th><th style="width:120px">Unitario $</th><th style="width:110px;text-align:right">Subtotal</th><th style="width:36px"></th></tr></thead>
+      <tbody id="items"></tbody>
+    </table></div>
+    <div class="actions"><button id="addItem">+ Agregar línea</button></div>
+    <div class="total"><b>TOTAL</b><span id="total">$ 0</span></div>
+    <div class="field"><label class="lbl" for="cond">Condiciones</label><textarea id="cond" style="min-height:60px"></textarea></div>
+    <div class="actions">
+      <button class="go" id="copiar">Copiar para WhatsApp</button>
+      <button id="pdf">Descargar PDF</button>
+    </div>
+    <p class="status" id="status2" role="status"></p>
+  </section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>"$ "+Math.round(n||0).toLocaleString("es-AR");
+const num=v=>{if(typeof v==="number")return isFinite(v)?v:0;const n=Number(String(v).replace(/[^\d,.-]/g,"").replace(/\./g,"").replace(",","."));return isFinite(n)?n:0};
+let items=[], faltan=[];
+const DEF_COND="Validez: 7 días. Seña del 50% para comprar repuestos. Precios de repuestos sujetos a disponibilidad. Garantía de mano de obra: 30 días.";
+
+function nextNumber(){let n=1;try{n=Number(localStorage.getItem("pres_n")||0)+1;localStorage.setItem("pres_n",n)}catch(e){}return "PRES-"+String(n).padStart(4,"0")}
+
+$("dictado").addEventListener("input",()=>{$("exTag").hidden=true},{once:true});
+
+function render(){
+  const tb=$("items"); tb.innerHTML="";
+  items.forEach((it,i)=>{
+    const tr=document.createElement("tr"); if(it.precio==null) tr.className="missing";
+    tr.innerHTML=`<td><input id="d${i}" aria-label="Concepto"></td><td class="n"><input id="c${i}" inputmode="decimal" aria-label="Cantidad"></td><td class="n"><input class="price" id="p${i}" inputmode="numeric" aria-label="Precio unitario" placeholder="falta"></td><td class="sub" id="s${i}"></td><td class="x"><button aria-label="Quitar línea">×</button></td>`;
+    tb.append(tr);
+    const d=tr.querySelector("#d"+i),c=tr.querySelector("#c"+i),p=tr.querySelector("#p"+i);
+    d.value=it.desc; c.value=it.cant; p.value=it.precio==null?"":Math.round(it.precio);
+    d.oninput=()=>{it.desc=d.value};
+    c.oninput=()=>{it.cant=parseFloat(c.value.replace(",","."))||0;totals()};
+    p.oninput=()=>{it.precio=p.value.trim()===""?null:num(p.value);tr.className=it.precio==null?"missing":"";totals()};
+    tr.querySelector(".x button").onclick=()=>{items.splice(i,1);render()};
+  });
+  const fl=$("faltanList"); fl.innerHTML="";
+  faltan.forEach(f=>{const li=document.createElement("li");li.textContent=f;fl.append(li)});
+  $("faltan").hidden=!faltan.length;
+  totals();
+}
+function totals(){
+  let t=0; items.forEach((it,i)=>{const s=(it.cant||0)*(it.precio||0);t+=s;const el=$("s"+i);if(el)el.textContent=it.precio==null?"—":money(s)});
+  $("total").textContent=money(t); return t;
+}
+$("addItem").onclick=()=>{items.push({desc:"",cant:1,precio:null});render()};
+
+function promptFor(txt){
+  const hora=num($("tarifa").value), visita=num($("visita").value);
+  return `Sos el asistente de un técnico de PC independiente de Mar del Plata, Argentina. Convertí su dictado en un presupuesto.
+Reglas:
+- Mano de obra: ${hora} pesos por hora. Si dice horas, una línea "Mano de obra" con cant = horas y precio ${hora}. Si no dice horas, estimá con criterio de taller (cambio de disco+clonado ~2h, formateo+drivers ~2h, limpieza ~1h) y agregá a "faltan" que confirme las horas.
+- Visita a domicilio: ${visita} pesos, solo si corresponde y NO si dice que ya la cobró.
+- Repuestos: usá SOLO el precio que él dijo ("38 mil" = 38000). Si no dijo precio, precio = null y agregá a "faltan" qué precio buscar. Nunca inventes precios de repuestos.
+- Descripciones cortas, en castellano rioplatense, como en un ticket de taller.
+- "faltan": lista corta de datos que faltan para mandarlo (vacía si no falta nada).
+Respondé solo con JSON con esta forma:
+{"cliente":"","equipo":"","diagnostico":"una o dos oraciones","items":[{"desc":"","cant":1,"precio":38000}],"faltan":[""]}
+
+Dictado:
+"""${txt}"""`;
+}
+
+let sampleP=window.claude?.use? claude.use("sample"):Promise.resolve(null);
+let dlP=window.claude?.use? claude.use("downloads"):Promise.resolve(null);
+dlP.then(d=>{if(!d)$("pdf").hidden=true});
+
+$("armar").onclick=async()=>{
+  const txt=$("dictado").value.trim();
+  if(!txt){$("status").textContent="Dictá o escribí el trabajo primero.";return}
+  const sample=await sampleP;
+  if(!sample){$("status").textContent="Esta vista no puede usar Claude. Abrí la página desde claude.ai o la app.";return}
+  $("armar").disabled=true; $("status").textContent="Armando el presupuesto…";
+  try{
+    const r=await sample.json(promptFor(txt),{modelTier:"quick"});
+    items=(Array.isArray(r.items)?r.items:[]).map(x=>({desc:String(x.desc||""),cant:num(x.cant)||1,precio:x.precio==null||x.precio===""?null:num(x.precio)}));
+    faltan=(Array.isArray(r.faltan)?r.faltan:[]).map(String).filter(s=>s.trim());
+    $("cliente").value=r.cliente||""; $("equipo").value=r.equipo||""; $("diag").value=r.diagnostico||"";
+    if(!$("cond").value) $("cond").value=DEF_COND;
+    $("num").textContent=nextNumber();
+    $("ticket").hidden=false; render(); $("status").textContent="Listo. Revisá lo marcado en naranja.";
+    $("ticket").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  }catch(e){
+    const m={not_granted:"No le diste permiso a la página para usar Claude.",rate_limited:"Llegaste al límite de uso. Probá en un rato.",invalid_json:"La respuesta vino rara. Tocá de nuevo.",session_expired:"Volvé a iniciar sesión en Claude."};
+    $("status").textContent=m[e?.code]||"No se pudo armar. Probá de nuevo.";
+  }finally{$("armar").disabled=false}
+};
+
+function asText(){
+  const L=[`*Presupuesto ${$("num").textContent}*`];
+  if($("cliente").value) L.push(`Cliente: ${$("cliente").value}`);
+  if($("equipo").value) L.push(`Equipo: ${$("equipo").value}`);
+  if($("diag").value) L.push("",$("diag").value);
+  L.push("");
+  items.forEach(it=>L.push(`• ${it.desc}${it.cant!=1?` x${it.cant}`:""}: ${it.precio==null?"a confirmar":money(it.cant*it.precio)}`));
+  L.push("",`*Total: ${money(totals())}*`,"",$("cond").value,"",$("nombre").value);
+  return L.join("\n");
+}
+$("copiar").onclick=async()=>{
+  const t=asText();
+  try{await navigator.clipboard.writeText(t);$("status2").textContent="Copiado. Pegalo en el chat del cliente."}
+  catch(e){const ta=$("cond");$("status2").textContent="No pude copiar solo. Copiá este texto:";ta.value=t;ta.select()}
+};
+
+$("pdf").onclick=async()=>{
+  const dl=await dlP; if(!dl||!window.jspdf){$("status2").textContent="No se puede descargar desde esta vista.";return}
+  const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:"mm",format:"a4"}); const W=210,M=18; let y=22;
+  doc.setFillColor(224,102,27);doc.rect(0,0,W,6,"F");
+  doc.setFont("helvetica","bold");doc.setFontSize(20);doc.text("PRESUPUESTO",M,y);
+  doc.setFontSize(11);doc.text($("num").textContent,W-M,y,{align:"right"});y+=6;
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(90);
+  doc.text($("nombre").value,M,y);doc.text(new Date().toLocaleDateString("es-AR"),W-M,y,{align:"right"});y+=10;doc.setTextColor(0);
+  doc.setFontSize(10);
+  [["Cliente",$("cliente").value],["Equipo",$("equipo").value]].forEach(([k,v])=>{if(v){doc.setFont("helvetica","bold");doc.text(k+":",M,y);doc.setFont("helvetica","normal");doc.text(v,M+20,y);y+=6}});
+  if($("diag").value){y+=2;const ls=doc.splitTextToSize($("diag").value,W-2*M);doc.text(ls,M,y);y+=ls.length*5+4}
+  doc.setDrawColor(0);doc.line(M,y,W-M,y);y+=5;doc.setFont("helvetica","bold");doc.setFontSize(9);
+  doc.text("CONCEPTO",M,y);doc.text("CANT.",128,y,{align:"right"});doc.text("UNITARIO",158,y,{align:"right"});doc.text("SUBTOTAL",W-M,y,{align:"right"});y+=3;doc.line(M,y,W-M,y);y+=6;
+  doc.setFont("helvetica","normal");doc.setFontSize(10);
+  items.forEach(it=>{const ls=doc.splitTextToSize(it.desc,95);doc.text(ls,M,y);doc.text(String(it.cant),128,y,{align:"right"});
+    doc.text(it.precio==null?"a confirmar":money(it.precio),158,y,{align:"right"});doc.text(it.precio==null?"-":money(it.cant*it.precio),W-M,y,{align:"right"});y+=ls.length*5+3});
+  doc.line(M,y,W-M,y);y+=8;doc.setFont("helvetica","bold");doc.setFontSize(14);doc.text("TOTAL",M,y);doc.text(money(totals()),W-M,y,{align:"right"});y+=12;
+  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(90);doc.text(doc.splitTextToSize($("cond").value,W-2*M),M,y);
+  try{await dl.save({filename:`${$("num").textContent}${$("cliente").value?" - "+$("cliente").value:""}.pdf`,data:doc.output("blob")});$("status2").textContent="PDF guardado."}
+  catch(e){$("status2").textContent=e?.code==="cancelled"||e?.code==="declined"?"Descarga cancelada.":"No se pudo guardar el PDF."}
+};
+</script>
+
+</body></html>

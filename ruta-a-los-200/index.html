@@ -1,0 +1,678 @@
+<!doctype html>
+<!-- Copia del artifact https://claude.ai/artifact/LMvzPRK8MaETgTjnqMzceF (09/12/2026). Para actualizarla, ver CLAUDE.md. -->
+<html><head>
+<meta name="robots" content="noindex"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Ruta a los 200</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+
+<style>
+  :root {
+    --bg: #F4F5F3;
+    --surface: #FFFFFF;
+    --surface-2: #ECEEEA;
+    --ink: #14201C;
+    --muted: #5C6B65;
+    --accent: #0E6B57;
+    --accent-ink: #0A5344;
+    --accent-soft: #DCEBE4;
+    --signal: #A8511F;
+    --signal-soft: #F5E6DB;
+    --line: #D9DED8;
+    --shadow: 0 1px 2px rgba(20,32,28,.05), 0 8px 24px -12px rgba(20,32,28,.14);
+
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0E1412;
+      --surface: #161E1B;
+      --surface-2: #1B2522;
+      --ink: #E8EDE9;
+      --muted: #93A29B;
+      --accent: #4FBF9F;
+      --accent-ink: #7FD6BC;
+      --accent-soft: #1B302A;
+      --signal: #E09A63;
+      --signal-soft: #2B211A;
+      --line: #26312E;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0E1412;
+    --surface: #161E1B;
+    --surface-2: #1B2522;
+    --ink: #E8EDE9;
+    --muted: #93A29B;
+    --accent: #4FBF9F;
+    --accent-ink: #7FD6BC;
+    --accent-soft: #1B302A;
+    --signal: #E09A63;
+    --signal-soft: #2B211A;
+    --line: #26312E;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+    margin: 0;
+    padding: 0 20px 96px;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+  }
+
+  /* ---------- header ---------- */
+
+  header {
+    padding-top: 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+  }
+
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 7vw, 3.5rem);
+    line-height: 1.02;
+    letter-spacing: -.025em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  .lede {
+    font-size: 1.16rem;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0;
+    max-width: 34em;
+  }
+
+  .lede strong { color: var(--ink); font-weight: 600; }
+
+  /* ---------- math strip ---------- */
+
+  .math {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .math > div {
+    padding: 18px 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    border-right: 1px solid var(--line);
+  }
+
+  .math > div:last-child { border-right: 0; }
+
+  .math dt {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .math dd {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.72rem;
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    margin: 0;
+    color: var(--accent);
+  }
+
+  .math .note {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+
+  @media (max-width: 560px) {
+    .math { grid-template-columns: 1fr; }
+    .math > div { border-right: 0; border-bottom: 1px solid var(--line); }
+    .math > div:last-child { border-bottom: 0; }
+  }
+
+  /* ---------- sections ---------- */
+
+  section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .phase-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+  }
+
+  .phase-tag::before {
+    content: "";
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+    flex: none;
+  }
+
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 1.95rem);
+    line-height: 1.12;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+    margin: 0;
+  }
+
+  h3 {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.06rem;
+    letter-spacing: -.008em;
+    margin: 0;
+  }
+
+  p { margin: 0; max-width: 65ch; }
+
+  section > p + p { margin-top: -2px; }
+
+  strong { font-weight: 600; }
+
+  em { font-style: italic; }
+
+  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+  a:focus-visible, input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* ---------- offer compare ---------- */
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .compare > div {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface);
+  }
+
+  .compare .bad { opacity: .72; }
+  .compare .good { border-color: var(--accent); background: var(--accent-soft); }
+
+  .compare .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .compare .good .tag { color: var(--accent-ink); }
+
+  .compare .quote {
+    font-size: .97rem;
+    line-height: 1.45;
+  }
+
+  @media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+
+  /* ---------- ranked / numbered lists ---------- */
+
+  ol.ranked {
+    list-style: none;
+    counter-reset: rank;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  ol.ranked > li {
+    counter-increment: rank;
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 14px;
+    padding: 13px 2px;
+    border-top: 1px solid var(--line);
+    align-items: start;
+  }
+
+  ol.ranked > li::before {
+    content: counter(rank);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    padding-top: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  ol.ranked .why {
+    display: block;
+    color: var(--muted);
+    font-size: .93rem;
+    line-height: 1.45;
+    margin-top: 2px;
+  }
+
+  ul.plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  ul.plain > li {
+    padding-left: 20px;
+    position: relative;
+    max-width: 65ch;
+  }
+
+  ul.plain > li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: .68em;
+    width: 6px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+
+  /* ---------- callout ---------- */
+
+  .callout {
+    border-left: 2px solid var(--accent);
+    background: var(--surface);
+    padding: 18px 20px;
+    border-radius: 0 3px 3px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .callout.warn { border-left-color: var(--signal); background: var(--signal-soft); }
+  .callout.warn .phase-tag { color: var(--signal); }
+  .callout.warn .phase-tag::before { background: var(--signal); }
+
+  /* ---------- checklist ---------- */
+
+  .check {
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  .check-row {
+    display: grid;
+    grid-template-columns: auto 62px 1fr;
+    gap: 14px;
+    align-items: start;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+
+  .check-row:last-of-type { border-bottom: 0; }
+
+  .check-row input {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    margin: 4px 0 0;
+    border: 1.5px solid var(--muted);
+    border-radius: 2px;
+    background: transparent;
+    cursor: pointer;
+    flex: none;
+    display: grid;
+    place-content: center;
+  }
+
+  .check-row input::after {
+    content: "";
+    width: 8px;
+    height: 5px;
+    border-left: 2px solid var(--surface);
+    border-bottom: 2px solid var(--surface);
+    transform: rotate(-45deg) translate(1px, -1px);
+    opacity: 0;
+  }
+
+  .check-row input:checked {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .check-row input:checked::after { opacity: 1; }
+
+  .check-row .day {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 5px;
+  }
+
+  .check-row .task { font-size: .99rem; line-height: 1.45; }
+
+  .check-row input:checked ~ .task { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--line); }
+  .check-row input:checked ~ .day { opacity: .5; }
+
+  .check-foot {
+    background: var(--surface-2);
+    padding: 13px 18px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+  }
+
+  .check-foot b { color: var(--ink); font-weight: 600; }
+
+  /* ---------- table ---------- */
+
+  .scroller { overflow-x: auto; }
+
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    min-width: 420px;
+    font-size: .94rem;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom-color: var(--ink);
+  }
+
+  td.num {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    font-size: .88rem;
+    line-height: 1.55;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  footer a { color: var(--muted); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Plan de 30 días · Agosto 2026</p>
+    <h1>Ruta a los 200</h1>
+    <p class="lede">El objetivo no es <em>juntar</em> USD 200. Es conseguir <strong>dos clientes con abono mensual</strong>, para que el plan se pague solo todos los meses y el resto sea margen.</p>
+
+    <dl class="math">
+      <div>
+        <dt>Costo a cubrir</dt>
+        <dd>US$200</dd>
+        <span class="note">por mes, plan Max 20x</span>
+      </div>
+      <div>
+        <dt>Equivale a</dt>
+        <dd>6,7 hs</dd>
+        <span class="note">facturables a US$30/hora</span>
+      </div>
+      <div>
+        <dt>De tu tiempo</dt>
+        <dd>11%</dd>
+        <span class="note">sobre 60 hs/mes disponibles</span>
+      </div>
+    </dl>
+
+    <p>Ese 11% es toda la respuesta a la pregunta que hiciste. El otro 89% es la pregunta que importa: qué construís con el tiempo que sobra.</p>
+  </header>
+
+  <section>
+    <p class="phase-tag">La regla</p>
+    <h2>Servicio primero, producto después</h2>
+    <p>Con una herramienta potente y 15 horas semanales, la tentación es ponerse a construir. Es el error caro: tres meses de producto que nadie compra, y el plan sin pagar.</p>
+    <p>El servicio te da plata en semanas y —esto es lo valioso— te muestra qué problema se repite lo suficiente como para justificar un producto. El producto sale de ahí, no de una idea en el aire.</p>
+  </section>
+
+  <section>
+    <p class="phase-tag">Fase 1 · Semanas 1–2</p>
+    <h2>Una oferta chica y con precio fijo</h2>
+    <p>El problema de "hago desarrollo y automatizaciones" es que obliga al cliente a imaginar el trabajo, calcular el riesgo y negociar el precio. Tres fricciones antes de decir que sí.</p>
+
+    <div class="compare">
+      <div class="bad">
+        <span class="tag">No vende</span>
+        <p class="quote">"Soy desarrollador, hago webs, integraciones y automatizaciones con IA. Contame qué necesitás y armamos un presupuesto."</p>
+      </div>
+      <div class="good">
+        <span class="tag">Vende</span>
+        <p class="quote">"Automatizo el reporte semanal que hoy alguien arma a mano. Cinco días, US$600 fijo. Si no funciona, no pagás."</p>
+      </div>
+    </div>
+
+    <p><strong>Vendé el ahorro, no la tecnología.</strong> Nadie compra "un agente de IA". Compran dejar de perder diez horas por semana. Anclá el precio ahí: si le ahorrás 10 hs/mes a alguien cuya hora vale US$10, son US$100/mes de valor y los US$600 se pagan en seis meses. Decilo con esos números.</p>
+
+    <h3>Candidatas — elegí una sola</h3>
+    <ul class="plain">
+      <li><strong>Reporte automático.</strong> Datos dispersos entre planillas, mails y un sistema viejo → un informe que se arma solo. Casi toda PyME tiene a alguien haciendo esto a mano los viernes.</li>
+      <li><strong>WhatsApp conectado al CRM o al sistema de pedidos.</strong> Enorme en LatAm y con alta disposición a pagar.</li>
+      <li><strong>Migración o limpieza de datos heredados.</strong> Nadie lo quiere hacer y es exactamente donde rendís mucho más que tu hora.</li>
+      <li><strong>Monitoreo de precios de la competencia.</strong> Naturalmente recurrente: el que lo quiere una vez lo quiere todos los meses.</li>
+      <li><strong>Modernización de código legacy o cobertura de tests.</strong> Te lo compra un CTO, no un dueño de PyME. Ticket más alto, ciclo de venta más largo.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="phase-tag">Fase 2 · Semana 1</p>
+    <h2>De dónde sale el primer cliente</h2>
+    <p>Ordenado por velocidad real, no por lo que parece más profesional.</p>
+
+    <ol class="ranked">
+      <li>
+        <strong>Tu red directa.</strong>
+        <span class="why">Ex compañeros, ex jefes, gente de tu último trabajo. Conversión más alta, cero comisión, cero portfolio necesario. Casi todos saltean este paso y es la fuente número uno.</span>
+      </li>
+      <li>
+        <strong>Agencias y estudios locales que necesitan capacidad extra.</strong>
+        <span class="why">Trabajo white-label. Te llega repetido sin que vos vendas cada vez: es el camino más corto al ingreso recurrente.</span>
+      </li>
+      <li>
+        <strong>Comunidades.</strong>
+        <span class="why">Sysarmy, Discords y Slacks de devs argentinos, grupos de dueños de PyMEs. Aportá antes de ofrecer.</span>
+      </li>
+      <li>
+        <strong>Un gig hipernichado en Fiverr.</strong>
+        <span class="why">El Business Trends Index 2026 de Fiverr midió +938% de demanda de especialistas en Claude Code y +125% en automatización con n8n. Un gig específico rankea; uno genérico se hunde.</span>
+      </li>
+      <li>
+        <strong>Upwork o Contra.</strong>
+        <span class="why">Más lento —perfil, propuestas, primeras reseñas— pero los tickets son más altos una vez que arrancás.</span>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <p class="phase-tag">Fase 3 · Mes 1 · El objetivo real</p>
+    <h2>Convertí cada proyecto en abono</h2>
+    <p>Un proyecto de US$600 está bueno y se termina. Lo que te cubre el plan todos los meses es otra cosa, y se cierra con una sola frase al momento de entregar:</p>
+
+    <div class="callout">
+      <p class="phase-tag">El cierre</p>
+      <p>"Te lo entrego funcionando. Por US$150 al mes lo mantengo, lo monitoreo y te sumo una mejora chica cada mes."</p>
+    </div>
+
+    <p>Te cuesta dos o tres horas mensuales. Es la venta más fácil que existe: ya te compraron, ya confían, y el miedo a que se rompa lo que armaste es genuino. <strong>Dos abonos de US$150 son US$300 al mes</strong> — plan pagado y margen. Ese es literalmente el objetivo del mes uno.</p>
+  </section>
+
+  <section>
+    <p class="phase-tag">Fase 4 · Mes 2 en adelante</p>
+    <h2>Qué hacés con el 89% restante</h2>
+    <ul class="plain">
+      <li><strong>Subí el precio antes que buscar más clientes.</strong> Pasar de US$600 a US$1.500 por proyecto no requiere más volumen: requiere dos casos demostrados y mejor posicionamiento. Es la palanca de menor riesgo que tenés.</li>
+      <li><strong>Recién ahí, el producto.</strong> Si hiciste el mismo trabajo para tres clientes distintos, encontraste el micro-SaaS. Antes de eso es una apuesta.</li>
+    </ul>
+  </section>
+
+  <section>
+    <p class="phase-tag">Ejecución</p>
+    <h2>Semana 1, día por día</h2>
+    <p>La métrica de esta semana no es "conseguí un cliente" —eso no lo controlás— sino veinte conversaciones abiertas.</p>
+
+    <div class="check">
+      <label class="check-row"><input type="checkbox" data-k="d1"><span class="day">Día 1</span><span class="task">Elegir <em>una</em> oferta y escribirla en tres oraciones: qué hacés, para quién, precio fijo.</span></label>
+      <label class="check-row"><input type="checkbox" data-k="d2"><span class="day">Día 2</span><span class="task">Armar la lista: 20 contactos de tu red + 10 agencias locales, con nombre y por qué a cada uno le sirve.</span></label>
+      <label class="check-row"><input type="checkbox" data-k="d3"><span class="day">Día 3</span><span class="task">Mandar los 20 mensajes. Cortos, personalizados, sin pitch largo. Una pregunta al final.</span></label>
+      <label class="check-row"><input type="checkbox" data-k="d4"><span class="day">Día 4</span><span class="task">Publicar el gig de Fiverr y dejar el perfil nichado en la oferta que elegiste.</span></label>
+      <label class="check-row"><input type="checkbox" data-k="d5"><span class="day">Día 5</span><span class="task">Construir un caso demo: automatizá algo tuyo de punta a punta y grabá dos minutos de video mostrándolo.</span></label>
+      <label class="check-row"><input type="checkbox" data-k="d6"><span class="day">Días 6–7</span><span class="task">Follow-up a los que no contestaron y primeras llamadas con los que sí.</span></label>
+      <div class="check-foot">META DE LA SEMANA — <b>20 conversaciones iniciadas.</b> Si llegás al día 14 con medio producto construido y cero mensajes enviados, el plan no se paga.</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="phase-tag">Calibración</p>
+    <h2>Números realistas</h2>
+    <p>Los blogs del rubro citan US$90–250 la hora y proyectos de US$15.000. Eso es mercado enterprise en Estados Unidos, no lo que vas a cobrar en tu primer mes. Apuntá acá y subí desde ahí:</p>
+
+    <div class="scroller">
+      <table>
+        <thead>
+          <tr><th>Etapa</th><th>Hora</th><th>Proyecto</th><th>Meta mensual</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Arranque (mes 1)</td><td class="num">US$25–40</td><td class="num">US$400–800</td><td class="num">US$300</td></tr>
+          <tr><td>Con 2–3 casos (mes 3)</td><td class="num">US$40–60</td><td class="num">US$800–1.500</td><td class="num">US$800</td></tr>
+          <tr><td>Especializado (mes 6+)</td><td class="num">US$60–90</td><td class="num">US$1.500–4.000</td><td class="num">US$2.000</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Cobrar desde Argentina</h3>
+    <p>Payoneer y Wise son lo más usado para clientes directos; Deel si el vínculo se parece más a una relación laboral; Fiverr y Upwork tienen su propio circuito de pago. Antes de facturar en serio, una consulta con un contador sobre monotributo y el tratamiento de exportación de servicios cuesta mucho menos que corregirlo después — las reglas cambian seguido y yo no soy contador.</p>
+  </section>
+
+  <div class="callout warn">
+    <p class="phase-tag">El error a evitar</p>
+    <p>Todo este plan se cae en un solo punto: sentarte a construir en vez de salir a hablar. Es más cómodo abrir el editor que mandar el mensaje número once. La plata está del otro lado.</p>
+  </div>
+
+  <footer>
+    <p>Fuentes: <a href="https://www.fiverr.com/news/business-trends-index-ai-2026">Fiverr Business Trends Index 2026</a> · <a href="https://www.ai-agentsplus.com/blog/ai-agent-freelance-rates-2026">AI Agent Freelance Rates 2026</a> · <a href="https://support.claude.com/en/articles/11049741-what-is-the-max-plan">Anthropic — What is the Max plan</a> · <a href="https://www.ambito.com/economia/cobra-dolares-las-mejores-plataformas-conseguir-trabajo-remoto-2026-n6283006">Ámbito — Plataformas para trabajo remoto 2026</a></p>
+    <p>Las tarifas son estimaciones de mercado, no garantías. Nada acá es asesoramiento contable ni impositivo.</p>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var KEY = "ruta200.checklist.v1";
+    var boxes = document.querySelectorAll('.check-row input[type="checkbox"]');
+    var state = {};
+
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) state = JSON.parse(raw) || {};
+    } catch (e) { state = {}; }
+
+    boxes.forEach(function (box) {
+      var k = box.getAttribute("data-k");
+      if (state[k]) box.checked = true;
+      box.addEventListener("change", function () {
+        state[k] = box.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+      });
+    });
+  })();
+</script>
+
+</body></html>
